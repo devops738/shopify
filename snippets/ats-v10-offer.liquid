@@ -1,0 +1,97 @@
+{%- comment -%}
+  A promotion or coupon page. kind: promotion | coupon.
+  offer: the metaobject, when the page is one. Otherwise the section's own settings (s) are used; the two offer pages in
+  the Netlify design (page_handle) come with their own content.
+{%- endcomment -%}
+{%- capture tc_tires -%}{%- render 'ats-tc-url', kind: 'tires' -%}{%- endcapture -%}{%- assign tc_tires = tc_tires | strip -%}
+{%- capture tc_wheels -%}{%- render 'ats-tc-url', kind: 'wheels' -%}{%- endcapture -%}{%- assign tc_wheels = tc_wheels | strip -%}
+{%- capture tc_packages -%}{%- render 'ats-tc-url', kind: 'packages' -%}{%- endcapture -%}{%- assign tc_packages = tc_packages | strip -%}
+{%- capture tc_book -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}{%- assign tc_book = tc_book | strip -%}
+{%- assign sample = false -%}
+{%- if offer == blank -%}
+  {%- if page_handle == 'promotion-method-race-wheels-45-off' or page_handle == 'coupon-brake-service-50-off' -%}{%- assign sample = true -%}{%- endif -%}
+{%- endif -%}
+{%- if sample and kind == 'promotion' -%}
+  {%- assign title = 'Method Race Wheels — $45 Off a Set of 4' -%}{%- assign label = 'Wheel promotion' -%}{%- assign expiry = 'December 31, 2026' -%}{%- assign code = 'METHOD45' -%}{%- assign cta = 'Shop Method Wheels' -%}
+  {%- assign description = 'Save $45 when you buy a set of four Method Race wheels. Enter the code at checkout, or give it to an advisor at any of our ten stores.' -%}
+  {%- capture link -%}{%- render 'ats-brand-url', handle: 'brand-method-race-wheels' -%}{%- endcapture -%}
+{%- elsif sample -%}
+  {%- assign title = '$50 Off Brake Service — Per Axle' -%}{%- assign label = 'Service coupon' -%}{%- assign expiry = 'December 31, 2026' -%}{%- assign cta = 'Book Brake Service' -%}
+  {%- assign description = '$50 off brake pad or rotor service, per axle. Show this page on your phone at the counter, or print it and bring it in.' -%}
+  {%- assign link = tc_book -%}
+{%- else -%}
+  {%- assign title = offer.title.value | default: s.title -%}
+  {%- assign label = offer.label.value | default: s.label -%}
+  {%- assign description = offer.description.value | default: s.description -%}
+  {%- assign expiry = offer.expiry.value | default: s.expiry -%}
+  {%- assign code = offer.code.value -%}
+  {%- assign link = offer.primary_link.value | default: offer.link.value | default: s.primary_link -%}
+  {%- assign cta = offer.primary_cta.value | default: offer.cta.value | default: s.primary_cta -%}
+  {%- if kind == 'coupon' -%}
+    {%- assign link = link | default: tc_book -%}{%- assign cta = cta | default: 'Book a service' -%}
+    {%- if link == '/pages/services' -%}{%- assign link = tc_book -%}{%- endif -%}
+  {%- else -%}
+    {%- assign link = link | default: tc_tires -%}{%- assign cta = cta | default: 'Shop this offer' -%}
+    {%- if link == '/pages/tire-search' -%}{%- assign link = tc_tires -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign locations = offer.locations.value | default: 'All 10 SoCal stores' -%}
+{%- if kind == 'promotion' -%}
+  {%- assign fact1_label = 'Included' -%}{%- assign fact1 = 'Free mount &amp; balance' -%}{%- assign fact2_label = 'Qualifies' -%}{%- assign fact2 = 'Set of four wheels' -%}
+  {%- unless sample -%}
+    {%- assign fact1_label = 'Your savings' -%}{%- assign fact1 = offer.offer_value.value | default: s.offer_value | default: 'See offer details' -%}
+    {%- assign fact2_label = 'How to redeem' -%}{%- assign fact2 = 'Online or in store' -%}
+  {%- endunless -%}
+{%- else -%}
+  {%- assign fact1_label = 'Covers' -%}{%- assign fact1 = 'Pads or rotors, per axle' -%}{%- assign fact2_label = 'Redeem by' -%}{%- assign fact2 = 'Phone or print' -%}
+  {%- unless sample -%}{%- assign fact1 = offer.offer_value.value | default: s.offer_value | default: 'See coupon details' -%}{%- endunless -%}
+{%- endif -%}
+{%- capture image_html -%}
+  {%- if sample and kind == 'promotion' -%}{%- render 'ats-v10-offer-sample-promotion', block: 'image' -%}
+  {%- elsif sample -%}{%- render 'ats-v10-offer-sample-coupon', block: 'image' -%}
+  {%- else -%}
+    {%- assign image = offer.image.value | default: s.image -%}
+    {%- if image != blank -%}<img src="{{ image | image_url: width: 1920 }}" alt="{{ title | escape }}" width="{{ image.width | default: 1920 }}" height="{{ image.height | default: 565 }}" fetchpriority="high" decoding="async">{%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture body_html -%}
+  {%- if sample and kind == 'promotion' -%}{%- render 'ats-v10-offer-sample-promotion', block: 'body' -%}
+  {%- elsif sample -%}{%- render 'ats-v10-offer-sample-coupon', block: 'body' -%}
+  {%- elsif offer.body.value != blank -%}{{ offer.body | metafield_tag }}
+  {%- elsif offer == blank -%}{{ s.body }}
+  {%- else -%}<p>{{ description }}</p>{%- endif -%}
+{%- endcapture -%}
+{%- capture terms_html -%}
+  {%- if sample and kind == 'promotion' -%}{%- render 'ats-v10-offer-sample-promotion', block: 'terms' -%}
+  {%- elsif sample -%}{%- render 'ats-v10-offer-sample-coupon', block: 'terms' -%}
+  {%- else -%}
+    {%- assign terms = offer.terms.value | default: s.terms | default: 'Availability, eligibility and final price are confirmed by the store. Ask an advisor for exclusions and full details.' -%}
+    {%- assign lines = terms | newline_to_br | split: '<br />' -%}
+    <ul>{%- for line in lines -%}{%- assign t = line | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}</ul>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture faq_html -%}
+  {%- assign faqs = offer.faq_items.value | default: offer.faqs.value -%}
+  {%- if sample and kind == 'promotion' -%}{%- render 'ats-v10-offer-sample-promotion', block: 'faq' -%}
+  {%- elsif sample -%}{%- render 'ats-v10-offer-sample-coupon', block: 'faq' -%}
+  {%- elsif faqs != blank -%}
+    {%- for faq in faqs -%}<details class="qa"{% if forloop.first %} open{% endif %}><summary><span>{{ faq.question.value }}</span><span class="ic" aria-hidden="true">+</span></summary><div class="qa-a">{{ faq.answer | metafield_tag }}</div></details>{%- endfor -%}
+  {%- elsif kind == 'promotion' -%}<details class="qa" open><summary><span>How do I redeem this offer?</span><span class="ic" aria-hidden="true">+</span></summary><div class="qa-a"><p>Follow the steps above, or show this page to an advisor at your American Tire Stores location.</p></div></details><details class="qa"><summary><span>Can I combine this with another offer?</span><span class="ic" aria-hidden="true">+</span></summary><div class="qa-a"><p>Each offer has its own conditions. Your store can confirm which current offers may be combined.</p></div></details><details class="qa"><summary><span>Which stores honour this offer?</span><span class="ic" aria-hidden="true">+</span></summary><div class="qa-a"><p>All ten American Tire Stores locations across Southern California, listed below.</p></div></details>
+  {%- else -%}<details class="qa" open><summary><span>Do I need to print the coupon?</span><span class="ic" aria-hidden="true">+</span></summary><div class="qa-a"><p>No. Showing this page on your phone at the counter works the same way. The print option is there for anyone who prefers paper.</p></div></details><details class="qa"><summary><span>Can I combine this with another offer?</span><span class="ic" aria-hidden="true">+</span></summary><div class="qa-a"><p>Each offer has its own conditions. Your store can confirm which current offers may be combined.</p></div></details><details class="qa"><summary><span>Which stores accept it?</span><span class="ic" aria-hidden="true">+</span></summary><div class="qa-a"><p>All ten American Tire Stores locations across Southern California, listed below.</p></div></details>{%- endif -%}
+{%- endcapture -%}
+{%- capture related_html -%}
+  {%- render 'ats-v10-offer-cards', kind: kind, style: 'promo', group: 'all', skip_id: offer.system.id, limit: 3 -%}
+{%- endcapture -%}
+{%- assign related_html = related_html | strip -%}
+{%- if related_html == blank and sample -%}
+  {%- capture related_html -%}
+    {%- if kind == 'promotion' -%}{%- render 'ats-v10-offer-sample-promotion', block: 'related' -%}{%- else -%}{%- render 'ats-v10-offer-sample-coupon', block: 'related' -%}{%- endif -%}
+  {%- endcapture -%}
+{%- endif -%}
+{%- if kind == 'promotion' -%}
+  {%- render 'ats-v10-offer-promotion', sample: sample, title: title, label: label, description: description, expiry: expiry, code: code, link: link, cta: cta, locations: locations, fact1_label: fact1_label, fact1: fact1, fact2_label: fact2_label, fact2: fact2, image_html: image_html, body_html: body_html, terms_html: terms_html, faq_html: faq_html, related_html: related_html, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book -%}
+  {%- if sample -%}{%- render 'ats-v10-offer-sample-promotion', block: 'schema' -%}{%- endif -%}
+{%- else -%}
+  {%- render 'ats-v10-offer-coupon', sample: sample, title: title, label: label, description: description, expiry: expiry, code: code, link: link, cta: cta, locations: locations, fact1_label: fact1_label, fact1: fact1, fact2_label: fact2_label, fact2: fact2, image_html: image_html, body_html: body_html, terms_html: terms_html, faq_html: faq_html, related_html: related_html, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book -%}
+  {%- if sample -%}{%- render 'ats-v10-offer-sample-coupon', block: 'schema' -%}{%- endif -%}
+{%- endif -%}

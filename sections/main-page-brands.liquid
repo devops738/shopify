@@ -1,0 +1,869 @@
+{%- capture tc_tires -%}{%- render 'ats-tc-url', kind: 'tires' -%}{%- endcapture -%}{%- assign tc_tires = tc_tires | strip -%}
+{%- capture tc_wheels -%}{%- render 'ats-tc-url', kind: 'wheels' -%}{%- endcapture -%}{%- assign tc_wheels = tc_wheels | strip -%}
+{%- capture tc_packages -%}{%- render 'ats-tc-url', kind: 'packages' -%}{%- endcapture -%}{%- assign tc_packages = tc_packages | strip -%}
+{%- capture tc_book -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}{%- assign tc_book = tc_book | strip -%}
+<link rel="preload" as="image" href="{{ 'v10-88344fb061ad.webp' | asset_url }}" media="(min-width:601px)" fetchpriority="high">
+<link rel="preload" as="image" href="{{ 'v10-88344fb061ad-m.webp' | asset_url }}" media="(max-width:600px)" fetchpriority="high">
+<div class="crumbs"><div class="wrap"><a href="/">Home</a> <span>›</span> <b>Brands</b></div></div>
+<section class="wh-hero">
+  <div class="wh-hero__bg" role="img" aria-label="Custom wheels in front of an American Tire Stores service center"></div>
+  <div class="wh-hero__scrim"></div>
+  <div class="wrap">
+    <div class="wh-hero__copy">
+    <div class="sec-eye">Brands · 10 Southern California stores</div>
+    <h1>Tire &amp; Wheel Brands<br>We Carry</h1>
+    <p class="lead">American Tire Stores carries <b>36 tire brands and 70 wheel brands</b> across ten stores in Southern California. Open a brand to read about it, or enter your vehicle and we will show which of them actually fit — with a fitted price at the store you pick, before anything is ordered.</p>
+    <div class="wh-hero__cta">
+      <a class="btn btn-red" href="#tireBrands">Tire brands&nbsp;→</a>
+      <a class="btn btn-outline-dark" href="#wheelBrands">Wheel brands&nbsp;→</a>
+    </div>
+    <div class="wh-hero__badges">
+      <span><b style="color:#6ee7a0">✓</b> <b>Fitment checked before you buy</b></span>
+      <span><b style="color:#6ee7a0">✓</b> <b>Fitted price, not a list price</b></span>
+      <span><b style="color:#6ee7a0">✓</b> <b>Installed at your store</b></span>
+    </div>
+  </div>
+  </div>
+</section>
+<section class="block" id="brandDir" style="padding-bottom:0"><div class="wrap">
+  <div class="bx-bar">
+    <label class="bx-field">
+      <span class="sr-only">Filter brands by name</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="bx-mag"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <input type="search" id="bxFilter" placeholder="Search 106 brands…" oninput="bxRender()" autocomplete="off">
+    </label>
+    <span class="bx-readout" id="bxCount" role="status" aria-live="polite">106 brands</span>
+    <span class="bx-jump">
+      <a href="#tireBrands">Tires <b>36</b></a>
+      <a href="#wheelBrands">Wheels <b>70</b></a>
+    </span>
+  </div>
+</div></section>
+<section class="block" id="tireBrands"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-eye">36 brands · 10 Southern California stores</div>
+    <h2>Tire Brands We Carry</h2>
+    <p>Pick a brand to read about it, or go straight to tire search and enter your vehicle — we will show which of these actually fit it, and what they cost fitted at the store you choose.</p>
+  </div>
+  <nav class="bx-az" aria-label="Jump to a letter in the tire brands"><a href="#tire-A">A</a><a href="#tire-B">B</a><a href="#tire-C">C</a><a href="#tire-D">D</a><a href="#tire-F">F</a><a href="#tire-G">G</a><a href="#tire-H">H</a><a href="#tire-I">I</a><a href="#tire-K">K</a><a href="#tire-L">L</a><a href="#tire-M">M</a><a href="#tire-N">N</a><a href="#tire-P">P</a><a href="#tire-R">R</a><a href="#tire-S">S</a><a href="#tire-U">U</a><a href="#tire-Y">Y</a><a href="#tire-Z">Z</a></nav>
+  <div class="bx-grid" id="tireGrid" data-kind="tire"><a class="bx-card" id="tire-A" href="{% render 'ats-brand-url', handle: 'brand-americus-tires' %}" title="Americus"><img src="{{ 'v10-dc5971827f42.png' | asset_url }}" alt="Americus" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-amp-tires' %}" title="AMP"><img src="{{ 'v10-105193190051.webp' | asset_url }}" alt="AMP" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-arroyo-tires' %}" title="Arroyo"><img src="{{ 'v10-1037d458ed9a.webp' | asset_url }}" alt="Arroyo" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-atturo-tires' %}" title="Atturo"><img src="{{ 'v10-82f3c8f4f79b.webp' | asset_url }}" alt="Atturo" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-B" href="{% render 'ats-brand-url', handle: 'brand-bfgoodrich-tires' %}" title="BFGoodrich"><img src="{{ 'v10-9a5ffba33f84.png' | asset_url }}" alt="BFGoodrich" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-C" href="{% render 'ats-brand-url', handle: 'brand-carlisle-tires' %}" title="Carlisle"><img src="{{ 'v10-49ff3f8675c1.png' | asset_url }}" alt="Carlisle" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-castle-rock-tires' %}" title="Castle Rock"><img src="{{ 'v10-69221abfa632.png' | asset_url }}" alt="Castle Rock" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-continental-tires' %}" title="Continental"><img src="{{ 'v10-06efb4cde7e1.png' | asset_url }}" alt="Continental" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-cooper-tires' %}" title="Cooper"><img src="{{ 'v10-97abf23d273f.png' | asset_url }}" alt="Cooper" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-D" href="{% render 'ats-brand-url', handle: 'brand-dick-cepek-tires' %}" title="Dick Cepek"><img src="{{ 'v10-f30fa297808b.png' | asset_url }}" alt="Dick Cepek" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-dunlop-tires' %}" title="Dunlop"><img src="{{ 'v10-b307d4ae1131.png' | asset_url }}" alt="Dunlop" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-dynatrac-tires' %}" title="Dynatrac"><img src="{{ 'v10-a08c28530ca6.png' | asset_url }}" alt="Dynatrac" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-F" href="{% render 'ats-brand-url', handle: 'brand-falken-tires' %}" title="Falken"><img src="{{ 'v10-7d8058f69f76.png' | asset_url }}" alt="Falken" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-forceland-tires' %}" title="Forceland"><img src="{{ 'v10-7505e79c0731.png' | asset_url }}" alt="Forceland" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-G" href="{% render 'ats-brand-url', handle: 'brand-general-tires' %}" title="General"><img src="{{ 'v10-6adc6952ab1f.webp' | asset_url }}" alt="General" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-gladiator-tires' %}" title="Gladiator"><img src="{{ 'v10-fb723ef19460.webp' | asset_url }}" alt="Gladiator" loading="lazy" decoding="async"></a><a class="bx-card bx-card--dark" href="{% render 'ats-brand-url', handle: 'brand-goodyear-tires' %}" title="Goodyear"><img src="{{ 'v10-528b0f973570.webp' | asset_url }}" alt="Goodyear" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-H" href="{% render 'ats-brand-url', handle: 'brand-hankook-tires' %}" title="Hankook"><img src="{{ 'v10-cf5c1e54edd8.webp' | asset_url }}" alt="Hankook" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-I" href="{% render 'ats-brand-url', handle: 'brand-ironman-tires' %}" title="Ironman"><img src="{{ 'v10-1b91b7d83774.png' | asset_url }}" alt="Ironman" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-K" href="{% render 'ats-brand-url', handle: 'brand-kelly-tires' %}" title="Kelly"><img src="{{ 'v10-a13f8316e778.webp' | asset_url }}" alt="Kelly" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-kumho-tires' %}" title="Kumho"><img src="{{ 'v10-45155a0a6edb.webp' | asset_url }}" alt="Kumho" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-L" href="{% render 'ats-brand-url', handle: 'brand-lexani-tires' %}" title="Lexani"><img src="{{ 'v10-fa2540e16b9b.webp' | asset_url }}" alt="Lexani" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-lionhart-tires' %}" title="Lionhart"><img src="{{ 'v10-f785dc403946.webp' | asset_url }}" alt="Lionhart" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-M" href="{% render 'ats-brand-url', handle: 'brand-mastercraft-tires' %}" title="Mastercraft"><img src="{{ 'v10-9effaf6828ae.png' | asset_url }}" alt="Mastercraft" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-mastertrack-tires' %}" title="Mastertrack"><img src="{{ 'v10-271a6b2a2f27.png' | asset_url }}" alt="Mastertrack" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-michelin-tires' %}" title="Michelin"><img src="{{ 'v10-cedf1be86552.webp' | asset_url }}" alt="Michelin" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-mickey-thompson-tires' %}" title="Mickey Thompson"><img src="{{ 'v10-097d0179f214.png' | asset_url }}" alt="Mickey Thompson" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-N" href="{% render 'ats-brand-url', handle: 'brand-nexen-tires' %}" title="Nexen"><img src="{{ 'v10-c81334bf624c.webp' | asset_url }}" alt="Nexen" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-nitto-tires' %}" title="Nitto"><img src="{{ 'v10-f18bc05a221b.webp' | asset_url }}" alt="Nitto" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-P" href="{% render 'ats-brand-url', handle: 'brand-pirelli-tires' %}" title="Pirelli"><img src="{{ 'v10-e88697bc8c9b.webp' | asset_url }}" alt="Pirelli" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-R" href="{% render 'ats-brand-url', handle: 'brand-rbp-tires' %}" title="RBP"><img src="{{ 'v10-bd724fe64ebb.png' | asset_url }}" alt="RBP" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-roadmaster-tires' %}" title="Roadmaster"><img src="{{ 'v10-c0b9a2c55b41.png' | asset_url }}" alt="Roadmaster" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-S" href="{% render 'ats-brand-url', handle: 'brand-sumitomo-tires' %}" title="Sumitomo"><img src="{{ 'v10-730b6f113dcf.webp' | asset_url }}" alt="Sumitomo" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-U" href="{% render 'ats-brand-url', handle: 'brand-uniroyal-tires' %}" title="Uniroyal"><img src="{{ 'v10-e26c2b63bdf9.png' | asset_url }}" alt="Uniroyal" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-Y" href="{% render 'ats-brand-url', handle: 'brand-yokohama-tires' %}" title="Yokohama"><img src="{{ 'v10-8b61168213a6.webp' | asset_url }}" alt="Yokohama" loading="lazy" decoding="async"></a><a class="bx-card" id="tire-Z" href="{% render 'ats-brand-url', handle: 'brand-zestino-tires' %}" title="Zestino"><img src="{{ 'v10-8ee975b7b695.webp' | asset_url }}" alt="Zestino" loading="lazy" decoding="async"></a></div>
+  <p class="bx-empty" id="tireEmpty" hidden=""></p>
+  <p class="bx-plain"><b>36 tire brands:</b> Americus, AMP, Arroyo, Atturo, BFGoodrich, Carlisle, Castle Rock, Continental, Cooper, Dick Cepek, Dunlop, Dynatrac, Falken, Forceland, General, Gladiator, Goodyear, Hankook, Ironman, Kelly, Kumho, Lexani, Lionhart, Mastercraft, Mastertrack, Michelin, Mickey Thompson, Nexen, Nitto, Pirelli, RBP, Roadmaster, Sumitomo, Uniroyal, Yokohama and Zestino.</p>
+  <div class="bx-cta">
+    <a class="btn btn-red" href="{{ tc_tires }}" data-tc="tires">Find tires for my vehicle&nbsp;→</a>
+  </div>
+</div></section>
+<section class="block alt" id="wheelBrands"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-eye">70 brands · 10 Southern California stores</div>
+    <h2>Wheel Brands We Carry</h2>
+    <p>From replica and street to off-road and forged. Pick a brand, or enter your vehicle in wheel search and we will check bolt pattern, offset, centre bore and clearance before anything is ordered.</p>
+  </div>
+  <nav class="bx-az" aria-label="Jump to a letter in the wheel brands"><a href="#wheel-A">A</a><a href="#wheel-B">B</a><a href="#wheel-C">C</a><a href="#wheel-D">D</a><a href="#wheel-E">E</a><a href="#wheel-F">F</a><a href="#wheel-G">G</a><a href="#wheel-H">H</a><a href="#wheel-I">I</a><a href="#wheel-K">K</a><a href="#wheel-L">L</a><a href="#wheel-M">M</a><a href="#wheel-N">N</a><a href="#wheel-O">O</a><a href="#wheel-P">P</a><a href="#wheel-R">R</a><a href="#wheel-S">S</a><a href="#wheel-T">T</a><a href="#wheel-U">U</a><a href="#wheel-V">V</a><a href="#wheel-W">W</a><a href="#wheel-X">X</a></nav>
+  <div class="bx-grid" id="wheelGrid" data-kind="wheel"><a class="bx-card" id="wheel-A" href="{% render 'ats-brand-url', handle: 'brand-advanti-racing-wheels' %}" title="Advanti Racing"><img src="{{ 'v10-fa71759e35cf.png' | asset_url }}" alt="Advanti Racing" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-allied-wheels' %}" title="Allied"><img src="{{ 'v10-a79dc4226971.webp' | asset_url }}" alt="Allied" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-allied-pacer-wheels' %}" title="Allied - Pacer"><img src="{{ 'v10-c0a3f121d01a.png' | asset_url }}" alt="Allied - Pacer" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-american-racing-wheels' %}" title="American Racing"><img src="{{ 'v10-938eb5cdcd65.png' | asset_url }}" alt="American Racing" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-american-replica-wheel-wheels' %}" title="American Replica Wheel"><img src="{{ 'v10-03d55be5fa9b.png' | asset_url }}" alt="American Replica Wheel" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-american-truxx-wheels' %}" title="American Truxx"><img src="{{ 'v10-5eea74e99700.png' | asset_url }}" alt="American Truxx" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-asanti-wheels' %}" title="Asanti"><img src="{{ 'v10-16c2060af7e6.png' | asset_url }}" alt="Asanti" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-B" href="{% render 'ats-brand-url', handle: 'brand-black-rhino-wheels' %}" title="Black Rhino"><img src="{{ 'v10-7520a49ef031.png' | asset_url }}" alt="Black Rhino" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-black-rock-wheels' %}" title="Black Rock"><img src="{{ 'v10-a35649e95eb5.png' | asset_url }}" alt="Black Rock" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-boyd-coddington-wheels' %}" title="Boyd Coddington"><img src="{{ 'v10-6cb78780d63f.png' | asset_url }}" alt="Boyd Coddington" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-C" href="{% render 'ats-brand-url', handle: 'brand-cali-off-road-wheels' %}" title="Cali Off-Road"><img src="{{ 'v10-29e1933f6695.png' | asset_url }}" alt="Cali Off-Road" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-centerline-wheels' %}" title="Centerline"><img src="{{ 'v10-712aa3b1a617.png' | asset_url }}" alt="Centerline" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-cragar-wheels' %}" title="Cragar"><img src="{{ 'v10-8f2d2804e123.png' | asset_url }}" alt="Cragar" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-cray-wheels' %}" title="Cray"><img src="{{ 'v10-e2c59871a467.png' | asset_url }}" alt="Cray" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-cruiser-alloy-wheels' %}" title="Cruiser Alloy"><img src="{{ 'v10-913cd64f0576.png' | asset_url }}" alt="Cruiser Alloy" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-D" href="{% render 'ats-brand-url', handle: 'brand-deegan-38-wheels' %}" title="Deegan 38"><img src="{{ 'v10-e64ef69405a8.png' | asset_url }}" alt="Deegan 38" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-dolce-luxury-wheels' %}" title="Dolce Luxury"><img src="{{ 'v10-f9e27e62ddc5.png' | asset_url }}" alt="Dolce Luxury" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-dolce-performance-wheels' %}" title="Dolce Performance"><img src="{{ 'v10-43c0e67e11b0.png' | asset_url }}" alt="Dolce Performance" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-drifz-wheels' %}" title="Drifz"><img src="{{ 'v10-b1373d839b12.png' | asset_url }}" alt="Drifz" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-dropstars-wheels' %}" title="Dropstars"><img src="{{ 'v10-625e754fa6fb.png' | asset_url }}" alt="Dropstars" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-dropstars-trail-series-wheels' %}" title="Dropstars Trail Series"><img src="{{ 'v10-8ce05fa0dd3e.png' | asset_url }}" alt="Dropstars Trail Series" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-dub-wheels' %}" title="DUB"><img src="{{ 'v10-6d030c323009.png' | asset_url }}" alt="DUB" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-E" href="{% render 'ats-brand-url', handle: 'brand-edge-off-road-wheels' %}" title="Edge Off Road"><img src="{{ 'v10-120d2be69612.png' | asset_url }}" alt="Edge Off Road" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-edge-street-wheels' %}" title="Edge Street"><img src="{{ 'v10-53a4f603e720.png' | asset_url }}" alt="Edge Street" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-F" href="{% render 'ats-brand-url', handle: 'brand-focal-wheels' %}" title="Focal"><img src="{{ 'v10-66e846d85b12.png' | asset_url }}" alt="Focal" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-foose-wheels' %}" title="Foose"><img src="{{ 'v10-6b425ea2cfd1.png' | asset_url }}" alt="Foose" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-fuel-offroad-wheels' %}" title="Fuel Off-Road"><img src="{{ 'v10-9eb99b04151e.png' | asset_url }}" alt="Fuel Off-Road" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-G" href="{% render 'ats-brand-url', handle: 'brand-gear-alloy-wheels' %}" title="Gear Alloy"><img src="{{ 'v10-6b21dbe0e23d.png' | asset_url }}" alt="Gear Alloy" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-gear-offroad-wheels' %}" title="Gear Off Road"><img src="{{ 'v10-05d4daef4fd9.png' | asset_url }}" alt="Gear Off Road" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-H" href="{% render 'ats-brand-url', handle: 'brand-helo-wheels' %}" title="Helo"><img src="{{ 'v10-91894b173916.png' | asset_url }}" alt="Helo" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-I" href="{% render 'ats-brand-url', handle: 'brand-ion-wheels' %}" title="Ion"><img src="{{ 'v10-e21d378287ce.png' | asset_url }}" alt="Ion" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-K" href="{% render 'ats-brand-url', handle: 'brand-katana-wheels' %}" title="Katana"><img src="{{ 'v10-f58b0e43bdcf.webp' | asset_url }}" alt="Katana" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-kmc-wheels' %}" title="KMC"><img src="{{ 'v10-ff9911cca03d.png' | asset_url }}" alt="KMC" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-konig-wheels' %}" title="Konig"><img src="{{ 'v10-7422f32bd18e.png' | asset_url }}" alt="Konig" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-kraze-wheels' %}" title="Kraze"><img src="{{ 'v10-ff9fa0fd7fea.webp' | asset_url }}" alt="Kraze" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-L" href="{% render 'ats-brand-url', handle: 'brand-level-8-wheels' %}" title="Level 8"><img src="{{ 'v10-7ff6a710c763.png' | asset_url }}" alt="Level 8" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-lock-offroad-wheels' %}" title="Lock Offroad"><img src="{{ 'v10-8dc5f018c9f2.png' | asset_url }}" alt="Lock Offroad" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-M" href="{% render 'ats-brand-url', handle: 'brand-mamba-wheels' %}" title="Mamba"><img src="{{ 'v10-a6eb74030a18.png' | asset_url }}" alt="Mamba" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-maxxim-wheels' %}" title="Maxxim"><img src="{{ 'v10-8c100995a5b3.png' | asset_url }}" alt="Maxxim" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-mayhem-wheels' %}" title="Mayhem"><img src="{{ 'v10-523d1d93f2b2.png' | asset_url }}" alt="Mayhem" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-mazzi-wheels' %}" title="Mazzi"><img src="{{ 'v10-a51d2f423de8.png' | asset_url }}" alt="Mazzi" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-method-race-wheels' %}" title="Method Race Wheels"><img src="{{ 'v10-dcc9c3ab7533.png' | asset_url }}" alt="Method Race Wheels" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-motegi-racing-wheels' %}" title="Motegi Racing"><img src="{{ 'v10-6813a957f587.png' | asset_url }}" alt="Motegi Racing" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-motiv-wheels' %}" title="Motiv"><img src="{{ 'v10-09731c9cd13c.png' | asset_url }}" alt="Motiv" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-moto-metal-wheels' %}" title="Moto Metal"><img src="{{ 'v10-962a7019caa4.png' | asset_url }}" alt="Moto Metal" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-msa-offroad-wheels' %}" title="MSA Off-Road"><img src="{{ 'v10-cc44e0cf376f.png' | asset_url }}" alt="MSA Off-Road" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-N" href="{% render 'ats-brand-url', handle: 'brand-niche-wheels' %}" title="Niche"><img src="{{ 'v10-211a32966497.png' | asset_url }}" alt="Niche" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-O" href="{% render 'ats-brand-url', handle: 'brand-oep-wheels' %}" title="OEP"><img src="{{ 'v10-3a2c8993d445.png' | asset_url }}" alt="OEP" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-oe-performance-wheels' %}" title="OE Performance"><img src="{{ 'v10-0222aab4a0ef.png' | asset_url }}" alt="OE Performance" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-ohm-wheels' %}" title="Ohm"><img src="{{ 'v10-4038f2df1c32.webp' | asset_url }}" alt="Ohm" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-P" href="{% render 'ats-brand-url', handle: 'brand-pacer-wheels' %}" title="Pacer"><img src="{{ 'v10-34a61572e68d.png' | asset_url }}" alt="Pacer" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-pacer-trailer-wheels' %}" title="Pacer Trailer"><img src="{{ 'v10-ea2572c69582.png' | asset_url }}" alt="Pacer Trailer" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-performance-replicas-wheels' %}" title="Performance Replicas"><img src="{{ 'v10-523704a7698e.png' | asset_url }}" alt="Performance Replicas" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-petrol-wheels' %}" title="Petrol"><img src="{{ 'v10-d980f6a80233.webp' | asset_url }}" alt="Petrol" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-platinum-wheels' %}" title="Platinum"><img src="{{ 'v10-2f7fd9481fa5.png' | asset_url }}" alt="Platinum" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-pro-comp-wheels' %}" title="Pro Comp"><img src="{{ 'v10-f35e11a0c524.png' | asset_url }}" alt="Pro Comp" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-R" href="{% render 'ats-brand-url', handle: 'brand-ridler-wheels' %}" title="Ridler"><img src="{{ 'v10-6a9dbb54a919.png' | asset_url }}" alt="Ridler" loading="lazy" decoding="async"></a><a class="bx-card bx-card--dark" href="{% render 'ats-brand-url', handle: 'brand-rotiform-wheels' %}" title="Rotiform"><img src="{{ 'v10-ae0678e3881a.png' | asset_url }}" alt="Rotiform" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-S" href="{% render 'ats-brand-url', handle: 'brand-sota-offroad-wheels' %}" title="SOTA Offroad"><img src="{{ 'v10-5569fb6fa908.png' | asset_url }}" alt="SOTA Offroad" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-status-wheels' %}" title="Status"><img src="{{ 'v10-1a1fb0554692.png' | asset_url }}" alt="Status" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-T" href="{% render 'ats-brand-url', handle: 'brand-tis-wheels' %}" title="TIS"><img src="{{ 'v10-d7644c12ba34.png' | asset_url }}" alt="TIS" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-tis-motorsports-wheels' %}" title="TIS Motorsports"><img src="{{ 'v10-d64508f60a61.png' | asset_url }}" alt="TIS Motorsports" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-touren-wheels' %}" title="Touren"><img src="{{ 'v10-db18cee728b4.png' | asset_url }}" alt="Touren" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-tsw-wheels' %}" title="TSW"><img src="{{ 'v10-bb975fcca2ab.png' | asset_url }}" alt="TSW" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-U" href="{% render 'ats-brand-url', handle: 'brand-ultra-wheels' %}" title="Ultra"><img src="{{ 'v10-25eb5aacfe6e.png' | asset_url }}" alt="Ultra" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-us-mag-wheels' %}" title="US Mags"><img src="{{ 'v10-59be40cb068d.png' | asset_url }}" alt="US Mags" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-V" href="{% render 'ats-brand-url', handle: 'brand-victor-equipment-wheels' %}" title="Victor Equipment"><img src="{{ 'v10-0547da10db42.png' | asset_url }}" alt="Victor Equipment" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-vision-wheels' %}" title="Vision Wheel"><img src="{{ 'v10-cbb296d5e3d6.png' | asset_url }}" alt="Vision Wheel" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-W" href="{% render 'ats-brand-url', handle: 'brand-worx-wheels' %}" title="Worx"><img src="{{ 'v10-64a7a173d8e7.png' | asset_url }}" alt="Worx" loading="lazy" decoding="async"></a><a class="bx-card" id="wheel-X" href="{% render 'ats-brand-url', handle: 'brand-xd-wheels' %}" title="XD"><img src="{{ 'v10-fec8cff6cb2f.png' | asset_url }}" alt="XD" loading="lazy" decoding="async"></a></div>
+  <p class="bx-empty" id="wheelEmpty" hidden=""></p>
+  <p class="bx-plain"><b>70 wheel brands:</b> Advanti Racing, Allied, Allied - Pacer, American Racing, American Replica Wheel, American Truxx, Asanti, Black Rhino, Black Rock, Boyd Coddington, Cali Off-Road, Centerline, Cragar, Cray, Cruiser Alloy, Deegan 38, Dolce Luxury, Dolce Performance, Drifz, Dropstars, Dropstars Trail Series, DUB, Edge Off Road, Edge Street, Focal, Foose, Fuel Off-Road, Gear Alloy, Gear Off Road, Helo, Ion, Katana, KMC, Konig, Kraze, Level 8, Lock Offroad, Mamba, Maxxim, Mayhem, Mazzi, Method Race Wheels, Motegi Racing, Motiv, Moto Metal, MSA Off-Road, Niche, OEP, OE Performance, Ohm, Pacer, Pacer Trailer, Performance Replicas, Petrol, Platinum, Pro Comp, Ridler, Rotiform, SOTA Offroad, Status, TIS, TIS Motorsports, Touren, TSW, Ultra, US Mags, Victor Equipment, Vision Wheel, Worx and XD.</p>
+  <div class="bx-cta">
+    <a class="btn btn-red" href="/pages/wheel-brands">Find wheels for my vehicle&nbsp;→</a>
+  </div>
+</div></section>
+<section class="block" id="fitsMine" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-eye">The part that matters</div>
+    <h2>Which of These Fit Your Vehicle?</h2>
+    <p>A brand only matters once it fits. Tell us the vehicle and we will narrow 106 brands down
+       to the ones made for it — then price them fitted at the store you pick.</p>
+  </div>
+  <div class="fit-box">
+    <div class="fit-row">
+      <label><span class="sr-only">Year</span>
+        <select id="bYear" onchange="bReady()"><option value="">Year</option>{% assign y = 'now' | date: '%Y' | plus: 1 %}{% for i in (1990..y) reversed %}<option value="{{ i }}">{{ i }}</option>{% endfor %}</select></label>
+      <label><span class="sr-only">Make</span>
+        <select id="bMake" onchange="bReady()"><option value="">Make</option>{% assign makes = 'Acura,Alfa Romeo,Audi,BMW,Buick,Cadillac,Chevrolet,Chrysler,Dodge,Fiat,Ford,Genesis,GMC,Honda,Hyundai,Infiniti,Jaguar,Jeep,Kia,Land Rover,Lexus,Lincoln,Mazda,Mercedes-Benz,Mini,Mitsubishi,Nissan,Porsche,Ram,Subaru,Tesla,Toyota,Volkswagen,Volvo' | split: ',' %}{% for m in makes %}<option>{{ m }}</option>{% endfor %}</select></label>
+      <label><span class="sr-only">Store</span>
+        <select id="bStore" onchange="bReady()"><option value="">Store (optional)</option>{% capture sd %}{% render 'ats-store-data' %}{% endcapture %}{% assign rows = sd | strip | split: ';;' %}{% for row in rows %}{% assign o = row | strip | split: '|' %}<option value="{{ o[2] }}">{{ o[0] }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="fit-go">
+      <a class="btn btn-red" id="bGoTires" href="{{ tc_tires }}" data-tc="tires">Show tires that fit&nbsp;→</a>
+      <a class="btn btn-outline-dark" id="bGoWheels" href="{{ tc_wheels }}" data-tc="wheels">Show wheels that fit&nbsp;→</a>
+    </div>
+    <p class="fit-note" id="bNote">Pick a vehicle and we will carry it through to search.</p>
+  </div>
+</div></section>
+<section class="block alt" id="brandOffers"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-eye">Running now</div>
+    <h2>Current Offers on These Brands</h2>
+    <p>Manufacturer rebates and store offers change through the year. These are the ones running
+       at the moment — the offers page has the full list and the terms.</p>
+  </div>
+  <div class="off-grid">
+    <a class="off-card" href="/pages/promotions">
+      <span class="off-tag">Tires</span>
+      <h3>Buy 3, Get 1 Free</h3>
+      <p>On most tires, across the major brands in the directory above.</p>
+      <span class="rlink">See the offer&nbsp;→</span></a>
+    <a class="off-card" href="/pages/promotions">
+      <span class="off-tag">Manufacturer rebates</span>
+      <h3>Up to $100 Back</h3>
+      <p>Current rebates include General, Kumho and Pirelli. Terms and end dates vary by brand.</p>
+      <span class="rlink">See the rebates&nbsp;→</span></a>
+    <a class="off-card" href="/pages/promotions">
+      <span class="off-tag">Wheels</span>
+      <h3>$20–$45 Off a Set of Four</h3>
+      <p>On selected wheel brands, including Method, TIS, Lock Offroad and Vision.</p>
+      <span class="rlink">See wheel offers&nbsp;→</span></a>
+  </div>
+  <p class="off-foot">Offers apply to qualifying purchases and can be combined with
+     <a href="/pages/financing">financing from $0 down</a>. Ask your store what is current before you buy.</p>
+</div></section>
+<section class="block" id="howToChoose"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-eye">Before you pick</div>
+    <h2>How to Choose a Tire or Wheel Brand</h2>
+    <p>The honest version, from people who fit them every day.</p>
+  </div>
+  <div class="choose-grid">
+    <article class="choose">
+      <h3>Does the brand actually matter?</h3>
+      <p>Less than the specific model does. A mid-tier brand’s touring tire will usually
+         out-perform a premium brand’s entry-level line on the same car. Brand tells you
+         roughly what a company is good at; the model and its ratings tell you how it behaves in
+         the rain, how long it lasts, and how loud it is.</p>
+    </article>
+    <article class="choose">
+      <h3>Premium, mid-tier or value?</h3>
+      <p><b>Premium</b> buys you wet braking, tread life and a quiet ride, and it costs the most.
+         <b>Mid‑tier</b> is where most drivers land — most of the performance, noticeably less
+         money. <b>Value</b> makes sense on a second car, a short-term keep, or a size that is hard
+         to find. All three are on this page; none of them is wrong.</p>
+    </article>
+    <article class="choose">
+      <h3>What decides it for tires</h3>
+      <p>Size and load rating are not negotiable — get those wrong and nothing else counts.
+         After that: the weather you actually drive in, how many miles you cover, and whether you
+         want quiet or grip. Treadwear, traction and temperature grades are on the sidewall and
+         worth comparing.</p>
+    </article>
+    <article class="choose">
+      <h3>What decides it for wheels</h3>
+      <p>Fitment first: bolt pattern, offset, centre bore and clearance. A wheel that looks right
+         and fits wrong will rub, foul a caliper, or throw your speedo out. Then weight — a
+         heavier wheel dulls acceleration and ride — then finish, which decides how it copes
+         with brake dust, salt and kerbs.</p>
+    </article>
+    <article class="choose">
+      <h3>Do all four have to match?</h3>
+      <p>Tires: yes on an axle, and strongly preferred across all four — mismatched tread
+         depths upset ABS and, on all-wheel drive, can damage the drivetrain. Wheels: yes for
+         appearance, though staggered setups run different widths front and rear on purpose.</p>
+    </article>
+    <article class="choose">
+      <h3>Can I mix a tire brand and a wheel brand?</h3>
+      <p>Yes, and most packages do. The two are specified together against your vehicle —
+         the tire has to suit the wheel’s width and diameter, not the badge on it.</p>
+    </article>
+  </div>
+</div></section>
+<section class="block dark" id="whyHere" style="background:linear-gradient(165deg,#0e2444,#13315f)"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-eye">Why buy here</div>
+    <h2>Same Brands. The Difference Is What Comes With Them.</h2>
+    <p>Most of these brands are sold everywhere. What changes is who fits them, what it costs
+       out the door, and what happens if something goes wrong afterwards.</p>
+  </div>
+  <div class="usp-cards"><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-60bb3a748b46-480.webp' | asset_url }} 480w, {{ 'v10-60bb3a748b46.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-60bb3a748b46.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Nationwide warranty</h3><p>Coverage that travels with you, wherever you drive.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-c9c8e77eaa9b-480.webp' | asset_url }} 480w, {{ 'v10-c9c8e77eaa9b.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-c9c8e77eaa9b.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2l-6 6a1.8 1.8 0 0 0 2.5 2.5l6-6a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.3-.3-.3-2.3z"></path><path d="M4 4l5 5M3.5 6.5l3-3"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Certified technicians</h3><p>Trained pros handling every install and service.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-06e2a15471b1-480.webp' | asset_url }} 480w, {{ 'v10-06e2a15471b1.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-06e2a15471b1.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="13.5" r="7"></circle><circle cx="10" cy="13.5" r="2.8"></circle><path d="M17.5 2.5l4 1.6v3.2c0 2.3-1.6 4.2-4 5.1-2.4-.9-4-2.8-4-5.1V4.1z"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Road hazard protection</h3><p>Optional coverage against the pothole you didn't see.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-4e086362cf6a-480.webp' | asset_url }} 480w, {{ 'v10-4e086362cf6a.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-4e086362cf6a.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"></path><path d="M14.4 8.6h-3a1.4 1.4 0 0 0 0 2.8h1.2a1.4 1.4 0 0 1 0 2.8H9.6M12 7.2v1.4M12 14.2v1.4"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Fair, upfront pricing</h3><p>Out-the-door pricing before you commit. No surprises.</p></div></div></div></div>
+</div></section>
+<section class="block" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Near you</div><h2>Shop These Brands at a Store Near You</h2>
+    <p style="color:var(--slate);font-size:15px">What is on the shelf varies by location. Pick the store nearest you to check availability, get a fitted price, or book installation.</p></div>
+  <div class="loc-cards" id="locCards">
+{% render 'ats-v10-store-cards', link_text: 'Store details' %}
+</div>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Keep exploring</div><h2>Related Pages</h2></div>
+  <div class="wh-related">
+    <a class="wh-rcard" href="/pages/tire-search"><div class="wh-rcard__img"><img srcset="{{ 'v10-f208e6322dff-480.webp' | asset_url }} 480w, {{ 'v10-f208e6322dff.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 46vw, 371px" src="{{ 'v10-f208e6322dff.webp' | asset_url }}" alt="Technician pointing out the tread on a new tire to a customer in the tire shop" width="800" height="534" loading="lazy" decoding="async"></div><div class="wh-rcard__body"><h3>Tire Search</h3><p>Enter your vehicle and see the tires that fit, with a fitted price at your local store.</p><span class="rlink">Shop tires&nbsp;→</span></div></a>
+    <a class="wh-rcard" href="/pages/wheel-brands"><div class="wh-rcard__img"><img srcset="{{ 'v10-e8c750b8f630-480.webp' | asset_url }} 480w, {{ 'v10-e8c750b8f630.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 46vw, 371px" src="{{ 'v10-e8c750b8f630.webp' | asset_url }}" alt="A store associate helping a customer choose wheels on a tablet in the showroom" width="800" height="534" loading="lazy" decoding="async"></div><div class="wh-rcard__body"><h3>Wheel Search</h3><p>Bolt pattern, offset, centre bore and clearance checked against your exact vehicle.</p><span class="rlink">Shop wheels&nbsp;→</span></div></a>
+    <a class="wh-rcard" href="/pages/catalog"><div class="wh-rcard__img"><img srcset="{{ 'v10-ab9419ce66a8-480.webp' | asset_url }} 480w, {{ 'v10-ab9419ce66a8.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 46vw, 371px" src="{{ 'v10-ab9419ce66a8.webp' | asset_url }}" alt="Store associate walking a family through tire and wheel package options at the counter" width="800" height="534" loading="lazy" decoding="async"></div><div class="wh-rcard__body"><h3>Tire &amp; Wheel Packages</h3><p>A wheel and a tire specified together and fitted as one set, in a single appointment.</p><span class="rlink">Build a package&nbsp;→</span></div></a>
+    <a class="wh-rcard" href="/pages/service-tire-installation"><div class="wh-rcard__img"><img srcset="{{ 'v10-a78a25c9f00d-480.webp' | asset_url }} 480w, {{ 'v10-a78a25c9f00d.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 46vw, 371px" src="{{ 'v10-a78a25c9f00d.webp' | asset_url }}" alt="Technician balancing a newly mounted tire on the wheel balancer" width="800" height="534" loading="lazy" decoding="async"></div><div class="wh-rcard__body"><h3>Installation</h3><p>Mounting, balancing, TPMS reset and torque to spec — for anything bought here or elsewhere.</p><span class="rlink">What is involved&nbsp;→</span></div></a>
+    <a class="wh-rcard" href="/pages/financing"><div class="wh-rcard__img"><img srcset="{{ 'v10-e10bac770a1e-480.webp' | asset_url }} 480w, {{ 'v10-e10bac770a1e.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 46vw, 371px" src="{{ 'v10-e10bac770a1e.webp' | asset_url }}" alt="A service advisor going over financing options with a customer on a tablet in the service bay" width="800" height="534" loading="lazy" decoding="async"></div><div class="wh-rcard__body"><h3>Financing</h3><p>Flexible financing from $0 down on qualifying purchases, usable at any of the ten stores.</p><span class="rlink">See the options&nbsp;→</span></div></a>
+    <a class="wh-rcard" href="/pages/locations"><div class="wh-rcard__img"><img srcset="{{ 'v10-c2f7ef077dd7-480.webp' | asset_url }} 480w, {{ 'v10-c2f7ef077dd7.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 46vw, 371px" src="{{ 'v10-c2f7ef077dd7.webp' | asset_url }}" alt="The American Tire Stores storefront in Ventura, California" width="800" height="534" loading="lazy" decoding="async"></div><div class="wh-rcard__body"><h3>Our Ten Stores</h3><p>Hours, directions and contacts for every American Tire Stores location.</p><span class="rlink">Find your store&nbsp;→</span></div></a>
+  </div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Good to know</div><h2>Brand FAQ</h2></div>
+  <div class="faq" id="faqList"><div class="qa" id="qa0"><button onclick="toggleFaq(0)"><span>How many tire and wheel brands do you carry?</span><span class="ic">+</span></button><div class="a"><p>American Tire Stores carries 36 tire brands and 70 wheel brands — 106 in all — across ten stores in Southern California. Both lists are on this page.</p></div></div><div class="qa" id="qa1"><button onclick="toggleFaq(1)"><span>Do you carry a specific brand?</span><span class="ic">+</span></button><div class="a"><p>Search the brand name in the box at the top of this page. If it is on the list we carry it; what is on the shelf varies by store, so the store you pick confirms availability.</p></div></div><div class="qa" id="qa2"><button onclick="toggleFaq(2)"><span>Which brands can I get near me?</span><span class="ic">+</span></button><div class="a"><p>All ten stores draw on the same catalogue, but stock differs by location. Pick your store in tire or wheel search and the results are filtered to what that store can actually supply.</p></div></div><div class="qa" id="qa3"><button onclick="toggleFaq(3)"><span>How do I know a brand will fit my vehicle?</span><span class="ic">+</span></button><div class="a"><p>Enter your vehicle in tire or wheel search. Tires are matched on size, load and speed rating; wheels on bolt pattern, offset, centre bore and clearance. Fitment is settled before anything is ordered.</p></div></div><div class="qa" id="qa4"><button onclick="toggleFaq(4)"><span>Can I mix brands between my tires and wheels?</span><span class="ic">+</span></button><div class="a"><p>Yes. A package is a wheel and a tire chosen together and they do not have to be the same brand — the combination is worked out against your vehicle first.</p></div></div><div class="qa" id="qa5"><button onclick="toggleFaq(5)"><span>Can you order a brand in if my store does not stock it?</span><span class="ic">+</span></button><div class="a"><p>Often, yes. Call the store nearest you and they will tell you what they can get and how long it takes.</p></div></div><div class="qa" id="qa6"><button onclick="toggleFaq(6)"><span>Is installation included?</span><span class="ic">+</span></button><div class="a"><p>Mounting, balancing, TPMS reset and torque to manufacturer spec are part of every tire and wheel purchase, at the store you choose.</p></div></div><div class="qa" id="qa7"><button onclick="toggleFaq(7)"><span>Can I finance a purchase from any of these brands?</span><span class="ic">+</span></button><div class="a"><p>Flexible financing with $0 down is available on qualifying purchases and can be used at any of the ten locations.</p></div></div></div>
+</div></section>
+<section class="final"><div class="wrap">
+  <h2>Know the Brand? Let’s Check the Fit.</h2>
+  <p>Tell us the vehicle and we will show which of these 106 brands actually fit it, priced
+     fitted at the store you choose, before anything is ordered.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-red" href="#fitsMine" onclick="jump('fitsMine');return false;">Check my vehicle&nbsp;→</a>
+    <a class="btn btn-outline" href="/pages/locations">Find my store</a>
+  </div>
+</div></section>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://americantirestores.com/pages/brands#page",
+  "url": "https://americantirestores.com/pages/brands",
+  "name": "Tire & Wheel Brands",
+  "description": "The 36 tire brands and 70 wheel brands American Tire Stores carries across ten Southern California locations.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "American Tire Stores",
+    "url": "https://americantirestores.com"
+  },
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Tire brands"
+    },
+    {
+      "@type": "Thing",
+      "name": "Wheel brands"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://americantirestores.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Brands",
+      "item": "https://americantirestores.com/pages/brands"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Tire brands",
+  "numberOfItems": 36,
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Americus"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AMP"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Arroyo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Atturo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "BFGoodrich"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Carlisle"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Castle Rock"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Continental"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Cooper"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Dick Cepek"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Dunlop"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Dynatrac"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Falken"
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Forceland"
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "General"
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "name": "Gladiator"
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "name": "Goodyear"
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "name": "Hankook"
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "name": "Ironman"
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "name": "Kelly"
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
+      "name": "Kumho"
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "name": "Lexani"
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "name": "Lionhart"
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "name": "Mastercraft"
+    },
+    {
+      "@type": "ListItem",
+      "position": 25,
+      "name": "Mastertrack"
+    },
+    {
+      "@type": "ListItem",
+      "position": 26,
+      "name": "Michelin"
+    },
+    {
+      "@type": "ListItem",
+      "position": 27,
+      "name": "Mickey Thompson"
+    },
+    {
+      "@type": "ListItem",
+      "position": 28,
+      "name": "Nexen"
+    },
+    {
+      "@type": "ListItem",
+      "position": 29,
+      "name": "Nitto"
+    },
+    {
+      "@type": "ListItem",
+      "position": 30,
+      "name": "Pirelli"
+    },
+    {
+      "@type": "ListItem",
+      "position": 31,
+      "name": "RBP"
+    },
+    {
+      "@type": "ListItem",
+      "position": 32,
+      "name": "Roadmaster"
+    },
+    {
+      "@type": "ListItem",
+      "position": 33,
+      "name": "Sumitomo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 34,
+      "name": "Uniroyal"
+    },
+    {
+      "@type": "ListItem",
+      "position": 35,
+      "name": "Yokohama"
+    },
+    {
+      "@type": "ListItem",
+      "position": 36,
+      "name": "Zestino"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Wheel brands",
+  "numberOfItems": 70,
+  "itemListOrder": "https://schema.org/ItemListOrderAscending",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Advanti Racing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Allied"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Allied - Pacer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "American Racing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "American Replica Wheel"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "American Truxx"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Asanti"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Black Rhino"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Black Rock"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Boyd Coddington"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Cali Off-Road"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Centerline"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Cragar"
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Cray"
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Cruiser Alloy"
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "name": "Deegan 38"
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "name": "Dolce Luxury"
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "name": "Dolce Performance"
+    },
+    {
+      "@type": "ListItem",
+      "position": 19,
+      "name": "Drifz"
+    },
+    {
+      "@type": "ListItem",
+      "position": 20,
+      "name": "Dropstars"
+    },
+    {
+      "@type": "ListItem",
+      "position": 21,
+      "name": "Dropstars Trail Series"
+    },
+    {
+      "@type": "ListItem",
+      "position": 22,
+      "name": "DUB"
+    },
+    {
+      "@type": "ListItem",
+      "position": 23,
+      "name": "Edge Off Road"
+    },
+    {
+      "@type": "ListItem",
+      "position": 24,
+      "name": "Edge Street"
+    },
+    {
+      "@type": "ListItem",
+      "position": 25,
+      "name": "Focal"
+    },
+    {
+      "@type": "ListItem",
+      "position": 26,
+      "name": "Foose"
+    },
+    {
+      "@type": "ListItem",
+      "position": 27,
+      "name": "Fuel Off-Road"
+    },
+    {
+      "@type": "ListItem",
+      "position": 28,
+      "name": "Gear Alloy"
+    },
+    {
+      "@type": "ListItem",
+      "position": 29,
+      "name": "Gear Off Road"
+    },
+    {
+      "@type": "ListItem",
+      "position": 30,
+      "name": "Helo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 31,
+      "name": "Ion"
+    },
+    {
+      "@type": "ListItem",
+      "position": 32,
+      "name": "Katana"
+    },
+    {
+      "@type": "ListItem",
+      "position": 33,
+      "name": "KMC"
+    },
+    {
+      "@type": "ListItem",
+      "position": 34,
+      "name": "Konig"
+    },
+    {
+      "@type": "ListItem",
+      "position": 35,
+      "name": "Kraze"
+    },
+    {
+      "@type": "ListItem",
+      "position": 36,
+      "name": "Level 8"
+    },
+    {
+      "@type": "ListItem",
+      "position": 37,
+      "name": "Lock Offroad"
+    },
+    {
+      "@type": "ListItem",
+      "position": 38,
+      "name": "Mamba"
+    },
+    {
+      "@type": "ListItem",
+      "position": 39,
+      "name": "Maxxim"
+    },
+    {
+      "@type": "ListItem",
+      "position": 40,
+      "name": "Mayhem"
+    },
+    {
+      "@type": "ListItem",
+      "position": 41,
+      "name": "Mazzi"
+    },
+    {
+      "@type": "ListItem",
+      "position": 42,
+      "name": "Method Race Wheels"
+    },
+    {
+      "@type": "ListItem",
+      "position": 43,
+      "name": "Motegi Racing"
+    },
+    {
+      "@type": "ListItem",
+      "position": 44,
+      "name": "Motiv"
+    },
+    {
+      "@type": "ListItem",
+      "position": 45,
+      "name": "Moto Metal"
+    },
+    {
+      "@type": "ListItem",
+      "position": 46,
+      "name": "MSA Off-Road"
+    },
+    {
+      "@type": "ListItem",
+      "position": 47,
+      "name": "Niche"
+    },
+    {
+      "@type": "ListItem",
+      "position": 48,
+      "name": "OEP"
+    },
+    {
+      "@type": "ListItem",
+      "position": 49,
+      "name": "OE Performance"
+    },
+    {
+      "@type": "ListItem",
+      "position": 50,
+      "name": "Ohm"
+    },
+    {
+      "@type": "ListItem",
+      "position": 51,
+      "name": "Pacer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 52,
+      "name": "Pacer Trailer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 53,
+      "name": "Performance Replicas"
+    },
+    {
+      "@type": "ListItem",
+      "position": 54,
+      "name": "Petrol"
+    },
+    {
+      "@type": "ListItem",
+      "position": 55,
+      "name": "Platinum"
+    },
+    {
+      "@type": "ListItem",
+      "position": 56,
+      "name": "Pro Comp"
+    },
+    {
+      "@type": "ListItem",
+      "position": 57,
+      "name": "Ridler"
+    },
+    {
+      "@type": "ListItem",
+      "position": 58,
+      "name": "Rotiform"
+    },
+    {
+      "@type": "ListItem",
+      "position": 59,
+      "name": "SOTA Offroad"
+    },
+    {
+      "@type": "ListItem",
+      "position": 60,
+      "name": "Status"
+    },
+    {
+      "@type": "ListItem",
+      "position": 61,
+      "name": "TIS"
+    },
+    {
+      "@type": "ListItem",
+      "position": 62,
+      "name": "TIS Motorsports"
+    },
+    {
+      "@type": "ListItem",
+      "position": 63,
+      "name": "Touren"
+    },
+    {
+      "@type": "ListItem",
+      "position": 64,
+      "name": "TSW"
+    },
+    {
+      "@type": "ListItem",
+      "position": 65,
+      "name": "Ultra"
+    },
+    {
+      "@type": "ListItem",
+      "position": 66,
+      "name": "US Mags"
+    },
+    {
+      "@type": "ListItem",
+      "position": 67,
+      "name": "Victor Equipment"
+    },
+    {
+      "@type": "ListItem",
+      "position": 68,
+      "name": "Vision Wheel"
+    },
+    {
+      "@type": "ListItem",
+      "position": 69,
+      "name": "Worx"
+    },
+    {
+      "@type": "ListItem",
+      "position": 70,
+      "name": "XD"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many tire and wheel brands do you carry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "American Tire Stores carries 36 tire brands and 70 wheel brands \u2014 106 in all \u2014 across ten stores in Southern California. Both lists are on this page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you carry a specific brand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Search the brand name in the box at the top of this page. If it is on the list we carry it; what is on the shelf varies by store, so the store you pick confirms availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which brands can I get near me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All ten stores draw on the same catalogue, but stock differs by location. Pick your store in tire or wheel search and the results are filtered to what that store can actually supply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know a brand will fit my vehicle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your vehicle in tire or wheel search. Tires are matched on size, load and speed rating; wheels on bolt pattern, offset, centre bore and clearance. Fitment is settled before anything is ordered."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I mix brands between my tires and wheels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. A package is a wheel and a tire chosen together and they do not have to be the same brand \u2014 the combination is worked out against your vehicle first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you order a brand in if my store does not stock it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Often, yes. Call the store nearest you and they will tell you what they can get and how long it takes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is installation included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mounting, balancing, TPMS reset and torque to manufacturer spec are part of every tire and wheel purchase, at the store you choose."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I finance a purchase from any of these brands?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flexible financing with $0 down is available on qualifying purchases and can be used at any of the ten locations."
+      }
+    }
+  ]
+}</script>
+{% schema %}
+{ "name": "Brands", "settings": [] }
+{% endschema %}

@@ -1,4 +1,8 @@
-{% if page.handle contains 'service-' or page.handle == 'oil-change' or page.handle == 'brake-service' or page.handle == 'battery-service' or page.handle == 'tire-installation' or page.handle == 'tpms-service' or page.handle == 'wheel-alignment' %}
+{% if page.handle contains 'promotion-' %}
+  {% section 'promo-detail' %}
+{% elsif page.handle contains 'coupon-' %}
+  {% section 'main-page-coupon-detail' %}
+{% elsif page.handle contains 'service-' or page.handle == 'oil-change' or page.handle == 'brake-service' or page.handle == 'battery-service' or page.handle == 'tire-installation' or page.handle == 'tpms-service' or page.handle == 'wheel-alignment' %}
   {% section 'main-page-service' %}
 {% elsif page.handle == 'services' %}
   {% section 'main-page-services' %}
@@ -6,6 +10,10 @@
   {% section 'main-page-financing' %}
 {% elsif page.handle == 'contact' %}
   {% section 'main-page-contact' %}
+{% elsif page.handle == 'brands' %}
+  {% section 'main-page-brands' %}
+{% elsif page.handle == 'brand-michelin-tires' %}
+  {% section 'main-page-brand-michelin' %}
 {% elsif page.handle == 'tire-search' %}
   {% section 'main-page-tire-search' %}
 {% elsif page.handle == 'wheel-brands' or page.handle == 'wheel-search' %}
@@ -16,10 +24,6 @@
   {% section 'main-page-promotions' %}
 {% elsif page.handle == 'coupons' %}
   {% section 'main-page-coupons' %}
-{% elsif page.handle contains 'promotion-' %}
-  {% section 'promo-detail' %}
-{% elsif page.handle contains 'coupon-' %}
-  {% section 'main-page-coupon-detail' %}
 {% elsif page.handle == 'tireconnect' or page.handle == 'tireconnect-services' %}
   {% section 'main-page-tireconnect' %}
 {% elsif page.handle == 'locations' %}

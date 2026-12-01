@@ -12,6 +12,10 @@
     assign v10 = 'home'
   elsif page.handle == 'tireconnect' or page.handle == 'tireconnect-services' or template.suffix contains 'tireconnect'
     assign v10 = 'tireconnect'
+  elsif metaobject.system.type == 'ats_promotion' or page.handle contains 'promotion-' or template.suffix == 'promotion-detail'
+    assign v10 = 'promotion'
+  elsif metaobject.system.type == 'ats_coupon' or page.handle contains 'coupon-' or template.suffix == 'coupon-detail'
+    assign v10 = 'coupon'
   elsif page.handle == 'locations'
     assign v10 = 'locations'
   elsif page.handle contains 'location-'
@@ -26,6 +30,18 @@
     assign v10 = 'wheels'
   elsif page.handle == 'catalog' or page.handle == 'packages' or page.handle == 'package-brands' or template.suffix == 'catalog'
     assign v10 = 'catalog'
+  elsif page.handle == 'financing' or template.suffix == 'financing'
+    assign v10 = 'financing'
+  elsif page.handle == 'contact' or template.suffix == 'contact'
+    assign v10 = 'contact'
+  elsif page.handle == 'brands' or template.suffix == 'brands'
+    assign v10 = 'brands'
+  elsif page.handle == 'brand-michelin-tires' or template.suffix == 'brand-michelin-tires'
+    assign v10 = 'michelin'
+  elsif page.handle == 'promotions' or template.suffix == 'promotions'
+    assign v10 = 'promotions'
+  elsif page.handle == 'coupons' or template.suffix == 'coupons'
+    assign v10 = 'coupons'
   endif
 %}
 <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
@@ -55,7 +71,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
 {% elsif v10 == 'services' %}
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-{% elsif v10 == 'catalog' %}
+{% elsif v10 == 'catalog' or v10 == 'contact' or v10 == 'promotion' or v10 == 'coupon' %}
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 {% else %}
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">

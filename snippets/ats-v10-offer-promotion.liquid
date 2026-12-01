@@ -1,0 +1,86 @@
+{%- comment -%}
+  Layout of a promotion page. Everything that differs per offer is passed in by snippets/ats-v10-offer.liquid.
+{%- endcomment -%}
+<div class="crumbs"><div class="wrap"><a href="/">Home</a> <span>›</span> <a href="/pages/promotions">Promotions</a> <span>›</span> <b>{{ title }}</b></div></div>
+<section class="pd-hero"><div class="wrap">
+  <div class="pd-top">
+    <div>
+      <div class="pd-badges">
+        <span class="pd-badge">{{ label }}</span>
+        {% if code != blank %}<span class="pd-badge is-kind">Promo code</span>{% endif %}
+        {% if expiry != blank %}<span class="pd-badge is-live">Live · ends {{ expiry }}</span>{% endif %}
+      </div>
+      <h1>{{ title }}</h1>
+    </div>
+    {% if description != blank %}<p class="lead">{{ description }}</p>{% endif %}
+  </div>
+  {% if image_html != blank %}<div class="pd-hero__img">
+    {{ image_html }}
+  </div>{% endif %}
+  <div class="pd-actionbar">
+    <div>
+      {% if code != blank %}<div class="pd-code"><div><small>Promo code</small><b id="pcode">{{ code }}</b></div>
+        <button class="pd-copy" id="copyBtn" type="button" onclick="copyCode()">Copy code</button></div>{% endif %}
+    </div>
+    <div class="pd-actionbar__cta">
+      <a class="btn btn-red" href="{{ link }}">{{ cta }}&nbsp;→</a>
+      <a class="btn btn-outline" href="#pd-stores" onclick="jump('pd-stores');return false;">Find a store</a>
+    </div>
+    {% if expiry != blank %}<div class="pd-valid">Valid through<b>{{ expiry }}</b></div>{% endif %}
+  </div>
+</div></section>
+<section style="background:var(--bg);padding:0 0 8px"><div class="wrap">
+  <div class="pd-facts">
+    <div class="pd-fact"><small>Offer ends</small><b>{{ expiry | default: 'See offer terms' }}</b></div>
+    <div class="pd-fact"><small>Valid at</small><b>{{ locations }}</b></div>
+    <div class="pd-fact"><small>{{ fact1_label }}</small><b>{{ fact1 }}</b></div>
+    <div class="pd-fact"><small>{{ fact2_label }}</small><b>{{ fact2 }}</b></div>
+  </div>
+</div></section>
+<section class="block" id="pd-redeem"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">How to use it</div><h2>Three Ways to Redeem</h2>
+    <p style="color:var(--slate);font-size:15px">Same discount whichever route you take.</p></div>
+  <div class="pd-steps">
+    <div class="pd-step"><div class="n">1</div>{% if code != blank %}<h3>Online at checkout</h3>
+      <p>{% if sample %}Add a set of four to your cart, then enter{% else %}Add the qualifying items to your cart, then enter{% endif %} <b>{{ code }}</b> in the promo code field before you pay.</p>{% else %}<h3>Shop online</h3>
+<p>Find the size that fits your vehicle and see the price at your store.</p>{% endif %}</div>
+    <div class="pd-step"><div class="n">2</div><h3>In store</h3>
+      <p>Show this page on your phone, or {% if code != blank %}just mention the code to an advisor{% else %}just mention the offer to an advisor{% endif %}. Valid at
+        <a href="#pd-stores" onclick="jump('pd-stores');return false;">all ten locations</a>.</p></div>
+    <div class="pd-step"><div class="n">3</div><h3>Book first, decide later</h3>
+      <p>Not sure on fitment? <a href="{{ tc_book }}" data-tc="book">Book an appointment</a> and we will confirm sizing before anything is ordered.</p></div>
+  </div>
+</div></section>
+<section class="block alt" id="pd-details"><div class="wrap">
+  <div class="pd-split">
+    <div class="pd-prose">{{ body_html }}</div>
+    <aside class="pd-terms">
+      <h3>Terms &amp; conditions</h3>
+      {{ terms_html }}
+    </aside>
+  </div>
+</div></section>
+<section class="block" id="pd-faq"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Questions</div><h2>About This Offer</h2></div>
+  <div class="faq">{{ faq_html }}</div>
+</div></section>
+<section class="block alt" id="pd-stores"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Where to redeem</div><h2>Valid at All Ten Stores</h2>
+    <p style="color:var(--slate);font-size:15px">Mon–Fri 8am–6pm · Sat 8am–5pm · call ahead to check stock in your size.</p></div>
+  <div class="loc-cards">
+{% render 'ats-v10-store-cards', link_text: 'Store details', photo: true, img_style: 'height:auto' %}
+</div>
+</div></section>
+{% if related_html != blank %}<section class="block" id="pd-related"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">More like this</div><h2>{% if sample %}Other Wheel Promotions{% else %}Other Current Promotions{% endif %}</h2></div>
+  <div class="promo-grid">{{ related_html }}</div>
+  <div style="margin-top:22px"><a class="btn btn-outline" href="/pages/promotions">All promotions&nbsp;→</a></div>
+</div></section>{% endif %}
+<section class="final"><div class="wrap">
+  <h2>{% if sample %}Ready to Save $45?{% else %}Ready to Save?{% endif %}</h2>
+  <p>{% if code != blank %}Use code <b>{{ code }}</b> online, or bring it to any of our ten Southern California stores.{% else %}Bring this offer to any of our ten Southern California stores.{% endif %}</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-red" href="{{ link }}">{{ cta }}&nbsp;→</a>
+    <a class="btn btn-outline" href="/pages/financing">Finance from $0 down</a>
+  </div>
+</div></section>

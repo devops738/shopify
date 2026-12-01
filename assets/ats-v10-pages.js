@@ -137,6 +137,57 @@
     return (img ? img.alt.replace(/ (tires|wheels)$/, '') : el.textContent).trim().toLowerCase();
   }
 
+  // Brands index: name filter and the vehicle box
+  window.bxRender = function () {
+    var q = byId('bxFilter').value.trim().toLowerCase(), plain = q.replace(/[^a-z0-9]/g, ''), shown = 0, total = 0;
+    ['tire', 'wheel'].forEach(function (kind) {
+      var hits = 0;
+      byId(kind + 'Grid').querySelectorAll('.bx-card').forEach(function (card) {
+        var name = card.title.toLowerCase();
+        var ok = !q || name.indexOf(q) >= 0 || (!!plain && name.replace(/[^a-z0-9]/g, '').indexOf(plain) >= 0);
+        card.style.display = ok ? '' : 'none';
+        total += 1;
+        if (ok) hits += 1;
+      });
+      shown += hits;
+      var empty = byId(kind + 'Empty');
+      empty.hidden = hits > 0;
+      empty.textContent = hits ? '' : 'No ' + kind + ' brand matches that.';
+      byId(kind + 'Brands').classList.toggle('bx-filtered', !!q);
+    });
+    byId('bxCount').textContent = q ? shown + ' of ' + total + ' brands' : total + ' brands';
+  };
+  window.bReady = function () {
+    var year = byId('bYear').value, make = byId('bMake').value, store = byId('bStore'), note = byId('bNote');
+    var done = !!(year && make);
+    ['bGoTires', 'bGoWheels'].forEach(function (id) {
+      var link = byId(id), url = new URL(link.href, location.href);
+      ['year', 'make', 'locationId'].forEach(function (k) { url.searchParams.delete(k); });
+      if (done) { url.searchParams.set('year', year); url.searchParams.set('make', make); }
+      // A store without a TireConnect id sends a blank one, so a previously saved store is not used instead.
+      if (store.selectedIndex > 0) url.searchParams.set('locationId', store.value);
+      link.href = url.pathname + url.search;
+    });
+    note.classList.toggle('is-set', done);
+    if (!done) { note.textContent = 'Pick a vehicle and we will carry it through to search.'; return; }
+    var label = document.createElement('b');
+    label.textContent = year + ' ' + make;
+    note.replaceChildren(label, (store.value ? ' · ' + store.options[store.selectedIndex].text : '') + ' — carried through to search.');
+  };
+
+  // Promotion page: copy the code
+  window.copyCode = function () {
+    var button = byId('copyBtn'), code = byId('pcode').textContent.trim();
+    function say(text, ok) {
+      button.textContent = text;
+      button.classList.toggle('done', ok);
+      setTimeout(function () { button.textContent = 'Copy code'; button.classList.remove('done'); }, 1800);
+    }
+    function failed() { say('Copy failed', false); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function () { say('Copied', true); }, failed);
+    else failed();
+  };
+
   // Store pages: open / closed badge and today's row. Store hours are the same everywhere (Mon-Fri 8-6, Sat 8-5).
   (function () {
     var badge = byId('openBadge');

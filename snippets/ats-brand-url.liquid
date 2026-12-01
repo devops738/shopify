@@ -1,0 +1,2 @@
+{%- comment -%} Link to a brand page. Until that page exists in the admin: tire search or wheel search, as on the Netlify build. {%- endcomment -%}
+{%- if pages[handle].id != blank -%}/pages/{{ handle }}{%- elsif handle contains '-wheels' -%}/pages/wheel-brands{%- else -%}/pages/tire-search{%- endif -%}

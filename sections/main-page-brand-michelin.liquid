@@ -1,0 +1,198 @@
+{%- capture tc_tires -%}{%- render 'ats-tc-url', kind: 'tires' -%}{%- endcapture -%}{%- assign tc_tires = tc_tires | strip -%}
+{%- capture tc_wheels -%}{%- render 'ats-tc-url', kind: 'wheels' -%}{%- endcapture -%}{%- assign tc_wheels = tc_wheels | strip -%}
+{%- capture tc_packages -%}{%- render 'ats-tc-url', kind: 'packages' -%}{%- endcapture -%}{%- assign tc_packages = tc_packages | strip -%}
+{%- capture tc_book -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}{%- assign tc_book = tc_book | strip -%}
+<div class="crumbs"><div class="wrap"><a href="/">Home</a> <span>›</span> <a href="/pages/brands">Brands</a> <span>›</span> <b>Michelin</b></div></div>
+<section class="loc-hero"><div class="wrap loc-hero__grid">
+  <div class="loc-hero__main">
+    <span class="eyebrow">Brands · Tires</span>
+    <h1>Michelin Tires at<br>American Tire Stores</h1>
+    <p class="lead">Michelin has been building tires for over 120 years and sells a tire for almost everything that rolls. On a car, the choice comes down to four families — and which one is right depends less on the badge than on the weather you drive in and the miles you cover.</p>
+    <div class="loc-cta">
+      <a class="btn btn-red tc-btn" href="{{ tc_tires }}" data-tc="tires">Shop Michelin →</a>
+      <a class="btn btn-ghost tc-btn" href="{{ tc_book }}" data-tc="book">Book fitting</a>
+      <a class="btn btn-ghost" href="#whereToBuy" onclick="jump('whereToBuy');return false;">Where to buy</a>
+      <a class="btn btn-ghost" href="/pages/brands">All 106 brands</a>
+    </div>
+  </div>
+  <aside class="store-card">
+    <div class="brand-card__logo"><img src="{{ 'v10-cedf1be86552.webp' | asset_url }}" alt="Michelin" width="200" height="70"></div>
+    <div class="store-card__body">
+      <div class="brand-glance"><div class="bg-row"><span class="bg-k">Founded</span><span class="bg-v">1889</span></div><div class="bg-row"><span class="bg-k">North American HQ</span><span class="bg-v">Greenville, South Carolina</span></div><div class="bg-row"><span class="bg-k">Car tire families</span><span class="bg-v">CrossClimate · Defender · Primacy · Pilot Sport</span></div><div class="bg-row"><span class="bg-k">Availability</span><span class="bg-v">Orderable at all ten stores</span></div></div>
+      <a class="store-card__dir" href="{{ tc_tires }}" data-tc="tires">See what fits my vehicle →</a>
+    </div>
+  </aside>
+</div></section>
+<section class="block alt" id="ranges"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">The range</div><h2>What Michelin Is Good At</h2>
+    <p>Michelin groups its car tires into families. Which one suits you depends on your weather,
+       your mileage and what you want the car to feel like — not on price alone.</p></div>
+  <div class="rng-grid"><article class="rng"><div class="rng-tag">All-weather</div><h3>CrossClimate</h3><p>Built to handle a wider spread of conditions than a normal all-season, including cold and snow, without moving to a dedicated winter tire.</p></article><article class="rng"><div class="rng-tag">Longevity</div><h3>Defender</h3><p>The long-mileage family. Michelin's own positioning is durability — designed to outlast, whatever the distance.</p></article><article class="rng"><div class="rng-tag">Comfort &amp; efficiency</div><h3>Primacy</h3><p>Aimed at a quiet, comfortable ride and low rolling resistance, which is the family to look at if fuel economy and noise matter most.</p></article><article class="rng"><div class="rng-tag">Performance</div><h3>Pilot Sport</h3><p>The sport family, developed with sports car manufacturers. Grip and steering response first; expect to trade some tread life for it.</p></article></div>
+  <div style="text-align:center;margin-top:26px">
+    <a class="btn btn-red tc-btn" href="{{ tc_tires }}" data-tc="tires">See which fit my vehicle →</a></div>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">How it works</div>
+    <h2>From Choosing Michelin to Driving On Them</h2>
+    <p>Four steps, and you can stop at any of them — nothing is ordered until you say so.</p></div>
+  <div class="appt-journey"><div class="aj-step"><span class="aj-n">1</span><div class="aj-ic"><img loading="lazy" decoding="async" width="68" height="68" src="{{ 'v10-d1c08c9cd9e2.webp' | asset_url }}" alt=""></div><h3>Pick the brand</h3><p>You are here. Decide roughly what you want the tires to do — last, grip, stay quiet.</p></div><div class="aj-step"><span class="aj-n">2</span><div class="aj-ic"><img loading="lazy" decoding="async" width="68" height="68" src="{{ 'v10-fb57f9d5f4ef.webp' | asset_url }}" alt=""></div><h3>Enter your vehicle</h3><p>The search narrows Michelin to what actually fits, at the store you choose.</p></div><div class="aj-step"><span class="aj-n">3</span><div class="aj-ic"><img loading="lazy" decoding="async" width="68" height="68" src="{{ 'v10-3ce2ecb00262.webp' | asset_url }}" alt=""></div><h3>Get a fitted price</h3><p>Out-the-door pricing before you commit — parts, fitting and taxes, no surprises.</p></div><div class="aj-step"><span class="aj-n">4</span><div class="aj-ic"><img loading="lazy" decoding="async" width="68" height="68" src="{{ 'v10-bbe5e33ca2d5.webp' | asset_url }}" alt=""></div><h3>Book and get fitted</h3><p>Certified techs mount, balance and torque to spec. Most sets are done the same day.</p></div></div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Included in the price</div>
+    <h2>Every Set of Michelin Is Fitted Like This</h2>
+    <p>The quote you get is out the door. These four are part of it, not extras.</p></div>
+  <div class="incl-grid"><div class="incl-card"><div class="ic-ic"><img loading="lazy" decoding="async" src="{{ 'v10-7d38be0b2743.webp' | asset_url }}" alt="" width="46" height="46"></div><div><h3>Mount &amp; balance</h3><p>Each tire is mounted and precision-balanced so it spins true at any speed.</p></div></div><div class="incl-card"><div class="ic-ic"><img loading="lazy" decoding="async" src="{{ 'v10-007e02e246b7.webp' | asset_url }}" alt="" width="46" height="46"></div><div><h3>TPMS reset</h3><p>Your pressure sensors are re-synced so the dash light works with the new setup.</p></div></div><div class="incl-card"><div class="ic-ic"><img loading="lazy" decoding="async" src="{{ 'v10-d42c1b00b8e3.webp' | asset_url }}" alt="" width="46" height="46"></div><div><h3>Torque to spec</h3><p>Lug nuts tightened to the exact manufacturer value — even clamping, every time.</p></div></div><div class="incl-card"><div class="ic-ic"><img loading="lazy" decoding="async" src="{{ 'v10-de406c89222c.webp' | asset_url }}" alt="" width="46" height="46"></div><div><h3>Fitment verified</h3><p>Checked against your exact vehicle before we order, not after it arrives.</p></div></div></div>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="sec-head sec-head--left"><div class="sec-eye">Good to know</div>
+    <h2>Before You Buy Michelin</h2></div>
+  <div class="facts"><div class="fact"><span class="fk">Fitment</span><span class="fv">Size, load index and speed rating are checked against your vehicle before anything is ordered. We do not guess.</span></div><div class="fact"><span class="fk">What the price includes</span><span class="fv">Mounting, balancing, TPMS reset and torque to manufacturer spec. The quote you see is out the door.</span></div><div class="fact"><span class="fk">Warranty</span><span class="fv">Qualifying work is backed by a nationwide warranty, honoured at any Point S location. Tread-life cover is the manufacturer's and varies by pattern.</span></div><div class="fact"><span class="fk">Paying</span><span class="fv">Visa, Mastercard, Amex, Discover, cash, and $0-down financing with quick online approval.</span></div></div>
+  <div class="amenities-grid amenities-grid--merged"><div class="amenity"><span class="am-ic">⏱</span><span>Same-day fitting on most sets</span></div><div class="amenity"><span class="am-ic">🚚</span><span>Ten Southern California stores</span></div><div class="amenity"><span class="am-ic">💳</span><span>$0 down financing</span></div><div class="amenity"><span class="am-ic">🛠</span><span>Certified technicians</span></div></div>
+</div></section>
+<section class="block dark" style="position:relative;background:linear-gradient(rgba(12,30,58,.82),rgba(12,30,58,.90)),url({{ 'v10-df5cb9b5bc86.webp' | asset_url }}) center/cover"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Why buy here</div>
+    <h2>Same Michelin. Different Everything Else.</h2>
+    <p>Michelin is sold in a lot of places. What changes is who fits it, what it costs out the
+       door, and what happens if something goes wrong afterwards.</p></div>
+  <div class="usp-cards"><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-60bb3a748b46-480.webp' | asset_url }} 480w, {{ 'v10-60bb3a748b46.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-60bb3a748b46.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Nationwide warranty</h3><p>Coverage that travels with you, wherever you drive.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-c9c8e77eaa9b-480.webp' | asset_url }} 480w, {{ 'v10-c9c8e77eaa9b.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-c9c8e77eaa9b.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2l-6 6a1.8 1.8 0 0 0 2.5 2.5l6-6a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.3-.3-.3-2.3z"></path><path d="M4 4l5 5M3.5 6.5l3-3"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Certified technicians</h3><p>Trained pros handling every install and service.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-06e2a15471b1-480.webp' | asset_url }} 480w, {{ 'v10-06e2a15471b1.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-06e2a15471b1.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="13.5" r="7"></circle><circle cx="10" cy="13.5" r="2.8"></circle><path d="M17.5 2.5l4 1.6v3.2c0 2.3-1.6 4.2-4 5.1-2.4-.9-4-2.8-4-5.1V4.1z"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Road hazard protection</h3><p>Optional coverage against the pothole you didn't see.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-4e086362cf6a-480.webp' | asset_url }} 480w, {{ 'v10-4e086362cf6a.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-4e086362cf6a.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"></path><path d="M14.4 8.6h-3a1.4 1.4 0 0 0 0 2.8h1.2a1.4 1.4 0 0 1 0 2.8H9.6M12 7.2v1.4M12 14.2v1.4"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Fair, upfront pricing</h3><p>Out-the-door pricing before you commit. No surprises.</p></div></div></div></div>
+</div></section>
+<section class="block" id="whereToBuy" style="border-top:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Near you</div>
+    <h2>Where to Buy Michelin in Southern California</h2>
+    <p>All ten stores can order and fit Michelin. What is on the shelf varies, so pick the store
+       nearest you and the search will tell you what it can supply.</p></div>
+  <div class="loc-cards" id="locCards">
+{% render 'ats-v10-store-cards', link_text: 'Store details' %}
+</div>
+</div></section>
+{% if settings.show_reviews %}
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">What local drivers say</div><h2>Michelin Customers</h2></div>
+  {% if settings.show_reviews %}
+<div class="reviews"><div class="rev"><div class="stars">★★★★★</div><p>“Came in set on one brand, left on these after they walked me through the difference. No pressure either way.”</p><div class="who">— Verified customer · Ventura</div></div><div class="rev"><div class="stars">★★★★★</div><p>“Priced out the door before I agreed to anything. The final bill matched to the cent.”</p><div class="who">— Verified customer · Glendale</div></div><div class="rev"><div class="stars">★★★★★</div><p>“Fitted the same afternoon and they reset the sensor without me having to ask.”</p><div class="who">— Verified customer · Bellflower</div></div></div>
+{% endif %}
+</div></section>
+{% endif %}
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Still comparing?</div>
+    <h2>Other Tire Brands We Carry</h2></div>
+  <div class="bx-grid bx-grid--rel"><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-continental-tires' %}" title="Continental"><img width="458" height="200" src="{{ 'v10-06efb4cde7e1.png' | asset_url }}" alt="Continental" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-goodyear-tires' %}" title="Goodyear"><img width="246" height="108" src="{{ 'v10-528b0f973570.webp' | asset_url }}" alt="Goodyear" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-pirelli-tires' %}" title="Pirelli"><img width="237" height="104" src="{{ 'v10-e88697bc8c9b.webp' | asset_url }}" alt="Pirelli" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-hankook-tires' %}" title="Hankook"><img width="246" height="108" src="{{ 'v10-cf5c1e54edd8.webp' | asset_url }}" alt="Hankook" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-yokohama-tires' %}" title="Yokohama"><img width="238" height="104" src="{{ 'v10-8b61168213a6.webp' | asset_url }}" alt="Yokohama" loading="lazy" decoding="async"></a><a class="bx-card" href="{% render 'ats-brand-url', handle: 'brand-cooper-tires' %}" title="Cooper"><img width="458" height="200" src="{{ 'v10-97abf23d273f.png' | asset_url }}" alt="Cooper" loading="lazy" decoding="async"></a></div>
+  <div class="bx-cta"><a class="btn btn-outline-dark" href="/pages/brands">See all 106 brands&nbsp;→</a></div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Good to know</div><h2>Michelin FAQ</h2></div>
+  <div class="faq" id="faqList"><div class="qa" id="qa0"><button onclick="toggleFaq(0)"><span>Do you stock Michelin at my store?</span><span class="ic">+</span></button><div class="a"><p>All ten American Tire Stores locations can supply Michelin, but what is physically on the shelf varies by location and by size. Pick your store when you shop online and the search filters to what it can actually supply.</p></div></div><div class="qa" id="qa1"><button onclick="toggleFaq(1)"><span>Which Michelin tire is right for my car?</span><span class="ic">+</span></button><div class="a"><p>Start with the size and load rating on your door jamb placard - those are not negotiable. After that it is the weather you drive in, your mileage, and whether you want quiet or grip.</p></div></div><div class="qa" id="qa2"><button onclick="toggleFaq(2)"><span>Is fitting included in the price?</span><span class="ic">+</span></button><div class="a"><p>Yes. Mounting, balancing, TPMS reset and torque to manufacturer spec are part of the out-the-door price, not extras.</p></div></div><div class="qa" id="qa3"><button onclick="toggleFaq(3)"><span>How long does it take?</span><span class="ic">+</span></button><div class="a"><p>Most sets of four are fitted the same day, usually within an hour or two of checking in.</p></div></div><div class="qa" id="qa4"><button onclick="toggleFaq(4)"><span>Do I have to replace all four?</span><span class="ic">+</span></button><div class="a"><p>On an axle, yes. Across all four it is strongly preferred - mismatched tread depths upset ABS and, on all-wheel drive, can damage the drivetrain.</p></div></div><div class="qa" id="qa5"><button onclick="toggleFaq(5)"><span>Can I finance a set of Michelin?</span><span class="ic">+</span></button><div class="a"><p>Yes - $0-down financing is available on qualifying purchases and can be used at any of the ten locations.</p></div></div><div class="qa" id="qa6"><button onclick="toggleFaq(6)"><span>Are there offers on Michelin right now?</span><span class="ic">+</span></button><div class="a"><p>Manufacturer rebates and store offers change through the year. The offers page has what is running today and your store confirms what applies.</p></div></div></div>
+</div></section>
+<section class="final"><div class="wrap">
+  <h2>Your Michelin, Fitted at Your Store</h2>
+  <p>Enter your vehicle, see what fits, get an out-the-door price — then book it.</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn-red tc-btn" href="{{ tc_tires }}" data-tc="tires">Shop Michelin →</a>
+    <a class="btn btn-outline tc-btn" href="{{ tc_book }}" data-tc="book">Book fitting</a>
+  </div>
+</div></section>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://americantirestores.com/pages/brand-michelin-tires#page",
+  "url": "https://americantirestores.com/pages/brand-michelin-tires",
+  "name": "Michelin Tires at American Tire Stores",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "American Tire Stores",
+    "url": "https://americantirestores.com"
+  },
+  "about": {
+    "@type": "Brand",
+    "name": "Michelin"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://americantirestores.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Brands",
+      "item": "https://americantirestores.com/pages/brands"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Michelin",
+      "item": "https://americantirestores.com/pages/brand-michelin-tires"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you stock Michelin at my store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All ten American Tire Stores locations can supply Michelin, but what is physically on the shelf varies by location and by size. Pick your store when you shop online and the search filters to what it can actually supply."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Michelin tire is right for my car?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start with the size and load rating on your door jamb placard - those are not negotiable. After that it is the weather you drive in, your mileage, and whether you want quiet or grip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is fitting included in the price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Mounting, balancing, TPMS reset and torque to manufacturer spec are part of the out-the-door price, not extras."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most sets of four are fitted the same day, usually within an hour or two of checking in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to replace all four?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On an axle, yes. Across all four it is strongly preferred - mismatched tread depths upset ABS and, on all-wheel drive, can damage the drivetrain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I finance a set of Michelin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - $0-down financing is available on qualifying purchases and can be used at any of the ten locations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there offers on Michelin right now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Manufacturer rebates and store offers change through the year. The offers page has what is running today and your store confirms what applies."
+      }
+    }
+  ]
+}</script>
+{% schema %}
+{ "name": "Michelin", "settings": [] }
+{% endschema %}
