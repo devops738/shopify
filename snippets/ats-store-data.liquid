@@ -1,0 +1,18 @@
+{%- comment -%}
+  The one store list for the theme, A-Z, stores separated by ;;
+  short name | handle | TireConnect id (blank = not supplied yet) | street | city | zip | phone | E.164 phone
+  Usage:
+    capture the render of this snippet, then split it: assign rows = captured | strip | split: ';;'
+    and for each row: assign f = row | strip | split: '|'
+  Signal Hill is not listed until it opens.
+{%- endcomment -%}
+Bellflower|location-bellflower-ca|52814|9509 Alondra Blvd|Bellflower|90706|(562) 804-4737|+15628044737;;
+Cathedral City|location-cathedral-city-ca|52815|68406 E Palm Canyon Dr|Cathedral City|92234|(760) 469-9510|+17604699510;;
+Costa Mesa|location-costa-mesa-ca||2049 Harbor Blvd|Costa Mesa|92627|(949) 802-6419|+19498026419;;
+Downey|location-downey-ca||12300 Lakewood Blvd|Downey|90242|(562) 395-0220|+15623950220;;
+Glendale|location-glendale-ca|52816|737 S Glendale Ave|Glendale|91205|(818) 243-3191|+18182433191;;
+Glendale 2|location-glendale-ii-ca|52818|1130 S Central Ave|Glendale|91204|(818) 547-2010|+18185472010;;
+Hollywood|location-hollywood-ca|61758|1174 N. Western Ave.|Los Angeles|90029|(323) 372-9372|+13233729372;;
+Thousand Oaks|location-thousand-oaks-ca|52819|621 E Thousand Oaks Blvd|Thousand Oaks|91360|(805) 379-1910|+18053791910;;
+Valencia|location-valencia-ca||23510 Valencia Blvd, Unit A|Valencia|91355|(661) 596-1444|+16615961444;;
+Ventura|location-ventura-ca|52820|3059 E Main St|Ventura|93003|(805) 826-1788|+18058261788

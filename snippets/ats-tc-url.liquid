@@ -1,0 +1,7 @@
+{%- comment -%} URL for a shop/book button. kind: tires | wheels | packages | book. Set in Theme settings > Shop and book links. {%- endcomment -%}
+{%- case kind -%}
+  {%- when 'tires' -%}{{ settings.tc_tires_url | default: '/pages/tire-search' }}
+  {%- when 'wheels' -%}{{ settings.tc_wheels_url | default: '/pages/wheel-brands' }}
+  {%- when 'packages' -%}{{ settings.tc_packages_url | default: '/pages/catalog' }}
+  {%- when 'book' -%}{{ settings.tc_book_url | default: '/pages/services' }}
+{%- endcase -%}

@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "name": "Shop and book links",
+    "settings": [
+      { "type": "paragraph", "content": "Where every shop and book button goes. Leave blank to use the interim page." },
+      { "type": "url", "id": "tc_tires_url", "label": "Shop tires", "info": "Blank: /pages/tire-search" },
+      { "type": "url", "id": "tc_wheels_url", "label": "Shop wheels", "info": "Blank: /pages/wheel-brands" },
+      { "type": "url", "id": "tc_packages_url", "label": "Build a package", "info": "Blank: /pages/catalog" },
+      { "type": "url", "id": "tc_book_url", "label": "Book a service", "info": "Blank: /pages/services" }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Square PNG, at least 96 x 96 px" }
+    ]
+  }
+]

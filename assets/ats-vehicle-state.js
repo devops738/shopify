@@ -42,11 +42,6 @@
     } catch (_) {}
   }
   function render() {
-    try {
-      var store=JSON.parse(localStorage.getItem('atsTireConnectStore')||'null');
-      if(store&&window.atsSharedStores){var index=window.atsSharedStores.findIndex(function(s){return (s.id&&String(s.id)===String(store.id))||s.city===store.city;});
-        if(index>=0)document.querySelectorAll('#hstore').forEach(function(s){if(s.value!==String(index))s.value=String(index);});}
-    }catch(_){}
     var vehicle = read();
     if (!vehicle || !vehicle.year) return;
     document.querySelectorAll('#vehVal').forEach(function (label) {

@@ -1,0 +1,145 @@
+{%- comment -%}
+  Title, description, canonical and social tags for every page (copy from the Netlify v10 build).
+  A page title or description entered under Search engine listing in the Shopify admin wins over the copy here.
+{%- endcomment -%}
+{%- assign m_title = '' -%}{%- assign m_desc = '' -%}{%- assign m_img = 'og-home.jpg' -%}
+{%- assign m_key = page_handle | default: '' -%}
+{%- if page_type == 'index' -%}{%- assign m_key = 'index' -%}{%- endif -%}
+{%- case m_key -%}
+  {%- when 'index' -%}
+    {%- assign m_title = 'Tires, Wheels & Auto Service in SoCal | American Tire Stores' -%}
+    {%- assign m_desc = 'Find a tire shop near me with real-time pricing. Shop tires, wheels & packages, book same-day service, and get $0-down financing at 10 SoCal stores.' -%}
+    {%- assign m_img = 'og-home.jpg' -%}
+  {%- when 'brand-michelin-tires' -%}
+    {%- assign m_title = 'Michelin Tires in Southern California | American Tire Stores' -%}
+    {%- assign m_desc = 'Michelin tires at American Tire Stores. See which fit your vehicle, get an out-the-door price and book fitting at any of our 10 SoCal stores.' -%}
+    {%- assign m_img = 'og-home.jpg' -%}
+  {%- when 'brands' -%}
+    {%- assign m_title = 'Tire & Wheel Brands | 106 Brands at American Tire Stores' -%}
+    {%- assign m_desc = 'All 106 brands American Tire Stores carries: 36 tire and 70 wheel brands. Filter by name or type, then check fitment for your vehicle at 10 SoCal stores.' -%}
+    {%- assign m_img = 'og-brands.jpg' -%}
+  {%- when 'catalog', 'packages' -%}
+    {%- assign m_title = 'Tire & Wheel Packages Built to Fit | American Tire Stores' -%}
+    {%- assign m_desc = 'Tire and wheel packages built for your vehicle and fitted at 10 SoCal stores. Mounting, balancing, TPMS reset and torque to spec included. $0 down available.' -%}
+    {%- assign m_img = 'og-catalog.jpg' -%}
+  {%- when 'contact' -%}
+    {%- assign m_title = 'Contact Us | 10 SoCal Stores | American Tire Stores' -%}
+    {%- assign m_desc = 'Call, email or message American Tire Stores. Direct phone numbers, addresses and hours for all 10 Southern California stores, plus a contact form.' -%}
+    {%- assign m_img = 'og-contact.jpg' -%}
+  {%- when 'coupons' -%}
+    {%- assign m_title = 'Auto Service Coupons in SoCal | American Tire Stores' -%}
+    {%- assign m_desc = 'Printable coupons for oil changes, brakes, alignment, batteries, shocks and struts, flat repair and more at American Tire Stores. See each coupon for terms.' -%}
+    {%- assign m_img = 'og-coupons.jpg' -%}
+  {%- when 'financing' -%}
+    {%- assign m_title = 'Tire & Wheel Financing, $0 Down | American Tire Stores' -%}
+    {%- assign m_desc = 'No-credit-check tire and wheel financing: $0 down, 0% interest for 100 days, up to $7,500, $150 minimum purchase. Instant decision at 10 SoCal stores.' -%}
+    {%- assign m_img = 'og-financing.jpg' -%}
+  {%- when 'location-bellflower-ca' -%}
+    {%- assign m_title = 'Tire Shop in Bellflower, CA | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at 9509 Alondra Blvd, Bellflower, CA. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-bellflower-ca.jpg' -%}
+  {%- when 'location-cathedral-city-ca' -%}
+    {%- assign m_title = 'Tire Shop in Cathedral City, CA | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at 68406 E Palm Canyon Dr, Cathedral City, CA. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-cathedral-city-ca.jpg' -%}
+  {%- when 'location-costa-mesa-ca' -%}
+    {%- assign m_title = 'Tire Shop in Costa Mesa, CA | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at 2049 Harbor Blvd, Costa Mesa, CA. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-costa-mesa-ca.jpg' -%}
+  {%- when 'location-downey-ca' -%}
+    {%- assign m_title = 'Tire Shop in Downey, CA | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at 12300 Lakewood Blvd, Downey, CA. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-downey-ca.jpg' -%}
+  {%- when 'location-glendale-ca' -%}
+    {%- assign m_title = 'Glendale Tire Shop, S Glendale Ave | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at 737 S Glendale Ave, Glendale, CA. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-glendale-ca.jpg' -%}
+  {%- when 'location-glendale-ii-ca' -%}
+    {%- assign m_title = 'Glendale Tire Shop, S Central Ave | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at Glendale 2, 1130 S Central Ave, Glendale, CA. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-glendale-ii-ca.jpg' -%}
+  {%- when 'location-hollywood-ca', 'location-los-angeles-ca' -%}
+    {%- assign m_title = 'Tire Shop in Hollywood, Los Angeles | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at 1174 N Western Ave, Hollywood, Los Angeles. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-hollywood-ca.jpg' -%}
+  {%- when 'location-thousand-oaks-ca' -%}
+    {%- assign m_title = 'Tire Shop in Thousand Oaks, CA | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at 621 E Thousand Oaks Blvd, Thousand Oaks, CA. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-thousand-oaks-ca.jpg' -%}
+  {%- when 'location-valencia-ca' -%}
+    {%- assign m_title = 'Tire Shop in Valencia, CA | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at 23510 Valencia Blvd, Valencia, CA. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-valencia-ca.jpg' -%}
+  {%- when 'location-ventura-ca' -%}
+    {%- assign m_title = 'Tire Shop in Ventura, CA | American Tire Stores' -%}
+    {%- assign m_desc = 'Tires, wheels and auto service at 3059 E Main St, Ventura, CA. Certified technicians, upfront pricing. Shop tires or book service online.' -%}
+    {%- assign m_img = 'og-location-ventura-ca.jpg' -%}
+  {%- when 'locations' -%}
+    {%- assign m_title = 'Store Locations: 10 SoCal Tire Shops | American Tire Stores' -%}
+    {%- assign m_desc = 'Find your nearest American Tire Stores: 10 tire shops across Southern California, from Ventura to Cathedral City. Shop tires and wheels, or book service.' -%}
+    {%- assign m_img = 'og-locations.jpg' -%}
+  {%- when 'promotions' -%}
+    {%- assign m_title = 'Tire & Wheel Promotions in SoCal | American Tire Stores' -%}
+    {%- assign m_desc = 'Current tire and wheel promotions, manufacturer rebates, service coupons and $0-down financing at American Tire Stores in Southern California.' -%}
+    {%- assign m_img = 'og-promotions.jpg' -%}
+  {%- when 'service-battery-service' -%}
+    {%- assign m_title = 'Car Battery Replacement Near Me | American Tire Stores' -%}
+    {%- assign m_desc = 'Car battery testing, replacement and installation at American Tire Stores. Certified technicians, upfront pricing and same-day service at 10 SoCal stores.' -%}
+    {%- assign m_img = 'og-service-battery-service.jpg' -%}
+  {%- when 'service-brake-service', 'service-brake-repair' -%}
+    {%- assign m_title = 'Brake Repair & Inspection Near Me | American Tire Stores' -%}
+    {%- assign m_desc = 'Book brake service at American Tire Stores. Free brake inspection, honest pad & rotor repair, and upfront pricing at 10 Southern California locations.' -%}
+    {%- assign m_img = 'og-service-brake-service.jpg' -%}
+  {%- when 'service-oil-change' -%}
+    {%- assign m_title = 'Oil Change Near Me | American Tire Stores' -%}
+    {%- assign m_desc = 'Book an oil change at American Tire Stores: professional oil and filter service, convenient appointments and trusted maintenance at a store near you.' -%}
+    {%- assign m_img = 'og-service-oil-change.jpg' -%}
+  {%- when 'service-tire-installation' -%}
+    {%- assign m_title = 'Tire Installation Near Me | American Tire Stores' -%}
+    {%- assign m_desc = 'Professional tire installation at American Tire Stores: mount, balance and TPMS reset, usually within an hour. Find a Southern California store near you.' -%}
+    {%- assign m_img = 'og-service-tire-installation.jpg' -%}
+  {%- when 'service-tpms' -%}
+    {%- assign m_title = 'TPMS Service & Sensor Replacement | American Tire Stores' -%}
+    {%- assign m_desc = 'TPMS warning light diagnosis, sensor inspection and sensor replacement at American Tire Stores. Book online at your nearest Southern California store.' -%}
+    {%- assign m_img = 'og-service-tpms.jpg' -%}
+  {%- when 'service-wheel-alignment' -%}
+    {%- assign m_title = 'Wheel Alignment Near Me | American Tire Stores' -%}
+    {%- assign m_desc = 'Wheel alignment at American Tire Stores: camber, caster and toe set for even tire wear and straighter steering, with upfront pricing at your local store.' -%}
+    {%- assign m_img = 'og-service-wheel-alignment.jpg' -%}
+  {%- when 'services' -%}
+    {%- assign m_title = 'Auto Repair Services | Book Online | American Tire Stores' -%}
+    {%- assign m_desc = 'Book auto repair online at 10 Southern California stores: oil changes, brakes, alignment, tires, batteries and TPMS. Certified techs, upfront pricing.' -%}
+    {%- assign m_img = 'og-services.jpg' -%}
+  {%- when 'tire-search' -%}
+    {%- assign m_title = 'Tire Search: 36 Tire Brands | American Tire Stores' -%}
+    {%- assign m_desc = 'Search tires by vehicle or size. 36 tire brands with live pricing, fitment checked for your vehicle and professional installation at 10 SoCal stores.' -%}
+    {%- assign m_img = 'og-tire-search.jpg' -%}
+  {%- when 'wheel-brands', 'wheel-search' -%}
+    {%- assign m_title = 'Wheel Search: 70 Wheel Brands | American Tire Stores' -%}
+    {%- assign m_desc = 'Browse 70 aftermarket wheel brands and find wheels that fit your vehicle. Live pricing, fitment checks and professional installation at 10 SoCal stores.' -%}
+    {%- assign m_img = 'og-wheel-brands.jpg' -%}
+{%- endcase -%}
+{%- if seo_title != blank -%}{%- assign m_title = seo_title -%}{%- endif -%}
+{%- if seo_desc != blank -%}{%- assign m_desc = seo_desc -%}{%- endif -%}
+{%- if m_title == '' -%}
+  {%- assign m_title = fallback_title | default: shop.name -%}
+  {%- unless m_title contains 'American Tire Stores' -%}{%- assign m_title = m_title | append: ' | American Tire Stores' -%}{%- endunless -%}
+{%- endif -%}
+{%- if m_desc == '' -%}{%- assign m_desc = fallback_desc | default: '' -%}{%- endif -%}
+{%- capture m_img_url -%}https:{{ m_img | asset_url }}{%- endcapture -%}
+<title>{{ m_title | strip_html | escape_once }}</title>
+{% if m_desc != '' %}<meta name="description" content="{{ m_desc | strip_html | escape_once }}">{% endif %}
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="American Tire Stores">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ m_title | strip_html | escape_once }}">
+<meta property="og:description" content="{{ m_desc | strip_html | escape_once }}">
+<meta property="og:image" content="{{ m_img_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ m_title | strip_html | escape_once }}">
+<meta name="twitter:description" content="{{ m_desc | strip_html | escape_once }}">
+<meta name="twitter:image" content="{{ m_img_url }}">

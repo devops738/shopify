@@ -19,7 +19,6 @@
 </style>
 
 <main class="ats-p">
-  {% render 'ats-offer-header' %}
   <nav class="crumbs" aria-label="Breadcrumb"><div class="aw"><a href="/">Home</a><span>&rsaquo;</span><b>Promotions</b></div></nav>
   <section class="hero"><div class="aw"><div><div class="eye">{{ section.settings.eyebrow }}</div><h1>{{ section.settings.heading }}</h1><p>{{ section.settings.intro }}</p><p><a class="btn red" href="#tires">{{ section.settings.primary_label }} ↓</a><a class="btn clear" href="#wheels">{{ section.settings.secondary_label }}</a></p></div><div class="heroimg">{% if section.settings.hero_image != blank %}<img src="{{ section.settings.hero_image | image_url: width: 1200 }}" alt="{{ section.settings.heading | escape }}">{% endif %}</div></div></section>
 

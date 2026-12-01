@@ -1,85 +1,89 @@
-<div class="promo"><div class="wrap">
-  <span><b>Buy 3, Get 1 FREE</b> on most tires</span><span>·</span>
-  <span>Financing from <b>$0 down</b></span><span>·</span><a href="/pages/promotions">See offers →</a>
+{%- comment -%}
+  Site header, mobile menu and call-a-store pop-up. Rendered once, by layout/theme.liquid.
+  Do not render it from a section or template: its script and ids must exist once per page.
+{%- endcomment -%}
+{%- capture ats_store_data -%}{%- render 'ats-store-data' -%}{%- endcapture -%}
+{%- assign ats_store_rows = ats_store_data | strip | split: ';;' -%}
+{%- capture book_url -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}
+{%- assign book_url = book_url | strip -%}
+{%- assign store_handle = page_handle | default: '' -%}
+{%- if store_handle == 'location-los-angeles-ca' -%}{%- assign store_handle = 'location-hollywood-ca' -%}{%- endif -%}
+{%- assign store_name = '' -%}
+{%- for row in ats_store_rows -%}
+  {%- assign f = row | strip | split: '|' -%}
+  {%- if f[1] == store_handle -%}
+    {%- assign store_name = f[0] -%}{%- assign store_phone = f[6] -%}{%- assign store_tel = f[7] -%}
+    {%- assign store_slug = f[1] | remove_first: 'location-' -%}
+  {%- endif -%}
+{%- endfor -%}
+<div class="atsx-promo"><div class="atsx-wrap">
+  <span><b>Buy 3, Get 1 FREE</b> on most tires</span><span class="atsx-sep">&middot;</span>
+  <span>Financing from <b>$0 down</b></span><span class="atsx-sep">&middot;</span><a href="/pages/promotions">See offers&nbsp;&rarr;</a>
 </div></div>
-<header>
-  <div class="hbar-brand"><div class="wrap">
-    <a href="/" class="logo" aria-label="American Tire Stores"><img src="{{ 'ats-locations-inline-01.png' | asset_url }}" alt="American Tire Stores"></a>
-    <div class="brand-right">
-      <div class="hgarage">
-        <label class="hg-field hg-store" id="storeField"><span class="hg-ic"><img src="{{ 'ats-inline-01.png' | asset_url }}" alt=""></span><span class="hg-txt"><small>Selected Store <span class="hg-pen">✎</span></small><select id="hstore" onchange="if(window.onHStore)onHStore()"><option value="">Choose…</option><option value="0">Ventura</option><option value="1">Thousand Oaks</option><option value="2">Valencia</option><option value="3">Hollywood</option><option value="4">Glendale</option><option value="5">Glendale II</option><option value="6">Bellflower</option><option value="7">Costa Mesa</option><option value="8">Cathedral City</option></select></span></label>
-        <div class="hg-sep"></div>
-        <button class="hg-field hg-veh" id="vehField" type="button" onclick="if(window.toggleVeh)toggleVeh()"><span class="hg-ic"><img src="{{ 'ats-inline-02.png' | asset_url }}" alt=""></span><span class="hg-txt"><small>My Vehicle <span class="hg-pen">✎</span></small><b id="vehVal">Not selected…</b></span></button>
-        <div class="veh-pop" id="vehPop"><div class="gp-row"><select id="hyear" onchange="if(window.hOnYear)hOnYear()"><option value="" disabled selected hidden>Select</option><option value="2024">2024</option><option value="2022">2022</option><option value="2020">2020</option><option value="2018">2018</option></select><select id="hmake" onchange="if(window.hOnMake)hOnMake()" disabled><option value="" disabled selected hidden>Select</option></select></div><div class="gp-row" style="grid-template-columns:1fr"><select id="hmodel" onchange="if(window.hOnModel)hOnModel()" disabled><option value="" disabled selected hidden>Select</option></select></div></div>
-      </div>
-      <a class="btn btn-red appt-btn" href="/pages/services#booknow">Book a Quick<br>Appointment</a>
-      <button class="nav-toggle" id="ats-mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="ats-mobile-nav"><span></span><span></span><span></span></button>
+<header id="ats-header">
+  <div class="atsx-brand"><div class="atsx-wrap">
+    <a href="/" class="atsx-logo"><img width="322" height="76" src="{{ 'v10-d3a95d7b05b0.webp' | asset_url }}" alt="American Tire Stores"></a>
+    <div class="atsx-right">
+      {%- if store_name != '' %}
+      <a class="atsx-btn atsx-call" href="tel:{{ store_tel }}" aria-label="Call {{ store_phone }}, Call the {{ store_name }} store at {{ store_phone }}"><span class="atsx-ic" aria-hidden="true">&#9742;</span>Call {{ store_phone }}</a>
+      {%- else %}
+      <button type="button" class="atsx-btn atsx-call" data-call-open aria-haspopup="dialog"><span class="atsx-ic" aria-hidden="true">&#9742;</span>Call store</button>
+      {%- endif %}
+      <a class="atsx-btn atsx-red" href="{{ book_url }}" data-tc="book"{% if store_name != '' %} data-tc-store="{{ store_slug }}"{% endif %}>Book a Quick<br>Appointment</a>
+      <button class="atsx-toggle" type="button" data-menu-open aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="ats-mobile-menu"><span></span><span></span><span></span></button>
     </div>
   </div></div>
-  <div class="hbar-nav"><div class="wrap"><nav class="mainnav" aria-label="Main">
+  <div class="atsx-mcta"><div class="atsx-wrap">
+    {%- if store_name != '' %}
+    <a class="atsx-btn atsx-call" href="tel:{{ store_tel }}" aria-label="Call store, Call the {{ store_name }} store at {{ store_phone }}"><span class="atsx-ic" aria-hidden="true">&#9742;</span>Call store</a>
+    {%- else %}
+    <button type="button" class="atsx-btn atsx-call" data-call-open aria-haspopup="dialog"><span class="atsx-ic" aria-hidden="true">&#9742;</span>Call store</button>
+    {%- endif %}
+    <a class="atsx-btn atsx-red" href="{{ book_url }}" data-tc="book"{% if store_name != '' %} data-tc-store="{{ store_slug }}"{% endif %}>Book appointment</a>
+  </div></div>
+  <div class="atsx-nav"><div class="atsx-wrap"><nav aria-label="Main">
     <a href="/pages/tire-search">Tire Search</a><a href="/pages/wheel-brands">Wheel Search</a><a href="/pages/catalog">Packages</a><a href="/pages/services">Services</a><a href="/pages/locations">Locations</a><a href="/pages/promotions">Promotions</a><a href="/pages/coupons">Coupons</a><a href="/pages/financing">Financing</a>
   </nav></div></div>
 </header>
-<nav class="ats-mobile-nav" id="ats-mobile-nav" aria-label="Mobile navigation" hidden>
-  <a href="/pages/tire-search">Tire Search</a><a href="/pages/wheel-brands">Wheel Search</a><a href="/pages/catalog">Packages</a><a href="/pages/services">Services</a><a href="/pages/locations">Locations</a><a href="/pages/promotions">Promotions</a><a href="/pages/coupons">Coupons</a><a href="/pages/financing">Financing</a>
-</nav>
-<style>
-  .ats-mobile-nav{display:none}
-  @media(max-width:980px){.ats-mobile-nav.show{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#dde2ea;border-bottom:1px solid #dde2ea;position:relative;z-index:39}.ats-mobile-nav a{background:#fff;color:#122240;padding:14px 20px;font:700 13px Montserrat,Arial,sans-serif;text-decoration:none}.ats-mobile-nav a:hover{background:#f4f6fa;color:#c51f28}}
-  @media(max-width:480px){.ats-mobile-nav.show{grid-template-columns:1fr}.ats-mobile-nav a{padding:12px 24px}}
-</style>
-<script>
-(() => {
-  const stores=[
-    {id:52820,city:'Ventura',addr:'3059 E Main St',phone:'(805) 826-1788'},
-    {id:52819,city:'Thousand Oaks',addr:'621 E Thousand Oaks Blvd',phone:'(805) 379-1910'},
-    {id:null,city:'Valencia',addr:'23510 Valencia Blvd, Unit A',phone:'(661) 596-1444'},
-    {id:61758,city:'Hollywood',addr:'1174 N. Western Ave.',phone:'(323) 372-9372'},
-    {id:52816,city:'Glendale',addr:'737 S Glendale Ave',phone:'(818) 243-3191'},
-    {id:52818,city:'Glendale II',addr:'1130 S Central Ave',phone:'(818) 547-2010'},
-    {id:52814,city:'Bellflower',addr:'9509 Alondra Blvd',phone:'(562) 804-4737'},
-    {id:null,city:'Costa Mesa',addr:'2049 Harbor Blvd',phone:'(949) 802-6419'},
-    {id:52815,city:'Cathedral City',addr:'68406 E Palm Canyon Dr',phone:'(760) 469-9510'}
-  ];
-  const makes={2024:{Toyota:['Camry','RAV4','Corolla','Tacoma'],Honda:['Civic','CR-V','Accord'],Ford:['F-150','Explorer','Escape']},2022:{Toyota:['Camry','RAV4','Highlander'],Honda:['Civic','CR-V','Pilot'],Ford:['F-150','Bronco','Mustang']},2020:{Toyota:['Corolla','RAV4','4Runner'],Honda:['Accord','CR-V'],Jeep:['Wrangler','Grand Cherokee']},2018:{Toyota:['Camry','Tacoma'],Honda:['Civic','Accord'],Nissan:['Altima','Rogue']}};
-  const byId=id=>document.getElementById(id), option=(el,values)=>{el.innerHTML='<option value="" disabled selected hidden>Select</option>'+values.map(v=>'<option value="'+v+'">'+v+'</option>').join('');el.disabled=!values.length;};
-  const persist=store=>{try{const data={name:'American Tire Stores — '+store.city,city:store.city,address:store.addr,addr:store.addr,phone:store.phone,id:store.id,location_id:store.id,locationId:store.id};localStorage.setItem('atsTireConnectStore',JSON.stringify(data));sessionStorage.setItem('atsTireConnectStore',JSON.stringify(data));if(store.id)['atsTireConnectLocationId','tcLocationId','tc_location_id','location_id','locationId'].forEach(k=>{localStorage.setItem(k,String(store.id));sessionStorage.setItem(k,String(store.id));});window.dispatchEvent(new CustomEvent('ats:tireconnect-updated'));}catch(e){}};
-  const storedJson=keys=>{try{for(const key of keys){const raw=localStorage.getItem(key)||sessionStorage.getItem(key);if(raw){try{return JSON.parse(raw)}catch(e){}}}}catch(e){}return null;};
-  const syncVehicle=()=>{const value=byId('vehVal'),vehicle=byId('vehField');if(!value||!vehicle)return;const saved=storedJson(['atsTireConnectVehicle','tcVehicle','tc_vehicle','tcwlwVehicle','tcwlw_vehicle','TCWidgetVehicle'])||{};const year=saved.year||saved.vehicleYear||saved.vehicle_year||'',make=saved.make||saved.vehicleMake||saved.vehicle_make||'',model=saved.model||saved.vehicleModel||saved.vehicle_model||'';if(year&&make&&model){value.textContent=[year,make,model].join(' ');vehicle.classList.add('set');}};
-  const init=()=>{const store=byId('hstore'),field=byId('storeField'),vehicle=byId('vehField'),pop=byId('vehPop'),year=byId('hyear'),make=byId('hmake'),model=byId('hmodel'),value=byId('vehVal');if(!store||!vehicle)return;
-    try{const saved=JSON.parse(localStorage.getItem('atsTireConnectStore')||sessionStorage.getItem('atsTireConnectStore')||'null');const index=stores.findIndex(s=>saved&&(s.id&&String(s.id)===String(saved.id)||s.city===saved.city));if(index>=0){store.value=String(index);field.classList.add('set');}}catch(e){}
-    store.addEventListener('change',()=>{const picked=stores[Number(store.value)];field.classList.toggle('set',!!picked);if(picked)persist(picked);});
-    vehicle.removeAttribute('onclick');
-    vehicle.addEventListener('click',()=>{const open=!pop.classList.contains('show');pop.classList.toggle('show',open);vehicle.setAttribute('aria-expanded',String(open));});
-    let request=0;
-const load=async(endpoint,params={})=>{const url=new URL('https://wl.tireconnect.ca/api/v2/vehicle/'+endpoint);url.searchParams.set('key','c097aed9ad8c441bfff05ae020ca53f0');Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));const data=await window.atsVehicleRequest(url.toString());return (Array.isArray(data)?data:data.data?.values||data.data||data[endpoint]||[]).map(v=>typeof v==='object'?v.name||v.value||v.label||v.year||v.make||v.model:String(v)).filter(Boolean);};
-    const populate=async(el,endpoint,params)=>{const token=++request;option(el,[]);try{const values=await load(endpoint,params);if(token===request)option(el,values);}catch(e){if(token===request)el.innerHTML='<option value="">Unable to load — retry selection</option>';}};
-    populate(year,'years');
-    year.addEventListener('change',()=>{option(model,[]);populate(make,'makes',{year:year.value});});
-    make.addEventListener('change',()=>populate(model,'models',{year:year.value,make:make.value}));
-    model.addEventListener('change',()=>{const selected={year:year.value,make:make.value,model:model.value};try{['atsTireConnectVehicle','tcVehicle','tc_vehicle','tcwlwVehicle','tcwlw_vehicle','TCWidgetVehicle'].forEach(key=>{localStorage.setItem(key,JSON.stringify(selected));sessionStorage.setItem(key,JSON.stringify(selected));});window.dispatchEvent(new CustomEvent('ats:tireconnect-updated'));}catch(e){}value.textContent=[year.value,make.value,model.value].filter(Boolean).join(' ')||'Not selected…';vehicle.classList.toggle('set',!!model.value);pop.classList.remove('show');});
-    document.addEventListener('click',e=>{if(pop.classList.contains('show')&&!e.target.closest('#vehPop')&&!e.target.closest('#vehField'))pop.classList.remove('show');});
-    syncVehicle();
-  };
-  window.atsSharedStores=stores;
-  window.atsPersistStore=persist;
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 
-  // Several legacy page sections include their original, hidden header and
-  // initialise its old seven-store select by id.  Run after those scripts so
-  // the visible shared header always exposes the current nine-store list.
-  const restoreStoreList=()=>{
-    const store=byId('hstore');
-    if(!store) return;
-    const selected=store.value;
-    store.innerHTML='<option value="">Choose…</option>'+stores.map((item,index)=>'<option value="'+index+'">'+item.city+'</option>').join('');
-    if(selected!=='' && stores[Number(selected)]) store.value=selected;
-  };
-  setTimeout(restoreStoreList,0);
-  window.addEventListener('load',restoreStoreList,{once:true});
-  window.addEventListener('ats:tireconnect-updated',syncVehicle);
-  window.setInterval(syncVehicle,1200);
-  const mobileToggle=byId('ats-mobile-nav-toggle'), mobileNav=byId('ats-mobile-nav');
-  if(mobileToggle&&mobileNav) mobileToggle.addEventListener('click',()=>{const open=!mobileNav.classList.contains('show');mobileNav.classList.toggle('show',open);mobileNav.hidden=!open;mobileToggle.setAttribute('aria-expanded',String(open));});
-})();
+<div class="atsx-menu" id="ats-mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="atsx-menu__panel">
+    <button class="atsx-menu__x" type="button" data-menu-close aria-label="&times;, Close">&times;</button>
+    <a href="/pages/tire-search">Tire Search</a><a href="/pages/wheel-brands">Wheel Search</a>
+    <a href="/pages/catalog">Packages</a><a href="/pages/services">Services</a>
+    <a href="/pages/locations">Locations</a><a href="/pages/promotions">Promotions</a>
+    <a href="/pages/coupons">Coupons</a><a href="/pages/financing">Financing</a>
+    {%- if store_name != '' %}
+    <a class="atsx-menu__call" href="tel:{{ store_tel }}" aria-label="&#9742; {{ store_phone }}, Call the {{ store_name }} store at {{ store_phone }}">&#9742; {{ store_phone }}</a>
+    {%- else %}
+    <button type="button" class="atsx-menu__call" data-call-open aria-haspopup="dialog">&#9742; Call a store</button>
+    {%- endif %}
+  </div>
+</div>
+
+<div class="atsx-pop" id="ats-call-pop" hidden role="dialog" aria-modal="true" aria-labelledby="ats-call-pop-h">
+  <div class="atsx-pop__panel">
+    <button type="button" class="atsx-pop__x" data-call-close aria-label="Close">&times;</button>
+    <div class="atsx-pop__eye">Call a store</div>
+    <h2 id="ats-call-pop-h">Which store would you like to call?</h2>
+    <p>Choose your store and we&rsquo;ll connect you directly.</p>
+    <ul class="atsx-pop__list">
+      {%- for row in ats_store_rows -%}
+      {%- assign f = row | strip | split: '|' %}
+      <li><a href="tel:{{ f[7] }}"><span><b>{{ f[0] }}</b><small>{{ f[3] }}, {{ f[4] }}</small></span><span class="atsx-pop__ph">{{ f[6] }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>
+<script>
+window.atsSharedStores=[
+{%- for row in ats_store_rows -%}
+{%- assign f = row | strip | split: '|' -%}
+{id:{% if f[2] != blank %}{{ f[2] }}{% else %}null{% endif %},city:{{ f[0] | json }},addr:{{ f[3] | json }},zip:{{ f[5] | json }},phone:{{ f[6] | json }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+];
+// Older builds saved the text "null" for stores without a TireConnect id, and it then matched the wrong store.
+// Inline so it runs before the page sections read the saved store.
+(function(){try{[localStorage,sessionStorage].forEach(function(box){['atsTireConnectLocationId','tcLocationId','tc_location_id','location_id','locationId'].forEach(function(key){var v=box.getItem(key);if(v==='null'||v==='undefined')box.removeItem(key);});});}catch(_){}})();
 </script>
+<script src="{{ 'ats-shell.js' | asset_url }}" defer></script>

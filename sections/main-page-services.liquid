@@ -662,7 +662,7 @@ section.block:has(#shopbook-section) h2{font-family:'Akira Expanded','Archivo',s
     <a href="/pages/promotions" onclick="toggleMenu(false)">Promotions</a>
     <a href="/pages/coupons" onclick="toggleMenu(false)">Coupons</a>
     <a href="/pages/financing" onclick="toggleMenu(false)">Financing</a>
-    <a class="mm-phone" href="tel:+18056443330">☎ (805) 644-3330</a>
+    <a class="mm-phone" href="tel:+18058261788">☎ (805) 826-1788</a>
   </div>
 </div>
 
@@ -815,7 +815,7 @@ section.block:has(#shopbook-section) h2{font-family:'Akira Expanded','Archivo',s
     <div><h4>Shop</h4><a class="fl" href="/pages/tire-search">Tire Search</a><a class="fl" href="/pages/wheel-brands">Wheel Search</a><a class="fl" href="/pages/catalog">Packages</a><a class="fl" href="/pages/promotions">Offers</a></div>
     <div><h4>Service</h4><a class="fl" href="/pages/services">Book Appointment</a><a class="fl" href="/pages/service-wheel-alignment">Alignment</a><a class="fl" href="/pages/service-brake-repair">Brakes</a><a class="fl" href="/pages/service-oil-change">Oil Change</a></div>
     <div><h4>Stores</h4><a class="fl" href="/pages/location-ventura-ca">Ventura</a><a class="fl" href="/pages/location-thousand-oaks-ca">Thousand Oaks</a><a class="fl" href="/pages/location-valencia-ca">Valencia</a><a class="fl" href="/pages/location-hollywood-ca">Hollywood</a><a class="fl" href="/pages/location-glendale-ca">Glendale</a><a class="fl" href="/pages/location-glendale-ii-ca">Glendale 2</a><a class="fl" href="/pages/location-bellflower-ca">Bellflower</a><a class="fl" href="/pages/location-costa-mesa-ca">Costa Mesa</a><a class="fl" href="/pages/location-cathedral-city-ca">Cathedral City</a></div>
-    <div><h4>Contact</h4><p class="fnap"><b>Call:</b> (805) 644-3330<br>Mon–Fri 8:00–6:00<br>Sat 8:00–5:00<br><br>Financing · Coupons · Help Center</p></div>
+    <div><h4>Contact</h4><p class="fnap"><b>Call:</b> (805) 826-1788<br>Mon–Fri 8:00–6:00<br>Sat 8:00–5:00<br><br>Financing · Coupons · Help Center</p></div>
   </div>
   <div class="foot-bottom"><span>© 2026 American Tire Stores. All rights reserved.</span></div>
 </div></footer>
@@ -829,12 +829,12 @@ section.block:has(#shopbook-section) h2{font-family:'Akira Expanded','Archivo',s
 
 <script>
 const STORES=[
- {name:"American Tire Stores — Ventura",city:"Ventura",addr:"5100 Telegraph Rd",zip:93003,id:52820,ph:"(805) 644-3330",img:"{{ 'ats-locations-inline-05.jpg' | asset_url }}"},
- {name:"American Tire Stores — Thousand Oaks",city:"Thousand Oaks",addr:"621 E Thousand Oaks Blvd",zip:91360,id:52819,ph:"(805) 495-7103",img:"{{ 'ats-locations-inline-06.jpg' | asset_url }}"},
+ {name:"American Tire Stores — Ventura",city:"Ventura",addr:"3059 E Main St",zip:93003,id:52820,ph:"(805) 826-1788",img:"{{ 'ats-locations-inline-05.jpg' | asset_url }}"},
+ {name:"American Tire Stores — Thousand Oaks",city:"Thousand Oaks",addr:"621 E Thousand Oaks Blvd",zip:91360,id:52819,ph:"(805) 379-1910",img:"{{ 'ats-locations-inline-06.jpg' | asset_url }}"},
  {name:"American Tire Stores — Valencia",city:"Valencia",addr:"23510 Valencia Blvd, Unit A",zip:91355,id:null,ph:"(661) 596-1444",img:"{{ 'netlify-locations-05-5746055301668a88.jpg' | asset_url }}"},
  {name:"American Tire & Service — Los Angeles",city:"Los Angeles",addr:"1174 N. Western Ave.",zip:90029,id:61758,ph:"(323) 372-9372",img:"{{ 'ats-locations-inline-07.jpg' | asset_url }}"},
  {name:"American Tire Stores — Glendale",city:"Glendale",addr:"737 S Glendale Ave",zip:91205,id:52816,ph:"(818) 243-3191",img:"{{ 'ats-locations-inline-08.jpg' | asset_url }}"},
- {name:"American Tire Stores — Glendale II",city:"Glendale",addr:"601 S Brand Blvd",zip:91204,id:52818,ph:"(818) 244-7600",img:"{{ 'ats-locations-inline-09.jpg' | asset_url }}"},
+ {name:"American Tire Stores — Glendale II",city:"Glendale",addr:"1130 S Central Ave",zip:91204,id:52818,ph:"(818) 547-2010",img:"{{ 'ats-locations-inline-09.jpg' | asset_url }}"},
  {name:"American Tire Stores — Bellflower",city:"Bellflower",addr:"9509 Alondra Blvd",zip:90706,id:52814,ph:"(562) 804-4737",img:"{{ 'ats-locations-inline-10.jpg' | asset_url }}"},
  {name:"American Tire Stores — Costa Mesa",city:"Costa Mesa",addr:"2049 Harbor Blvd",zip:92627,id:null,ph:"(949) 802-6419",img:"{{ 'netlify-locations-13-eafa51160dc4abe4.jpg' | asset_url }}"},
  {name:"American Tire Stores — Cathedral City",city:"Cathedral City",addr:"68406 E Palm Canyon Dr",zip:92234,id:52815,ph:"(760) 469-9510",img:"{{ 'ats-locations-inline-11.jpg' | asset_url }}"},
@@ -1036,7 +1036,7 @@ function persistTireConnectState(){
    const storePayload={name:st.store.name,city:st.store.city,address:st.store.addr,addr:st.store.addr,zip:st.store.zip,phone:st.store.ph,id:st.store.id,location_id:st.store.id,locationId:st.store.id};
    localStorage.setItem('atsTireConnectStore',JSON.stringify(storePayload));
    sessionStorage.setItem('atsTireConnectStore',JSON.stringify(storePayload));
-   ['atsTireConnectLocationId','tcLocationId','tc_location_id','location_id','locationId'].forEach(k=>{localStorage.setItem(k,String(st.store.id));sessionStorage.setItem(k,String(st.store.id));});
+   ['atsTireConnectLocationId','tcLocationId','tc_location_id','location_id','locationId'].forEach(k=>[localStorage,sessionStorage].forEach(b=>st.store.id?b.setItem(k,String(st.store.id)):b.removeItem(k)));
   }
   if(st.year&&st.make&&st.model){
    const vehiclePayload={year:st.year,make:st.make,model:st.model};
@@ -1092,7 +1092,7 @@ const FAQ=[["Do I need an appointment?","Walk-ins are welcome, but booking onlin
 $('faq').innerHTML=FAQ.map(([q,a],i)=>`<div class="qa" id="qa${i}"><button onclick="toggleFaq(${i})"><span>${q}</span><span class="ic">+</span></button><div class="a"><p>${a}</p></div></div>`).join('');
 
 $('svcLocs').innerHTML=STORES.map((s,i)=>`<div class="svc-loc-card" onclick="pickStoreByIndex(${i})"><div class="svc-loc-card__img"><img src="${s.img}" alt="${s.name} storefront" loading="lazy"></div><div class="svc-loc-card__body"><h3>${s.city}</h3><p class="addr">${s.addr}, CA ${s.zip}</p><div class="phone">${s.ph}</div><div class="hours">Mon–Fri 8–6 · Sat 8–5</div><span class="book">Book Here →</span></div></div>`).join('');
-document.getElementById('svcLocs').insertAdjacentHTML('beforeend','<div class="svc-loc-card"><a href="/pages/location-downey-ca" style="display:block;color:inherit;text-decoration:none"><div class="svc-loc-card__img"><img src="{{ 'ats-downey-storefront.jpg' | asset_url }}" alt="American Tire Stores Downey storefront on Firestone Boulevard" loading="lazy"></div><div class="svc-loc-card__body"><h3>Downey</h3><p class="addr">8041 Firestone Blvd, Downey, CA 90241</p><div class="phone">(562) 862-9925</div><div class="hours">Mon–Fri 8–6 · Sat 8–5 · Sun 9–4</div><span class="book">View store details →</span></div></a></div>');
+document.getElementById('svcLocs').insertAdjacentHTML('beforeend','<div class="svc-loc-card"><a href="/pages/location-downey-ca" style="display:block;color:inherit;text-decoration:none"><div class="svc-loc-card__img"><img src="{{ 'ats-downey-storefront.jpg' | asset_url }}" alt="American Tire Stores Downey storefront on Firestone Boulevard" loading="lazy"></div><div class="svc-loc-card__body"><h3>Downey</h3><p class="addr">12300 Lakewood Blvd, Downey, CA 90242</p><div class="phone">(562) 395-0220</div><div class="hours">Mon–Fri 8–6 · Sat 8–5</div><span class="book">View store details →</span></div></a></div>');
 function pickStoreByIndex(i){const s=STORES[i];if(!s)return;const slugs={'Los Angeles':'hollywood','Glendale 2':'glendale-ii','Glendale II':'glendale-ii'};const slug=slugs[s.city]||s.city.toLowerCase().replace(/\s+/g,'-');window.location.assign('/pages/location-'+slug+'-ca');}
 
 /* ---- booking: the embedded widget is the single transaction surface.
@@ -1143,9 +1143,9 @@ function initTireConnectServices(){
     location_id:locId,
     location:locId,
     locationID:locId,
-    location_lock:!!locId,
-    locationLock:!!locId,
-    locationSelector:locId?'lock':'show',
+    location_lock:false,
+    locationLock:false,
+    locationSelector:'show',
     locale:'en_US',
     searchParams:{location_id:locId,locationId:locId}
   };

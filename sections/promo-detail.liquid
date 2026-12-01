@@ -18,7 +18,6 @@
 </style>
 
 <div class="ats-promo-detail">
-  {% render 'ats-offer-header' %}
   <div class="crumbs"><div class="wrap"><a href="/">Home</a><span>&rsaquo;</span><a href="/pages/promotions">Promotions</a><span>&rsaquo;</span><b>{{ detail_title }}</b></div></div>
   <section class="pd-hero"><div class="wrap">
     <div class="pd-top"><div><div class="pd-badges"><span class="pd-badge">{{ detail_label }}</span><span class="pd-badge kind">{% if detail_code != blank %}Promo code{% else %}Limited-time offer{% endif %}</span>{% if detail_expiry != blank %}<span class="pd-badge">Ends {{ detail_expiry }}</span>{% endif %}</div><h1>{{ detail_title }}</h1></div><p class="lead">{{ detail_description }}</p></div>

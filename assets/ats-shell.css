@@ -1,0 +1,99 @@
+/* Shared header, menu, call pop-up and footer (Netlify v10).
+   Class names are prefixed atsx- and rules are id-scoped where needed, because the page sections still carry
+   their own global header/footer/.btn rules until they are replaced. */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:10000;background:#0c1e3a;color:#fff;padding:12px 18px;border-radius:8px;font:700 14px Montserrat,system-ui,sans-serif;text-decoration:none}
+.skip-link:focus{top:12px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #2f6fe4!important;outline-offset:2px!important;box-shadow:0 0 0 5px rgba(255,255,255,.9)!important}
+#ats-page-content:focus,#ats-page-content:focus-visible{outline:none!important;box-shadow:none!important}
+.atsx-wrap{max-width:1200px;margin:0 auto;padding:0 24px;width:100%;box-sizing:border-box}
+.atsx-promo,#ats-header,.atsx-menu,.atsx-pop,#ats-footer{font-family:Montserrat,system-ui,sans-serif;line-height:1.55;box-sizing:border-box}
+
+.atsx-promo{background:#c51f28;color:#fff;font-size:13px;font-weight:500}
+.atsx-promo .atsx-wrap{display:flex;align-items:center;justify-content:center;gap:14px;height:38px;text-align:center;flex-wrap:wrap}
+.atsx-promo b{font-weight:800}
+.atsx-sep{opacity:.5}
+.atsx-promo a{text-decoration:underline;font-weight:700;color:#fff}
+
+#ats-header{position:sticky;top:0;z-index:60;background:#fff;display:block;padding:0;margin:0;max-width:none;width:100%}
+.atsx-brand{background:#fff;border-bottom:1px solid #dde2ea}
+.atsx-brand .atsx-wrap{display:flex;align-items:center;gap:20px;height:76px}
+.atsx-logo{display:inline-flex;align-items:center}
+.atsx-logo img{height:38px;width:auto;display:block}
+.atsx-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.atsx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;border:0;border-radius:8px;cursor:pointer;text-decoration:none;text-transform:uppercase;text-align:center;font-family:'Akira Expanded','Archivo',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.02em;line-height:1.15;min-height:46px;padding:7px 18px;transition:transform .07s,background .15s,box-shadow .15s}
+.atsx-call{background:#13315f;color:#fff;white-space:nowrap}
+.atsx-call:hover{background:#0c1e3a}
+.atsx-ic{font-size:14px;line-height:1}
+.atsx-red{background:#c51f28;color:#fff;box-shadow:0 4px 0 #86121a}
+.atsx-red:hover{background:#a5171f}
+.atsx-red:active{transform:translateY(3px);box-shadow:0 1px 0 #86121a}
+.atsx-toggle{display:none;width:44px;height:44px;flex:0 0 44px;border:1.5px solid #dde2ea;border-radius:8px;background:none;padding:0;cursor:pointer;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+.atsx-toggle span{width:20px;height:2px;background:#13315f;border-radius:2px}
+.atsx-mcta{display:none}
+.atsx-nav{background:#fff;border-bottom:1px solid #dde2ea}
+.atsx-nav nav{display:flex;gap:26px;height:50px;align-items:center;justify-content:center;overflow-x:auto}
+.atsx-nav a{font-size:14px;font-weight:600;color:#122240;white-space:nowrap;position:relative;height:100%;display:flex;align-items:center;text-decoration:none}
+.atsx-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;background:#c51f28;transition:right .18s}
+.atsx-nav a:hover::after{right:0}
+
+.atsx-menu[hidden],.atsx-pop[hidden]{display:none}
+.atsx-menu{position:fixed;inset:0;z-index:190;background:rgba(12,30,58,.5)}
+.atsx-menu__panel{position:absolute;top:0;right:0;width:min(320px,86vw);height:100%;box-sizing:border-box;background:#fff;padding:26px 24px;box-shadow:-20px 0 60px -20px rgba(0,0,0,.4);overflow-y:auto}
+.atsx-menu__panel a:not(.atsx-menu__call){display:block;padding:15px 0;font-family:'Akira Expanded','Archivo',sans-serif;font-weight:700;font-size:17px;color:#13315f;border-bottom:1px solid #dde2ea;text-transform:uppercase;text-decoration:none}
+.atsx-menu__x{position:absolute;z-index:1;top:4px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:#54617a;cursor:pointer}
+.atsx-menu__call{display:block;margin-top:20px;border:0;background:none;padding:0;min-height:44px;text-align:left;font-family:'Akira Expanded','Archivo',sans-serif;font-weight:800;font-size:18px;color:#c51f28;text-decoration:none;cursor:pointer}
+
+.atsx-pop{position:fixed;inset:0;z-index:200;background:rgba(12,30,58,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.atsx-pop__panel{position:relative;background:#fff;border-radius:14px;width:100%;max-width:460px;max-height:calc(100vh - 32px);box-sizing:border-box;overflow:auto;padding:26px 22px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.atsx-pop__x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;color:#54617a;cursor:pointer;border-radius:8px}
+.atsx-pop__x:hover{background:#f4f6fa}
+.atsx-pop__eye{font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c51f28}
+.atsx-pop h2{font-family:'Akira Expanded','Archivo',sans-serif;font-weight:900;font-size:19px;text-transform:uppercase;color:#13315f;margin:6px 36px 6px 0;line-height:1.15;text-align:left}
+.atsx-pop p{font-size:13.5px;color:#54617a;margin:0 0 14px}
+.atsx-pop__list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.atsx-pop__list a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;box-sizing:border-box;padding:10px 14px;border:1px solid #dde2ea;border-radius:10px;text-decoration:none;color:#122240;transition:border-color .15s,background .15s}
+.atsx-pop__list a:hover,.atsx-pop__list a:focus-visible{border-color:#13315f;background:#f4f6fa}
+.atsx-pop__list b{display:block;font-weight:800;font-size:14.5px}
+.atsx-pop__list small{display:block;font-size:12px;color:#54617a;margin-top:1px}
+.atsx-pop__ph{flex:0 0 auto;font-weight:800;font-size:13.5px;color:#c51f28;white-space:nowrap}
+.atsx-pop__ph::before{content:"\260E\00a0"}
+@media(max-width:380px){.atsx-pop__list a{flex-direction:column;align-items:flex-start;gap:2px}}
+
+/* Store sections have a stray closing tag that pushes their old footer outside #ats-page-content. */
+body>footer:not(#ats-footer),body>header:not(#ats-header){display:none!important}
+#ats-footer{background:#1b47a3;color:#fff;position:relative;display:block;padding:0;margin:0}
+#ats-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#c51f28}
+#ats-footer .atsx-wrap{padding:48px 24px 28px}
+.atsx-fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.5fr;gap:28px;margin-bottom:30px}
+.atsx-fcols>div{min-width:0}
+.atsx-flogo{margin-bottom:14px}
+.atsx-flogo img{height:34px;width:auto;display:block;max-width:100%}
+.atsx-fp{font-size:13px;color:#c3d0e8;max-width:30ch;margin:0}
+#ats-footer h3{font-family:Montserrat,system-ui,sans-serif!important;font-size:11px;font-weight:800;color:#fff;line-height:17.05px;letter-spacing:.88px!important;text-transform:uppercase;margin:0 0 12px;font-style:normal}
+#ats-footer a.atsx-fl{display:block;padding:4px 0;color:#c3d0e8;font-size:13.5px;text-decoration:none}
+#ats-footer a.atsx-fl:hover{color:#fff}
+#ats-footer a.atsx-fl--in{display:inline;padding:0}
+.atsx-fnap{font-size:12.5px;color:#c3d0e8;line-height:1.7;margin:0 0 10px}
+.atsx-fnap b{color:#fff;font-weight:700}
+#ats-footer .atsx-fmail{font-size:12px;color:#c3d0e8;text-decoration:underline;overflow-wrap:anywhere}
+#ats-footer .atsx-fmail:hover{color:#fff}
+.atsx-fbottom{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#a9b8d6}
+
+@media(max-width:980px){
+  .atsx-nav{display:none}
+  .atsx-toggle{display:flex}
+}
+@media(max-width:900px){
+  .atsx-fcols{grid-template-columns:1fr 1fr;column-gap:24px;row-gap:28px}
+  .atsx-fcols>div:nth-child(1),.atsx-fcols>div:nth-child(4),.atsx-fcols>div:nth-child(5){grid-column:1/-1}
+  .atsx-fcols>div:nth-child(4){display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-content:start}
+  .atsx-fcols>div:nth-child(4) h3{grid-column:1/-1}
+  .atsx-fp{max-width:46ch}
+}
+@media(max-width:640px){.atsx-flogo img{height:30px}}
+@media(max-width:600px){
+  .atsx-right .atsx-btn{display:none}
+  .atsx-mcta{display:block;background:#fff;border-bottom:1px solid #dde2ea}
+  .atsx-mcta .atsx-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 16px}
+  .atsx-mcta .atsx-btn{width:100%;height:44px;min-height:44px;padding:0 10px;font-size:11.5px;box-shadow:none}
+}

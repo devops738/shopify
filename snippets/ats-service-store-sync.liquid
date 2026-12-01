@@ -16,10 +16,8 @@
   });
   function sync(){
    let saved=null;try{saved=JSON.parse(localStorage.getItem('atsTireConnectStore')||'null')}catch(e){}
-   const store=stores.find(s=>saved&&(s.city===saved.city||s.id&&String(s.id)===String(saved.id)));
+   const store=saved&&(stores.find(s=>s.id&&String(s.id)===String(saved.id))||stores.find(s=>s.city===saved.city))||null;
    selects.forEach(select=>{select.value=store&&store.id?String(store.id):''});
-   const header=document.getElementById('hstore');
-   if(header&&store)header.value=String(stores.indexOf(store));
   }
   sync();window.addEventListener('ats:tireconnect-updated',sync);window.addEventListener('storage',sync);
  }

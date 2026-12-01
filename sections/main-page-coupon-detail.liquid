@@ -14,7 +14,6 @@
 {% assign detail_primary_link = metaobject.primary_link.value | default: metaobject.link.value | default: section.settings.primary_link %}
 {% assign detail_primary_cta = metaobject.primary_cta.value | default: metaobject.cta.value | default: section.settings.primary_cta %}
 <div class="ats-detail">
-  {% render 'ats-offer-header' %}
   <section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">{{ detail_label }}</span><h1>{{ detail_title }}</h1><p class="lead">{{ detail_description }}</p>{% if detail_code != blank %}<div class="coupon-code">{{ detail_code }}</div>{% endif %}<div class="cta-row"><a class="btn btn-red" href="{{ detail_primary_link }}">{{ detail_primary_cta }}</a><button class="btn btn-outline" onclick="window.print()" type="button">Print coupon</button><a class="btn btn-outline" href="/pages/coupons">Back to coupons</a></div></div><div class="hero-img">{% if detail_image != blank %}<img src="{{ detail_image | image_url: width: 1100 }}" alt="{{ detail_title | escape }}">{% endif %}</div></div></section>
   <section class="wrap"><div class="panel"><div class="summary"><div class="sum"><small>Coupon</small><b>{{ detail_offer }}</b></div><div class="sum"><small>Valid through</small><b>{{ detail_expiry }}</b></div><div class="sum"><small>Locations</small><b>{{ detail_locations }}</b></div></div><div class="content"><div class="copy">{{ detail_body }}</div><aside class="terms"><h2>Terms</h2><p>{{ detail_terms }}</p></aside></div></div></section>
 </div>
