@@ -1,0 +1,107 @@
+{%- comment -%}
+  One template for the six service pages. What differs per service is in snippets/ats-v10-service-<service>.liquid.
+{%- endcomment -%}
+{%- capture tc_tires -%}{%- render 'ats-tc-url', kind: 'tires' -%}{%- endcapture -%}{%- assign tc_tires = tc_tires | strip -%}
+{%- capture tc_wheels -%}{%- render 'ats-tc-url', kind: 'wheels' -%}{%- endcapture -%}{%- assign tc_wheels = tc_wheels | strip -%}
+{%- capture tc_packages -%}{%- render 'ats-tc-url', kind: 'packages' -%}{%- endcapture -%}{%- assign tc_packages = tc_packages | strip -%}
+{%- capture tc_book -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}{%- assign tc_book = tc_book | strip -%}
+{%- assign service_key = page.handle -%}
+{%- unless service_key contains 'service-' -%}{%- assign service_key = template.suffix | default: page.handle -%}{%- endunless -%}
+{%- case service_key -%}
+  {%- when 'service-brake-repair', 'brake-service' -%}{%- assign service_key = 'service-brake-service' -%}
+  {%- when 'oil-change' -%}{%- assign service_key = 'service-oil-change' -%}
+  {%- when 'battery-service' -%}{%- assign service_key = 'service-battery-service' -%}
+  {%- when 'tire-installation' -%}{%- assign service_key = 'service-tire-installation' -%}
+  {%- when 'tpms-service' -%}{%- assign service_key = 'service-tpms' -%}
+  {%- when 'wheel-alignment' -%}{%- assign service_key = 'service-wheel-alignment' -%}
+{%- endcase -%}
+{% render 'ats-v10-service-copy', block: 1, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+<section class="block"><div class="wrap">
+  <div class="svc-cols">
+{% render 'ats-v10-service-copy', block: 2, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+  </div>
+</div></section>
+<section class="block alt" style="position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:url({{ 'v10-dd4c9e64d386.webp' | asset_url }}) center/cover;opacity:.08"></div><div class="wrap" style="position:relative;z-index:1">
+  <div class="sec-head"><div class="sec-eye">Good to know</div>{% render 'ats-v10-service-copy', block: 3, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+  <div class="facts3">
+    <div class="fact3"><div class="f3-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg></div><div><div class="f3-k">How often</div>{% render 'ats-v10-service-copy', block: 4, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div></div>
+    <div class="fact3"><div class="f3-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><div><div class="f3-k">How long</div>{% render 'ats-v10-service-copy', block: 5, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div></div>
+    <div class="fact3"><div class="f3-ic"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"></path><circle cx="7.5" cy="7.5" r="1.5" fill="#fff" stroke="none"></circle></svg></div><div><div class="f3-k">What it costs</div>{% render 'ats-v10-service-copy', block: 6, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div></div>
+  </div>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">How booking works</div><h2 id="stepsH">From request to back on the road</h2>
+{% render 'ats-v10-service-copy', block: 7, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+  <div class="steps4" id="steps4"><div class="step4"><div class="s4-img"><span class="s4-n">1</span><img src="{{ 'v10-23ef7d5c8f64.webp' | asset_url }}" alt="Request online — American Tire Stores"></div><div class="s4-body"><h3>Request online</h3><p>Pick your store, service, and a preferred time. Add your vehicle so we pull the right parts.</p></div></div><div class="step4"><div class="s4-img"><span class="s4-n">2</span><img src="{{ 'v10-ee3b7b615174.webp' | asset_url }}" alt="Check in — American Tire Stores"></div><div class="s4-body"><h3>Check in</h3><p>The shop confirms your appointment, then you drop by at your time. Walk-ins are welcome too.</p></div></div><div class="step4"><div class="s4-img"><span class="s4-n">3</span><img src="{{ 'v10-26d7111e7d5c.webp' | asset_url }}" alt="Inspect &amp; quote — American Tire Stores"></div><div class="s4-body"><h3>Inspect &amp; quote</h3><p>Certified techs check your vehicle and give you an upfront, out-the-door price before any work begins.</p></div></div><div class="step4"><div class="s4-img"><span class="s4-n">4</span><img src="{{ 'v10-90b83dfa3272.webp' | asset_url }}" alt="Back on the road — American Tire Stores"></div><div class="s4-body"><h3>Back on the road</h3><p>Approve the work, we do it right, and you’re rolling — backed by a nationwide warranty on qualifying work.</p></div></div></div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="expect2">
+{% render 'ats-v10-service-copy', block: 8, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+  </div>
+</div></section>
+<section class="block"><div class="wrap">
+{% render 'ats-v10-service-copy', block: 9, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div></section>
+<section class="block qb-band"><div class="qb-bg" id="qbBg" style="background-image: url(&quot;{{ 'v10-dd4c9e64d386.webp' | asset_url }}&quot;);"></div><div class="wrap">
+{% render 'ats-v10-service-copy', block: 10, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="price2">
+    <div class="p2-img" id="priceImg"><img src="{{ 'v10-77c76398ccd5.webp' | asset_url }}" alt="Service advisor reviewing upfront pricing with a customer at American Tire Stores"></div>
+    <div>
+      <div class="sec-eye" style="text-align:left">Upfront pricing</div>
+{% render 'ats-v10-service-copy', block: 11, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+      <ul>
+        <li><span class="pc">✓</span><span>See a real, out-the-door price for your exact vehicle — no phone call required</span></li>
+        <li><span class="pc">✓</span><span>We inspect and quote before any work begins</span></li>
+        <li><span class="pc">✓</span><span>Flexible financing with $0 down on qualifying purchases</span></li>
+      </ul>
+{% render 'ats-v10-service-copy', block: 12, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+      <a class="btn btn-red" href="{{ tc_book }}" data-tc="book">Get my price&nbsp;→</a>
+    </div>
+  </div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Why American Tire Stores</div><h2>Service Southern California drivers trust</h2></div>
+  <div class="usp-cards" id="trustGrid"><div class="usp-card"><div class="usp-card__img"><img src="{{ 'v10-60bb3a748b46.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Nationwide warranty</h3><p>Coverage that travels with you, wherever you drive. Qualifying services are backed by a nationwide warranty honored at any Point S location.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img src="{{ 'v10-c9c8e77eaa9b.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2l-6 6a1.8 1.8 0 0 0 2.5 2.5l6-6a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.3-.3-.3-2.3z"></path><path d="M4 4l5 5M3.5 6.5l3-3"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Certified technicians</h3><p>Trained pros handling every inspection and repair. Our technicians are certified and stay current on the latest vehicle systems.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img src="{{ 'v10-06e2a15471b1.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="13.5" r="7"></circle><circle cx="10" cy="13.5" r="2.8"></circle><path d="M17.5 2.5l4 1.6v3.2c0 2.3-1.6 4.2-4 5.1-2.4-.9-4-2.8-4-5.1V4.1z"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Road hazard protection</h3><p>Optional coverage against the pothole you didn’t see. Protect your tire investment against damage from road hazards.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img src="{{ 'v10-4e086362cf6a.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"></path><path d="M14.4 8.6h-3a1.4 1.4 0 0 0 0 2.8h1.2a1.4 1.4 0 0 1 0 2.8H9.6M12 7.2v1.4M12 14.2v1.4"></path></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Upfront pricing</h3><p>Know the cost before you commit, no surprises. We inspect first, then give you an out-the-door price before any work begins.</p></div></div></div></div>
+</div></section>
+{% if settings.show_reviews %}
+<section class="block"><div class="wrap">
+{% render 'ats-v10-service-copy', block: 13, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div></section>
+{% endif %}
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">Near you</div>{% render 'ats-v10-service-copy', block: 14, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+  <div class="loc-cards" id="localLinks">
+{% render 'ats-v10-store-cards', link_text: 'Book here' %}
+</div>
+</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div class="sec-eye">More services</div><h2>Related auto services</h2></div>
+  <div class="related" id="relatedGrid">{% render 'ats-v10-service-copy', block: 15, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+</div></section>
+<section class="block"><div class="wrap">
+{% render 'ats-v10-service-copy', block: 16, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div></section>
+{% render 'ats-v10-service-copy', block: 17, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-ventura-ca#store", "name": "American Tire Stores — Ventura", "url": "https://americantirestores.com/pages/location-ventura-ca", "telephone": "+18058261788", "address": {"@type": "PostalAddress", "streetAddress": "3059 E Main St", "addressLocality": "Ventura", "addressRegion": "CA", "postalCode": "93003", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-thousand-oaks-ca#store", "name": "American Tire Stores — Thousand Oaks", "url": "https://americantirestores.com/pages/location-thousand-oaks-ca", "telephone": "+18053791910", "address": {"@type": "PostalAddress", "streetAddress": "621 E Thousand Oaks Blvd", "addressLocality": "Thousand Oaks", "addressRegion": "CA", "postalCode": "91360", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-valencia-ca#store", "name": "American Tire Stores — Valencia", "url": "https://americantirestores.com/pages/location-valencia-ca", "telephone": "+1-661-596-1444", "address": {"@type": "PostalAddress", "streetAddress": "23510 Valencia Blvd, Unit A", "addressLocality": "Valencia", "addressRegion": "CA", "postalCode": "91355", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-hollywood-ca#store", "name": "American Tire Stores — Hollywood", "url": "https://americantirestores.com/pages/location-hollywood-ca", "telephone": "+13233729372", "address": {"@type": "PostalAddress", "streetAddress": "1174 N. Western Ave.", "addressLocality": "Los Angeles", "addressRegion": "CA", "postalCode": "90029", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-glendale-ca#store", "name": "American Tire Stores — Glendale", "url": "https://americantirestores.com/pages/location-glendale-ca", "telephone": "+18182433191", "address": {"@type": "PostalAddress", "streetAddress": "737 S Glendale Ave", "addressLocality": "Glendale", "addressRegion": "CA", "postalCode": "91205", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-glendale-ii-ca#store", "name": "American Tire Stores — Glendale 2", "url": "https://americantirestores.com/pages/location-glendale-ii-ca", "telephone": "+18185472010", "address": {"@type": "PostalAddress", "streetAddress": "1130 S Central Ave", "addressLocality": "Glendale", "addressRegion": "CA", "postalCode": "91204", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-bellflower-ca#store", "name": "American Tire Stores — Bellflower", "url": "https://americantirestores.com/pages/location-bellflower-ca", "telephone": "+15628044737", "address": {"@type": "PostalAddress", "streetAddress": "9509 Alondra Blvd", "addressLocality": "Bellflower", "addressRegion": "CA", "postalCode": "90706", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-downey-ca#store", "name": "American Tire Stores — Downey", "url": "https://americantirestores.com/pages/location-downey-ca", "telephone": "+15623950220", "address": {"@type": "PostalAddress", "streetAddress": "12300 Lakewood Blvd", "addressLocality": "Downey", "addressRegion": "CA", "postalCode": "90242", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-costa-mesa-ca#store", "name": "American Tire Stores — Costa Mesa", "url": "https://americantirestores.com/pages/location-costa-mesa-ca", "telephone": "+1-949-802-6419", "address": {"@type": "PostalAddress", "streetAddress": "2049 Harbor Blvd", "addressLocality": "Costa Mesa", "addressRegion": "CA", "postalCode": "92627", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoRepair", "@id": "https://americantirestores.com/pages/location-cathedral-city-ca#store", "name": "American Tire Stores — Cathedral City", "url": "https://americantirestores.com/pages/location-cathedral-city-ca", "telephone": "+17604699510", "address": {"@type": "PostalAddress", "streetAddress": "68406 E Palm Canyon Dr", "addressLocality": "Cathedral City", "addressRegion": "CA", "postalCode": "92234", "addressCountry": "US"}, "openingHours": ["Mo-Fr 08:00-18:00", "Sa 08:00-17:00"], "parentOrganization": {"@type": "Organization", "name": "American Tire Stores", "url": "https://americantirestores.com"}}</script>
+
+{% schema %}
+{ "name": "Service page", "settings": [] }
+{% endschema %}

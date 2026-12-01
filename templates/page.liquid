@@ -1,15 +1,5 @@
-{% if page.handle == 'service-oil-change' or page.handle == 'oil-change' %}
-  {% section 'main-page-service-oil-change' %}
-{% elsif page.handle == 'service-brake-service' or page.handle == 'service-brake-repair' or page.handle == 'brake-service' %}
-  {% section 'main-page-service-brake-service' %}
-{% elsif page.handle == 'service-battery-service' or page.handle == 'battery-service' %}
-  {% section 'main-page-service-battery-service' %}
-{% elsif page.handle == 'service-tire-installation' or page.handle == 'tire-installation' %}
-  {% section 'main-page-service-tire-installation' %}
-{% elsif page.handle == 'service-tpms' or page.handle == 'tpms-service' %}
-  {% section 'main-page-service-tpms' %}
-{% elsif page.handle == 'service-wheel-alignment' or page.handle == 'wheel-alignment' %}
-  {% section 'main-page-service-wheel-alignment' %}
+{% if page.handle contains 'service-' or page.handle == 'oil-change' or page.handle == 'brake-service' or page.handle == 'battery-service' or page.handle == 'tire-installation' or page.handle == 'tpms-service' or page.handle == 'wheel-alignment' %}
+  {% section 'main-page-service' %}
 {% elsif page.handle == 'services' %}
   {% section 'main-page-services' %}
 {% elsif page.handle == 'financing' %}
@@ -30,6 +20,8 @@
   {% section 'promo-detail' %}
 {% elsif page.handle contains 'coupon-' %}
   {% section 'main-page-coupon-detail' %}
+{% elsif page.handle == 'tireconnect' or page.handle == 'tireconnect-services' %}
+  {% section 'main-page-tireconnect' %}
 {% elsif page.handle == 'locations' %}
   {% section 'main-page-locations' %}
 {% elsif page.handle contains 'location-' %}

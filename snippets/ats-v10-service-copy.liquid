@@ -1,0 +1,9 @@
+{%- comment -%} Picks the copy file of the current service. {%- endcomment -%}
+{%- case service_key -%}
+  {%- when 'service-battery-service' -%}{%- render 'ats-v10-service-battery-service', block: block, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book -%}
+  {%- when 'service-brake-service' -%}{%- render 'ats-v10-service-brake-service', block: block, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book -%}
+  {%- when 'service-oil-change' -%}{%- render 'ats-v10-service-oil-change', block: block, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book -%}
+  {%- when 'service-tire-installation' -%}{%- render 'ats-v10-service-tire-installation', block: block, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book -%}
+  {%- when 'service-tpms' -%}{%- render 'ats-v10-service-tpms', block: block, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book -%}
+  {%- when 'service-wheel-alignment' -%}{%- render 'ats-v10-service-wheel-alignment', block: block, service_key: service_key, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book -%}
+{%- endcase -%}

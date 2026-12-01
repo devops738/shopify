@@ -2,11 +2,11 @@
   {
     "name": "Shop and book links",
     "settings": [
-      { "type": "paragraph", "content": "Where every shop and book button goes. Leave blank to use the interim page." },
-      { "type": "url", "id": "tc_tires_url", "label": "Shop tires", "info": "Blank: /pages/tire-search" },
-      { "type": "url", "id": "tc_wheels_url", "label": "Shop wheels", "info": "Blank: /pages/wheel-brands" },
-      { "type": "url", "id": "tc_packages_url", "label": "Build a package", "info": "Blank: /pages/catalog" },
-      { "type": "url", "id": "tc_book_url", "label": "Book a service", "info": "Blank: /pages/services" }
+      { "type": "paragraph", "content": "Where every shop and book button goes. Leave blank to use the TireConnect pages." },
+      { "type": "url", "id": "tc_tires_url", "label": "Shop tires", "info": "Blank: /pages/tireconnect" },
+      { "type": "url", "id": "tc_wheels_url", "label": "Shop wheels", "info": "Blank: /pages/tireconnect?mode=wheels" },
+      { "type": "url", "id": "tc_packages_url", "label": "Build a package", "info": "Blank: /pages/tireconnect?mode=packages" },
+      { "type": "url", "id": "tc_book_url", "label": "Book a service", "info": "Blank: /pages/tireconnect-services" }
     ]
   },
   {

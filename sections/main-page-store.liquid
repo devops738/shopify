@@ -2,10 +2,6 @@
   One template for every store page. What is the same on all stores is here; what differs (copy, map, FAQ, local
   schema) is in snippets/ats-v10-store-<store>.liquid, and the store facts are in snippets/ats-store-data.liquid.
 {%- endcomment -%}
-{%- capture tc_tires -%}{%- render 'ats-tc-url', kind: 'tires' -%}{%- endcapture -%}{%- assign tc_tires = tc_tires | strip -%}
-{%- capture tc_wheels -%}{%- render 'ats-tc-url', kind: 'wheels' -%}{%- endcapture -%}{%- assign tc_wheels = tc_wheels | strip -%}
-{%- capture tc_packages -%}{%- render 'ats-tc-url', kind: 'packages' -%}{%- endcapture -%}{%- assign tc_packages = tc_packages | strip -%}
-{%- capture tc_book -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}{%- assign tc_book = tc_book | strip -%}
 {%- capture ats_store_data -%}{%- render 'ats-store-data' -%}{%- endcapture -%}
 {%- assign ats_store_rows = ats_store_data | strip | split: ';;' -%}
 {%- assign store_handle = page.handle -%}
@@ -15,10 +11,14 @@
   {%- assign f = row | strip | split: '|' -%}
   {%- if f[1] == store_handle -%}
     {%- assign store_name = f[0] -%}{%- assign store_phone = f[6] -%}{%- assign store_tel = f[7] -%}
-    {%- assign store_slug = f[1] | remove_first: 'location-' -%}
+    {%- assign store_slug = f[1] | remove_first: 'location-' -%}{%- assign store_id = f[2] -%}
     {%- capture store_address -%}{{ f[3] }}, {{ f[4] }}, CA {{ f[5] }}{%- endcapture -%}
   {%- endif -%}
 {%- endfor -%}
+{%- capture tc_tires -%}{%- render 'ats-tc-url', kind: 'tires', store_id: store_id -%}{%- endcapture -%}
+{%- capture tc_wheels -%}{%- render 'ats-tc-url', kind: 'wheels', store_id: store_id -%}{%- endcapture -%}
+{%- capture tc_packages -%}{%- render 'ats-tc-url', kind: 'packages', store_id: store_id -%}{%- endcapture -%}
+{%- capture tc_book -%}{%- render 'ats-tc-url', kind: 'book', store_id: store_id -%}{%- endcapture -%}
 {%- if store_name == '' -%}
 <div class="wrap" style="padding:48px 24px"><h1>{{ page.title }}</h1>{{ page.content }}<p><a href="/pages/locations">See all stores</a></p></div>
 {%- else -%}

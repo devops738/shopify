@@ -10,14 +10,26 @@
   assign v10 = ''
   if request.page_type == 'index'
     assign v10 = 'home'
+  elsif page.handle == 'tireconnect' or page.handle == 'tireconnect-services' or template.suffix contains 'tireconnect'
+    assign v10 = 'tireconnect'
   elsif page.handle == 'locations'
     assign v10 = 'locations'
   elsif page.handle contains 'location-'
     assign v10 = 'store'
+  elsif page.handle == 'services'
+    assign v10 = 'services'
+  elsif page.handle contains 'service-' or template.suffix contains 'service-' or page.handle == 'oil-change' or page.handle == 'brake-service' or page.handle == 'battery-service' or page.handle == 'tire-installation' or page.handle == 'tpms-service' or page.handle == 'wheel-alignment'
+    assign v10 = 'service'
+  elsif page.handle == 'tire-search' or template.suffix == 'tire-search'
+    assign v10 = 'tires'
+  elsif page.handle == 'wheel-brands' or page.handle == 'wheel-search' or template.suffix == 'wheel-brands'
+    assign v10 = 'wheels'
+  elsif page.handle == 'catalog' or page.handle == 'packages' or page.handle == 'package-brands' or template.suffix == 'catalog'
+    assign v10 = 'catalog'
   endif
 %}
 <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
-{% if v10 == '' %}<script src="{{ 'ats-vehicle-state.js' | asset_url }}"></script>{% endif %}
+{% if v10 == '' or v10 == 'tireconnect' %}<script src="{{ 'ats-vehicle-state.js' | asset_url }}"></script>{% endif %}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 {%- liquid
   assign seo_title = ''
@@ -41,6 +53,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
 {% elsif v10 == 'home' %}
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap" rel="stylesheet">
+{% elsif v10 == 'services' %}
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{% elsif v10 == 'catalog' %}
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 {% else %}
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 {% endif %}
@@ -442,9 +458,9 @@ footer .wrap{padding-top:34px}
 </head>
 <body>
   <a class="skip-link" href="#ats-page-content">Skip to main content</a>
-  {% render 'ats-offer-header', page_handle: page.handle %}
+  {% render 'ats-offer-header', page_handle: page.handle, template_suffix: template.suffix %}
   <div id="ats-page-content" tabindex="-1">{{ content_for_layout }}</div>
-  {% render 'ats-site-footer' %}
+  {% unless v10 == 'tireconnect' %}{% render 'ats-site-footer' %}{% endunless %}
   {% if v10 != '' %}<script src="{{ 'ats-v10-pages.js' | asset_url }}" defer></script>{% else %}
   <style>
   /* QA cleanup: internal build notes and the legacy mobile action rail are never storefront content. */

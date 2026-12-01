@@ -1,32 +1,24 @@
-{{ 'ats-dedicated-tireconnect.css' | asset_url | stylesheet_tag }}
-<section class="ats-tc-page" data-ats-tc-page data-mode="{{ section.settings.mode }}" data-api-key="{{ section.settings.api_key | escape }}">
-  <div class="wrap">
-    <nav class="ats-tc-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true"> / </span><span>{{ page.title | escape }}</span></nav>
-    <div class="ats-tc-heading">
-      <p class="ats-tc-eyebrow">American Tire Stores</p>
-      <h1 data-tc-heading>Find tires or book a service</h1>
-      <p>Select your store and vehicle in the form below to get started.</p>
-    </div>
-    <nav class="ats-tc-modes" aria-label="Choose TireConnect service">
-      <a href="?mode=tires" data-tc-mode="tires">Shop tires</a>
-      <a href="?mode=services" data-tc-mode="services">Book auto service</a>
-    </nav>
-    <p class="ats-tc-context" data-tc-context></p>
-    <div class="ats-tc-frame">
-      <p role="status" data-tc-status>Loading TireConnect…</p>
-      <div id="ats-dedicated-tc"></div>
-      <button type="button" class="btn btn-red" data-tc-retry hidden>Retry loading</button>
-    </div>
-    <noscript>Please enable JavaScript to search tires or request service. <a href="/pages/locations">Find your store</a> for assistance.</noscript>
-    <p class="ats-tc-help">Need help? <a href="/pages/locations">Contact your nearest store.</a></p>
+{%- comment -%}
+  TireConnect only, using the whole page. page.tireconnect = shop (tires, wheels, packages); page.tireconnect-services = booking.
+  layout/theme.liquid gives these pages a one-row header and no footer.
+{%- endcomment -%}
+{%- assign tc_mode = section.settings.mode | default: 'tires' -%}
+{%- if page.handle == 'tireconnect-services' -%}{%- assign tc_mode = 'services' -%}{%- endif -%}
+<main class="ats-tc" data-ats-tc data-mode="{{ tc_mode }}" data-api-key="{{ section.settings.api_key | escape }}">
+  <h1 class="ats-tc__h">{% if tc_mode == 'services' %}Book a service appointment{% else %}Shop tires, wheels and packages{% endif %}</h1>
+  <div class="ats-tc__status" data-tc-state>
+    <p role="status" data-tc-status>Loading&hellip;</p>
+    <p data-tc-failed hidden><button type="button" data-tc-retry>Try again</button> <a href="/pages/locations">Contact your nearest store</a></p>
   </div>
-</section>
+  <div id="ats-dedicated-tc"></div>
+  <noscript><p class="ats-tc__status">Please turn on JavaScript to shop or book online, or <a href="/pages/locations">contact your nearest store</a>.</p></noscript>
+</main>
 <script src="{{ 'ats-dedicated-tireconnect.js' | asset_url }}" defer></script>
 {% schema %}
 {
-  "name": "Dedicated TireConnect",
+  "name": "TireConnect full page",
   "settings": [
-    {"type":"select","id":"mode","label":"Default mode","default":"tires","options":[{"value":"tires","label":"Tire search"},{"value":"services","label":"Service booking"}]},
+    {"type":"select","id":"mode","label":"Page","default":"tires","options":[{"value":"tires","label":"Shop tires, wheels and packages"},{"value":"services","label":"Service booking"}]},
     {"type":"text","id":"api_key","label":"TireConnect public widget key","default":"c097aed9ad8c441bfff05ae020ca53f0"}
   ]
 }

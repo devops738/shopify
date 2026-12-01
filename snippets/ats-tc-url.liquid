@@ -1,7 +1,26 @@
-{%- comment -%} URL for a shop/book button. kind: tires | wheels | packages | book. Set in Theme settings > Shop and book links. {%- endcomment -%}
+{%- comment -%}
+  URL for a shop/book button. kind: tires | wheels | packages | book.
+  store_id (optional): TireConnect store id. Pass it, even blank, on a store's own buttons; blank makes the customer
+  choose a store instead of getting one they used before.
+  Default: the pages with handles tireconnect and tireconnect-services. Until those pages exist in the admin, the same
+  templates are opened through an existing page. Theme settings > Shop and book links can override.
+{%- endcomment -%}
+{%- assign shop_page = '/pages/tireconnect?' -%}
+{%- assign book_page = '/pages/tireconnect-services?' -%}
+{%- if pages['tireconnect'].id == blank -%}{%- assign shop_page = '/pages/tire-search?view=tireconnect&amp;' -%}{%- endif -%}
+{%- if pages['tireconnect-services'].id == blank -%}{%- assign book_page = '/pages/services?view=tireconnect-services&amp;' -%}{%- endif -%}
+{%- assign tc_override = '' -%}{%- assign tc_url = shop_page -%}
 {%- case kind -%}
-  {%- when 'tires' -%}{{ settings.tc_tires_url | default: '/pages/tire-search' }}
-  {%- when 'wheels' -%}{{ settings.tc_wheels_url | default: '/pages/wheel-brands' }}
-  {%- when 'packages' -%}{{ settings.tc_packages_url | default: '/pages/catalog' }}
-  {%- when 'book' -%}{{ settings.tc_book_url | default: '/pages/services' }}
+  {%- when 'tires' -%}{%- assign tc_override = settings.tc_tires_url -%}
+  {%- when 'wheels' -%}{%- assign tc_override = settings.tc_wheels_url -%}{%- assign tc_url = shop_page | append: 'mode=wheels&amp;' -%}
+  {%- when 'packages' -%}{%- assign tc_override = settings.tc_packages_url -%}{%- assign tc_url = shop_page | append: 'mode=packages&amp;' -%}
+  {%- when 'book' -%}{%- assign tc_override = settings.tc_book_url -%}{%- assign tc_url = book_page -%}
 {%- endcase -%}
+{%- if tc_override != blank -%}
+  {%- assign tc_url = tc_override -%}
+{%- elsif store_id != nil -%}
+  {%- assign tc_url = tc_url | append: 'locationId=' | append: store_id -%}
+{%- else -%}
+  {%- assign tc_url = tc_url | append: '|' | remove: '&amp;|' | remove: '?|' -%}
+{%- endif -%}
+{{- tc_url -}}

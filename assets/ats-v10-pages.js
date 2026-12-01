@@ -18,13 +18,38 @@
     if (picker && picker.value) window.location.href = picker.value;
   };
 
-  // Brand rail paging
-  (function () {
-    var rail = byId('brandRail'), dots = byId('brandDots'), prev = byId('brandPrev'), next = byId('brandNext');
+  // Packages: in-page buttons
+  window.jump = function (id) {
+    var el = byId(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  // Services: symptom check
+  window.pickSymptom = function (i) {
+    var out = byId('symptomOut'), service = '';
+    if (!out) return;
+    document.querySelectorAll('.symptom').forEach(function (b) {
+      var on = b.dataset.i === String(i);
+      b.classList.toggle('active', on);
+      if (on) service = b.dataset.svc;
+    });
+    out.hidden = false;
+    out.innerHTML = '<span class="so-txt">Sounds like you may need <b></b>. Pick it when you book and request a time.</span><a class="btn btn-red" data-tc="book">Request an appointment &#8594;</a>';
+    out.querySelector('b').textContent = service;
+    var link = out.querySelector('a');
+    link.href = out.dataset.book;
+    link.dataset.tcService = service;
+  };
+
+  // Brand rail paging (homepage, locations, stores, wheel search; packages uses the "pkgBrand" ids)
+  var repaint = {};
+  ['brand', 'pkgBrand'].forEach(function (key) {
+    var rail = byId(key + 'Rail'), dots = byId(key + 'Dots'), prev = byId(key + 'Prev'), next = byId(key + 'Next');
     if (!rail || !dots || !prev || !next) return;
     var page = 0, mode = '';
     function pages() { return Math.max(1, Math.ceil(rail.scrollWidth / rail.clientWidth)); }
     function paint() {
+      if (rail.clientWidth === 0) return; // hidden while filtering
       var n = pages();
       page = Math.round(rail.scrollLeft / rail.clientWidth);
       var want = n > 8 ? 'bar' : 'dots';
@@ -35,7 +60,7 @@
           dots.innerHTML = '<span class="bprog-thumb"></span>';
         } else {
           dots.innerHTML = Array.from({ length: n }, function (_, i) {
-            return '<button class="bdot" aria-label="Brand page ' + (i + 1) + ' of ' + n + '"></button>';
+            return '<button class="bdot" type="button" aria-label="Brand page ' + (i + 1) + ' of ' + n + '"></button>';
           }).join('');
           Array.prototype.forEach.call(dots.children, function (d, i) {
             d.onclick = function () { rail.scrollTo({ left: i * rail.clientWidth, behavior: 'smooth' }); };
@@ -61,8 +86,56 @@
     next.onclick = function () { step(1); };
     rail.addEventListener('scroll', paint, { passive: true });
     window.addEventListener('resize', paint);
+    repaint[key] = paint;
     paint();
-  })();
+  });
+
+  // Tire and wheel search: brand filter. The brands are in the HTML; this shows the ones that match.
+  window.filterBrands = function () {
+    var input = byId('brandFilter'), grid = byId('brandGrid'), count = byId('brandCount'), wrap = byId('brandRailWrap');
+    if (!input || !grid) return;
+    var query = input.value.trim().toLowerCase();
+    var hits = 0, items, empty;
+    if (!wrap) { // tire search: one grid
+      items = grid.querySelectorAll('.brand-tile');
+      items.forEach(function (tile) { var ok = brandName(tile).indexOf(query) >= 0; tile.style.display = ok ? '' : 'none'; if (ok) hits += 1; });
+      if (count) count.textContent = hits + ' of ' + items.length + ' brands';
+      return;
+    }
+    items = byId('brandRail').querySelectorAll('.blogo'); // wheel search: rail, or a results grid while filtering
+    var dots = byId('brandDots');
+    wrap.hidden = dots.hidden = !!query;
+    grid.hidden = !query;
+    grid.textContent = '';
+    if (!query) {
+      if (count) count.textContent = items.length + ' brands';
+      if (repaint.brand) repaint.brand();
+      return;
+    }
+    grid.setAttribute('role', 'list');
+    items.forEach(function (item) {
+      if (brandName(item).indexOf(query) < 0) return;
+      hits += 1;
+      var tile = document.createElement('div');
+      tile.className = 'brand-tile';
+      tile.setAttribute('role', 'listitem');
+      var logo = item.querySelector('img,.bword').cloneNode(true);
+      logo.className = logo.tagName === 'IMG' ? '' : 'bt-word';
+      tile.append(logo);
+      grid.append(tile);
+    });
+    if (!hits) {
+      empty = document.createElement('p');
+      empty.className = 'brand-none';
+      empty.textContent = 'No brand matches \u201c' + query + '\u201d.';
+      grid.append(empty);
+    }
+    if (count) count.textContent = hits + ' of ' + items.length + ' brands';
+  };
+  function brandName(el) {
+    var img = el.querySelector('img');
+    return (img ? img.alt.replace(/ (tires|wheels)$/, '') : el.textContent).trim().toLowerCase();
+  }
 
   // Store pages: open / closed badge and today's row. Store hours are the same everywhere (Mon-Fri 8-6, Sat 8-5).
   (function () {

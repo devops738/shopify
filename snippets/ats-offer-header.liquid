@@ -4,8 +4,6 @@
 {%- endcomment -%}
 {%- capture ats_store_data -%}{%- render 'ats-store-data' -%}{%- endcapture -%}
 {%- assign ats_store_rows = ats_store_data | strip | split: ';;' -%}
-{%- capture book_url -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}
-{%- assign book_url = book_url | strip -%}
 {%- assign store_handle = page_handle | default: '' -%}
 {%- if store_handle == 'location-los-angeles-ca' -%}{%- assign store_handle = 'location-hollywood-ca' -%}{%- endif -%}
 {%- assign store_name = '' -%}
@@ -13,9 +11,19 @@
   {%- assign f = row | strip | split: '|' -%}
   {%- if f[1] == store_handle -%}
     {%- assign store_name = f[0] -%}{%- assign store_phone = f[6] -%}{%- assign store_tel = f[7] -%}
-    {%- assign store_slug = f[1] | remove_first: 'location-' -%}
+    {%- assign store_slug = f[1] | remove_first: 'location-' -%}{%- assign store_id = f[2] -%}
   {%- endif -%}
 {%- endfor -%}
+{%- if store_name != '' -%}
+  {%- capture book_url -%}{%- render 'ats-tc-url', kind: 'book', store_id: store_id -%}{%- endcapture -%}
+{%- else -%}
+  {%- capture book_url -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}
+{%- endif -%}
+{%- assign on_booking = false -%}
+{%- if page_handle == 'tireconnect-services' or template_suffix == 'tireconnect-services' -%}
+  {%- assign on_booking = true -%}
+  {%- capture shop_url -%}{%- render 'ats-tc-url', kind: 'tires' -%}{%- endcapture -%}
+{%- endif -%}
 <div class="atsx-promo"><div class="atsx-wrap">
   <span><b>Buy 3, Get 1 FREE</b> on most tires</span><span class="atsx-sep">&middot;</span>
   <span>Financing from <b>$0 down</b></span><span class="atsx-sep">&middot;</span><a href="/pages/promotions">See offers&nbsp;&rarr;</a>
@@ -29,7 +37,7 @@
       {%- else %}
       <button type="button" class="atsx-btn atsx-call" data-call-open aria-haspopup="dialog"><span class="atsx-ic" aria-hidden="true">&#9742;</span>Call store</button>
       {%- endif %}
-      <a class="atsx-btn atsx-red" href="{{ book_url }}" data-tc="book"{% if store_name != '' %} data-tc-store="{{ store_slug }}"{% endif %}>Book a Quick<br>Appointment</a>
+      {% if on_booking %}<a class="atsx-btn atsx-red" href="{{ shop_url }}" data-tc="tires">Shop tires</a>{% else %}<a class="atsx-btn atsx-red" href="{{ book_url }}" data-tc="book"{% if store_name != '' %} data-tc-store="{{ store_slug }}"{% endif %}>Book a Quick<br>Appointment</a>{% endif %}
       <button class="atsx-toggle" type="button" data-menu-open aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="ats-mobile-menu"><span></span><span></span><span></span></button>
     </div>
   </div></div>
