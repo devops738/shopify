@@ -1,523 +1,138 @@
-{% comment %} Generated from the supplied Netlify export. Keep source assets in /assets. {% endcomment %}
-<style>
-
-.ats-netlify-port *{margin:0;padding:0;box-sizing:border-box;border:none;outline:none;background:none;font:inherit;color:inherit;text-decoration:none;list-style:none}
-:root{--navy:#0c1e3a;--brand:#13315f;--blue:#1b47a3;--blue-2:#2358c4;--red:#c51f28;--red-deep:#a5171f;--red-press:#86121a;--ink:#122240;--slate:#54617a;--line:#dde2ea;--bg:#fff;--bg-alt:#f4f6fa;--radius:8px;--maxw:1200px}
-.ats-netlify-port body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-.center{text-align:center}
-.block{padding:60px 0}
-.block.alt{background:var(--bg-alt)}
-.block.dark{background:var(--brand);color:#fff}
-.sec-head{text-align:center;max-width:760px;margin:0 auto 36px}
-.sec-head--left{text-align:left;max-width:none}
-.sec-eye{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin-bottom:10px}
-.sec-head h2{font-family:'Akira Expanded','Archivo',sans-serif;font-weight:800;font-size:clamp(20px,2.5vw,30px);text-transform:uppercase;color:var(--brand);line-height:1.12;letter-spacing:-0.01em}
-.sec-head p{font-size:15px;color:var(--slate);margin-top:12px;line-height:1.6}
-.block.dark .sec-head h2{color:#fff}
-.block.dark .sec-head p{color:#b7c4dc}
-.btn{display:inline-block;font-family:'Akira Expanded','Archivo';font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.03em;padding:14px 28px;border-radius:8px;cursor:pointer;transition:all .15s}
-.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-deep)}
-.btn-ghost{border:1.5px solid var(--brand);color:var(--brand)}.btn-ghost:hover{background:var(--brand);color:#fff}
-.btn-line{border:1.5px solid var(--line);color:var(--brand)}.btn-line:hover{border-color:var(--brand)}
-.pill{display:inline-block;font-family:'Akira Expanded','Archivo';font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding:12px 24px;border-radius:30px;cursor:pointer;transition:all .15s}
-.pill.red{background:var(--red);color:#fff}.pill.red:hover{background:var(--red-deep)}
-.pill.outline{border:1.5px solid var(--brand);color:var(--brand)}.pill.outline:hover{background:var(--brand);color:#fff}
-
-/* HEADER */
-.promo{background:var(--red);color:#fff;font-size:13px;font-weight:500}
-.promo .wrap{display:flex;align-items:center;justify-content:center;gap:14px;height:38px;text-align:center;flex-wrap:wrap}
-.promo b{font-weight:800}.promo .sep{opacity:.5}.promo a{text-decoration:underline;font-weight:700}
-header{position:sticky;top:0;z-index:100;background:#fff}
-.hbar-brand{background:#fff;border-bottom:1px solid var(--line)}
-.hbar-brand .wrap{display:flex;align-items:center;gap:20px;height:76px}
-.logo{display:inline-flex;align-items:center}
-.logo img{height:38px;width:auto;display:block}
-.logo .a{color:var(--red)}
-.brand-right{margin-left:auto;display:flex;align-items:center;gap:12px;position:relative}
-.appt-btn{min-height:46px;padding:7px 18px;line-height:1.15;text-align:center;font-size:12.5px;display:inline-flex;align-items:center}
-.hbar-nav{background:#fff;border-bottom:1px solid var(--line)}
-.mainnav{display:flex;gap:26px;height:50px;align-items:center;justify-content:center;overflow-x:auto}
-.mainnav a{font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;position:relative;height:100%;display:flex;align-items:center;text-transform:none;letter-spacing:0}
-.mainnav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;background:var(--red);transition:right .18s}
-.mainnav a:hover::after{right:0}.mainnav a:hover{color:var(--ink)}
-.hgarage{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;background:#fff;position:relative}
-.hg-field{display:flex;align-items:center;gap:10px;padding:7px 14px;background:none;text-align:left;cursor:pointer;min-width:158px;border:none}
-.hg-ic img{width:34px;height:34px;object-fit:contain;display:block}
-.hg-txt{display:flex;flex-direction:column;line-height:1.2}
-.hg-txt small{font-size:9px;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;color:var(--brand);display:flex;align-items:center;gap:5px}
-.hg-pen{color:var(--red);font-size:10px}
-.hg-txt b{font-size:12.5px;font-weight:600;color:#9aa3b2}
-.hg-field.set .hg-txt b{color:var(--ink);font-weight:700}
-.hg-sep{width:1px;background:var(--line);margin:9px 0}
-.hg-store select{border:none;background:none;font-family:'Montserrat';font-size:12.5px;font-weight:700;color:#9aa3b2;padding:0;margin-top:1px;cursor:pointer;max-width:150px;-webkit-appearance:none;appearance:none}
-.hg-store.set select{color:var(--ink)}
-.hg-store select:focus{outline:none}
-.veh-pop{position:absolute;top:calc(100% + 12px);right:0;width:min(300px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 26px 64px -20px rgba(0,0,0,.4);padding:16px;z-index:60;display:none}
-.veh-pop.show{display:block}
-.veh-pop .gp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.veh-pop select{width:100%;height:42px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px;font-size:14px;font-family:'Montserrat';color:var(--ink);background:#fff}
-.veh-pop select:disabled{background:var(--bg-alt);color:#a7adba}
-.nav-toggle{display:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:8px;flex-direction:column;gap:4px;align-items:center;justify-content:center;background:none;cursor:pointer}
-.nav-toggle span{width:20px;height:2px;background:var(--brand);border-radius:2px}
-.mobile-menu{display:none;position:fixed;inset:0;z-index:120;background:rgba(12,30,58,.5)}
-.mobile-menu.show{display:block}
-.mm-panel{position:absolute;top:0;right:0;width:min(320px,86vw);height:100%;background:#fff;padding:26px 24px;box-shadow:-20px 0 60px -20px rgba(0,0,0,.4);overflow-y:auto}
-.mm-panel a{display:block;padding:15px 0;font-family:'Akira Expanded','Archivo';font-weight:700;font-size:17px;color:var(--brand);border-bottom:1px solid var(--line);text-transform:uppercase}
-.mm-close{position:absolute;top:14px;right:16px;font-size:28px;color:var(--slate);background:none;border:none;cursor:pointer}
-.mm-phone{margin-top:20px;font-family:'Akira Expanded','Archivo';font-weight:800;font-size:18px;color:var(--red)}
-/* icon tiles for What / store card image / USP */
-.what-ic{width:54px;height:54px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px}
-.what-ic.shop{background:var(--brand)}.what-ic.book{background:var(--red)}.what-ic.fin{background:var(--blue)}
-.what-ic img{width:32px;height:32px;object-fit:contain;filter:brightness(0) invert(1)}
-.what-ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2}
-.loc-card__img{height:200px;overflow:hidden;border-bottom:1px solid var(--line)}
-.loc-card__img img{width:100%;height:100%;object-fit:cover;display:block}
-.loc-card__body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px}
-.usp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
-.usp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 20px;display:flex;gap:14px;align-items:flex-start}
-.usp .ico{width:46px;height:46px;flex:0 0 auto;border-radius:10px;background:var(--brand);display:grid;place-items:center}
-.usp .ico img{width:28px;height:28px;object-fit:contain}
-.usp h4{font-family:'Akira Expanded','Archivo',sans-serif;font-weight:800;font-size:14px;text-transform:uppercase;color:var(--brand);margin-bottom:4px;letter-spacing:-0.01em}
-.usp p{font-size:12.5px;color:var(--slate);line-height:1.5}
-@media(max-width:900px){.hgarage{display:none}.mainnav{display:none}.nav-toggle{display:flex}.usp-grid,.what-grid{grid-template-columns:1fr}}
-
-/* HERO */
-.loc-index-hero{padding:72px 0 56px;position:relative}
-.loc-index-hero .sec-head{margin-bottom:28px}
-.hero-finder{max-width:520px;margin:0 auto;display:flex;gap:10px}
-.hero-finder select{flex:1;padding:14px 16px;border:1.5px solid rgba(255,255,255,.3);border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);background:#fff;cursor:pointer}
-.hero-finder .btn{flex:0 0 auto}
-
-/* MAP */
-.map-section img{width:100%;height:320px;object-fit:cover;border-radius:16px;display:block}
-
-/* REGIONS */
-.region{margin-bottom:44px}
-.region:last-child{margin-bottom:0}
-.region-name{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:22px;text-transform:uppercase;color:var(--brand);margin-bottom:6px;display:flex;align-items:center;gap:12px}
-.region-count{font-size:12px;font-weight:700;color:#fff;background:var(--red);padding:3px 10px;border-radius:20px;text-transform:uppercase}
-.region-desc{font-size:14px;color:var(--slate);margin-bottom:18px}
-.region-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-
-/* STORE CARDS */
-.loc-card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:0;overflow:hidden;display:block;transition:transform .15s,box-shadow .15s,border-color .15s}
-.loc-card:hover{border-color:var(--brand);box-shadow:0 14px 34px -18px rgba(0,0,0,.22);transform:translateY(-3px)}
-.loc-card__city{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:20px;text-transform:uppercase;color:var(--brand)}
-.loc-card__addr{font-size:14px;color:var(--ink);line-height:1.4}
-.loc-card__ph{font-size:13.5px;color:var(--slate)}
-.loc-card__hrs{font-size:12.5px;color:var(--slate)}
-.loc-card__actions{margin-top:8px;display:flex;gap:12px}
-.loc-card__link{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:12px;text-transform:uppercase;color:var(--red);letter-spacing:.03em}
-
-/* Compact store directory */
-.compact-store-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.compact-store-directory .loc-card{border-radius:8px;border-width:1px;min-width:0}
-.compact-store-directory .loc-card__img{height:auto;aspect-ratio:16/9}
-.compact-store-directory .loc-card__body{padding:11px 12px 13px;gap:5px}
-.compact-store-directory .loc-card__city{font-family:'Montserrat',sans-serif;font-size:14px;line-height:1.15;text-transform:none}
-.compact-store-directory .loc-card__addr{font-size:10.5px;line-height:1.35;color:var(--slate)}
-.compact-store-directory .loc-card__ph{font-size:11px;font-weight:800;color:var(--red)}
-.compact-store-directory .loc-card__hrs{font-size:10px;line-height:1.3;color:#8b96aa}
-.compact-store-directory .loc-card__actions{margin-top:6px}
-.compact-store-directory .loc-card__link{font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.02em}
-.compact-store-directory .loc-card--soon .loc-card__img{background:repeating-linear-gradient(-45deg,#f5f7fb 0 4px,#edf1f7 4px 8px);display:grid;place-items:center;min-height:0}
-.compact-store-directory .loc-card--soon .loc-card__img img{display:none}
-.compact-store-directory .loc-card--soon .loc-card__img::after{content:'COMING SOON';font-weight:900;font-size:13px;color:var(--red)}
-.compact-store-directory ~ .region{display:none}
-@media(max-width:860px){.compact-store-directory{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.compact-store-directory{grid-template-columns:1fr;gap:16px}.compact-store-directory .loc-card{width:100%}.compact-store-directory .loc-card__body{padding:15px 16px 17px;gap:6px}.compact-store-directory .loc-card__city{font-size:16px}.compact-store-directory .loc-card__addr{font-size:12px}.compact-store-directory .loc-card__ph{font-size:12px}.compact-store-directory .loc-card__hrs{font-size:11px}.compact-store-directory .loc-card__link{font-size:11px}}
-@media(max-width:480px){.compact-store-directory{grid-template-columns:1fr}}
-
-/* SERVICES OVERVIEW */
-.svc-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.svc-ov{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;align-items:center;gap:12px}
-.svc-ov .svc-ov-ic{font-size:22px;flex:0 0 auto}
-.svc-ov span{font-size:14px;font-weight:700;color:var(--ink)}
-
-/* TRUST (compact) */
-.trust-row{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;text-align:center}
-.trust-item img{width:52px;height:52px;object-fit:contain;margin:0 auto 10px;display:block}
-.trust-item h4{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:13px;text-transform:uppercase;color:#fff;margin-bottom:4px}
-.trust-item p{font-size:12.5px;color:#b7c4dc;line-height:1.45}
-
-/* FAQ */
-.faq{max-width:860px;margin:0 auto}
-.qa{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;background:#fff}
-.qa button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:18px 22px;font-weight:700;font-size:14.5px;color:var(--brand);cursor:pointer;text-align:left}
-.qa .ic{font-size:20px;color:var(--red);flex:0 0 auto;transition:transform .2s}
-.qa.open .ic{transform:rotate(45deg)}
-.qa .a{display:none;padding:0 22px 18px;font-size:14px;color:var(--slate);line-height:1.65}
-.qa.open .a{display:block}
-
-/* FINAL */
-.final{text-align:center;padding:72px 0;color:#fff}
-.final h2{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:clamp(22px,3vw,34px);text-transform:uppercase;margin-bottom:12px;line-height:1.1}
-.final p{font-size:16px;color:#b7c4dc;margin-bottom:28px;max-width:540px;margin-left:auto;margin-right:auto}
-.final .btn{margin:0 8px}
-
-/* FOOTER */
-footer{background:var(--blue);color:#fff;position:relative}
-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red)}
-footer .wrap{padding:48px 24px 28px}
-.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:28px;margin-bottom:30px}
-.flogo{font-family:'Akira Expanded','Archivo';font-weight:900;font-size:18px;text-transform:uppercase;margin-bottom:12px}.flogo .a{color:#ff5259}
-footer p.fp{font-size:13px;color:#c3d0e8;max-width:30ch;line-height:1.7}
-footer h4{font-family:'Akira Expanded','Archivo';font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;color:#fff}
-footer a.fl{display:block;padding:4px 0;color:#c3d0e8;font-size:13.5px}footer a.fl:hover{color:#fff}
-.fnap{font-size:12.5px;color:#c3d0e8;line-height:1.7}
-.fnap-ic{width:22px;height:22px;object-fit:contain;vertical-align:-4px;margin-right:8px}
-.foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#a9b8d6}
-.copyright{border-top:1px solid rgba(255,255,255,.1);margin-top:32px;padding-top:20px;text-align:center;color:#6b82a8;font-size:11px}
-
-/* BG GUIDE */
-.bg-guide{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;gap:6px;background:#fff8e6;border:1.5px dashed #e0b93a;color:#7a5c10;font:800 10.5px/1.3 'Archivo',sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:7px 14px;border-radius:20px;max-width:92%;text-align:center;pointer-events:none}
-
-@media(max-width:768px){
-.mainnav{display:none}
-.hero-finder{flex-direction:column}
-.region-grid{grid-template-columns:1fr}
-.svc-overview{grid-template-columns:1fr}
-.trust-row{grid-template-columns:repeat(2,1fr);gap:16px}
-.fcols{grid-template-columns:1fr 1fr}
-}
-
-/* Subsection titles */
-.subsec-title{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--brand);margin-bottom:14px}
-/* Additional services grid */
-.addl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.addl-svc{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px;font-weight:600;color:var(--ink)}
-.addl-check{color:#2f7d52;font-weight:800;font-size:14px;flex:0 0 auto}
-.free-badge{margin-left:auto;background:#e8f5e9;color:#2e7d32;font-size:10px;font-weight:800;padding:3px 8px;border-radius:4px;text-transform:uppercase;flex:0 0 auto}
-/* Expanded service cards */
-.svc-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.svc-ov{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;align-items:start;gap:14px}
-.svc-ov .svc-ov-ic{font-size:26px;flex:0 0 auto;margin-top:2px}
-.svc-ov b{font-size:14px;color:var(--brand);display:block;margin-bottom:4px;font-family:'Akira Expanded','Archivo';font-weight:800;text-transform:uppercase}
-.svc-ov p{font-size:13px;color:var(--slate);line-height:1.45;margin:0}
-/* Steps */
-.steps-row{display:flex;align-items:start;gap:0;justify-content:center}
-.step{flex:1;max-width:300px;text-align:center;padding:0 20px}
-.step-num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-family:'Akira Expanded','Archivo';font-weight:800;font-size:20px;margin-bottom:14px}
-.step h3{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:16px;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
-.step p{font-size:13.5px;color:var(--slate);line-height:1.55}
-.step-arrow{display:flex;align-items:center;padding-top:20px;font-size:24px;color:var(--line);font-weight:800}
-/* Areas */
-.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.area-group{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
-.area-group h4{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:13px;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
-.area-group p{font-size:13px;color:var(--slate);line-height:1.7}
-/* Amenities */
-.amenities-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.amenity-item{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:13.5px;font-weight:600}
-.amenity-item span:first-child{font-size:20px;flex:0 0 auto}
-/* Offers */
-.offers-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.offer-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .16s,box-shadow .16s}
-.offer-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px -22px rgba(0,0,0,.3)}
-.offer-card.feat{background:linear-gradient(150deg,#c51f28,#8f1015);border-color:transparent;color:#fff}
-.offer-tag{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin-bottom:9px;display:inline-block}
-.offer-card.feat .offer-tag{color:#ffd7d9}
-.offer-card h3{font-family:'Akira Expanded','Archivo';font-weight:900;font-size:24px;text-transform:uppercase;color:var(--brand);margin-bottom:9px;line-height:1.05}
-.offer-card.feat h3{color:#fff}
-.offer-card p{font-size:13.5px;color:var(--slate);line-height:1.55;margin-bottom:18px;flex:1}
-.offer-card.feat p{color:#ffe1e2}
-.offer-cta{align-self:flex-start;font-family:'Akira Expanded','Archivo';font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.03em;padding:12px 20px;border-radius:8px;background:var(--red);color:#fff;transition:background .15s}
-.offer-cta:hover{background:var(--red-deep)}
-.offer-card.feat .offer-cta{background:#fff;color:var(--red)}.offer-card.feat .offer-cta:hover{background:#ffe9ea}
-.fin-banner{margin-top:20px;border-radius:16px;padding:34px 36px;color:#fff;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.fin-banner__l{flex:1;min-width:280px}
-.fin-banner .fe{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#ffd7d9;margin-bottom:9px;display:flex;align-items:center;gap:9px}
-.fin-banner h3{font-family:'Akira Expanded','Archivo';font-weight:900;font-size:clamp(22px,2.4vw,30px);text-transform:uppercase;color:#fff;margin-bottom:9px;line-height:1.05}
-.fin-banner p{font-size:14px;color:#cdd8ea;line-height:1.6;max-width:640px}
-.btn-white{background:#fff;color:var(--brand)}.btn-white:hover{background:#eef1f7}
-/* Google Reviews */
-.grev-bar{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 24px;margin-bottom:16px}
-.grev-left{display:flex;align-items:center;gap:12px}
-.grev-num{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:36px;color:var(--brand);line-height:1}
-.grev-stars{color:#f5a623;font-size:18px;letter-spacing:1px}
-.grev-count{font-size:13px;color:var(--slate);font-weight:600}
-.grev-link{font-family:'Akira Expanded','Archivo';font-weight:700;font-size:12px;color:var(--brand);text-transform:uppercase}
-.grev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.grev{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.grev-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-.grev-av{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:'Akira Expanded','Archivo';font-weight:800;font-size:14px;flex:0 0 auto}
-.grev-top b{font-size:12.5px;display:block}
-.grev-meta{font-size:10.5px;color:#a0a8b8;display:block;margin-top:1px}
-.grev p{font-size:12.5px;line-height:1.5;margin:0}
-/* Brand logos */
-.loc-brand-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:0 0 24px}
-.loc-brand{background:#fff;border:1.5px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:16px;height:86px;transition:all .15s}
-.loc-brand:hover{border-color:var(--brand);box-shadow:0 8px 20px -12px rgba(0,0,0,.2);transform:translateY(-2px)}
-.loc-brand img{max-width:88%;max-height:50px;object-fit:contain}
-
-@media(max-width:768px){
-.steps-row{flex-direction:column;align-items:center;gap:20px}
-.step-arrow{transform:rotate(90deg);padding:0}
-.addl-grid{grid-template-columns:repeat(2,1fr)}
-.areas-grid{grid-template-columns:1fr}
-.amenities-row{grid-template-columns:repeat(2,1fr)}
-.offers-row{grid-template-columns:1fr}.fin-banner{flex-direction:column;align-items:flex-start}
-.grev-bar{flex-direction:column;gap:12px;text-align:center}
-.grev-left{justify-content:center}
-.grev-grid{grid-template-columns:1fr}
-.loc-brand-grid{grid-template-columns:repeat(3,1fr)}
-}
-
-/* What you can get cards */
-.what-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.what-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 24px;display:flex;flex-direction:column}
-.what-card h3{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:18px;color:var(--brand);margin-bottom:10px}
-.what-card p{font-size:14px;color:var(--slate);line-height:1.6;flex:1;margin-bottom:14px}
-.what-link{font-family:'Akira Expanded','Archivo';font-weight:800;font-size:12px;text-transform:uppercase;color:var(--red);letter-spacing:.03em}
-/* Trust strip */
-.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.ts-item{font-size:14px;font-weight:600;color:#b7c4dc}
-.ts-num{display:block;font-family:'Akira Expanded','Archivo';font-weight:900;font-size:36px;color:#fff;margin-bottom:4px}
-/* Expect strip */
-.expect-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.expect-strip span{background:#fff;border:1px solid var(--line);border-radius:30px;padding:10px 18px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
-
-@media(max-width:768px){
-.what-grid{grid-template-columns:1fr}
-.trust-strip{grid-template-columns:repeat(2,1fr)}
-.expect-strip{gap:8px}
-.expect-strip span{font-size:12px;padding:8px 14px}
-}
-/* NOTE: Section titles request 'Akira Expanded'. It is a licensed display face (not on Google Fonts),
-   so it is declared in the stack and currently FALLS BACK to Archivo until the .woff2 is added via:
-   @font-face{font-family:'Akira Expanded';src:url('akira-expanded.woff2') format('woff2');font-weight:800;font-display:swap} */
-/* img-spec pills removed */
-
-/* sec-bgslot hatch removed – real photos embedded */
-.loc-card__img{position:relative}
-/* loc-card__spec removed – real photos embedded */
-
-.hero-checks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 10px;list-style:none;padding:0}
-.hero-checks li{color:#b7c4dc;font-size:14px;font-weight:600;display:flex;align-items:center;gap:7px}
-.hero-checks li::before{content:"\2713";color:#50d87d;font-weight:800;font-size:15px}
-.hero-serving{color:#8fa5c8;font-size:13px;margin-bottom:18px;font-weight:600}
-
-
-/* ---- footer corrections, applied site-wide ----
-   .fnap-ic was never declared on several pages, so the phone icon rendered at its
-   intrinsic 120x120. Declared here at the end of the head so it wins everywhere. ---- */
-footer .flogo{margin-bottom:14px}
-footer .flogo img{height:34px;width:auto;display:block;max-width:100%}
-footer .fnap{font-size:12.5px;color:#c3d0e8;line-height:1.7;margin:0 0 10px}
-footer .fnap b{color:#fff;font-weight:700}
-footer .fnap-ic{width:14px;height:14px;object-fit:contain;display:inline-block;
-  vertical-align:-2px;margin-right:7px;opacity:.85}
-footer .fmail{font-size:12px}
-footer .fmail{color:#c3d0e8;text-decoration:underline;overflow-wrap:anywhere;word-break:break-word}
-footer .fmail:hover{color:#fff}
-footer a.fl.fl-inline{display:inline;padding:0}
-footer .fcols{grid-template-columns:1.4fr 1fr 1fr 1fr 1.5fr}
-footer .fnap-call{margin-bottom:12px}
-footer .fmeta{margin-bottom:0}
-footer .fcols>div{min-width:0}
-@media(max-width:900px){footer .fcols{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){footer .flogo img{height:30px}}
-
-/* header CTA is hidden at mobile on every other page; this one was missing the rule */@media(max-width:600px){.hbar-brand .appt-btn{display:none}}
-.loc-card--soon{opacity:.92;pointer-events:none}.loc-card--soon .loc-card__link{color:var(--red,#c8102e)}
-/* brand rail (from homepage) */
-.brand-all{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
-.blogo-img{max-width:90%;max-height:62px;width:auto;height:auto;object-fit:contain}
-.blogo{flex:0 0 auto;width:200px;height:96px;background:#fff;border:1.5px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:12px 20px;box-sizing:border-box;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
-.blogo:hover{border-color:var(--brand);box-shadow:0 12px 26px -18px rgba(0,0,0,.3);transform:translateY(-2px)}
-.blogo .bn{font-family:'Montserrat';font-weight:800;font-size:15px;color:var(--brand);text-transform:uppercase;line-height:1.05;letter-spacing:0.01em}
-.blogo .bt{display:block;font-size:8px;color:#aeb6c4;letter-spacing:0.08em;text-transform:uppercase;margin-top:4px}
-/* ---- brand rail: 4 x 5 sliding grid ---- */
-.brand-rail-wrap{position:relative;max-width:1120px;margin:0 auto}
-.brand-rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);
-  grid-auto-columns:calc((100% - 4*14px)/5);gap:14px;overflow-x:auto;overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 6px}
-.brand-rail::-webkit-scrollbar{display:none}
-.brand-rail>*{scroll-snap-align:start}
-.brand-rail:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:12px}
-.brand-rail .blogo{width:auto;height:92px;position:relative;padding:12px;gap:0;
-  cursor:default;transition:none}
-.brand-rail .blogo:hover{border-color:var(--line);box-shadow:none;transform:none;
-  background:#fff}
-.brand-rail .blogo-img{max-width:100%;max-height:54px}
-.bword{font-family:'Montserrat',sans-serif;font-weight:700;font-size:13px;line-height:1.25;
-  color:var(--brand);text-align:center;letter-spacing:-.01em;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.brail-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;z-index:2;
-  border-radius:50%;background:#fff;border:1.5px solid var(--line);display:flex;align-items:center;
-  justify-content:center;box-shadow:0 8px 20px -10px rgba(12,30,58,.45);transition:.14s;cursor:pointer}
-.brail-nav svg{width:20px;height:20px;fill:none;stroke:var(--brand);stroke-width:2.2;
-  stroke-linecap:round;stroke-linejoin:round}
-.brail-nav:hover:not(:disabled){background:var(--brand);border-color:var(--brand)}
-.brail-nav:hover:not(:disabled) svg{stroke:#fff}
-.brail-nav:disabled{opacity:0;pointer-events:none}
-.brail-nav.prev{left:-19px}
-.brail-nav.next{right:-19px}
-.brand-dots{display:flex;gap:7px;justify-content:center;margin-top:18px}
-.bdot{width:8px;height:8px;border-radius:50%;background:#cfd8e6;border:0;padding:0;
-  transition:.16s;cursor:pointer}
-.bdot.on{background:var(--red);width:22px;border-radius:5px}
-.brand-prog{position:relative;height:4px;border-radius:2px;background:#dbe2ed;max-width:190px;
-  margin:18px auto 0}
-.bprog-thumb{position:absolute;top:0;bottom:0;background:var(--red);border-radius:2px;
-  transition:left .12s linear,width .12s linear}
-/* ===== locations page: step art, guarantees, offer backgrounds.
-   Appended at end of document on purpose - this page keeps its styles in the BODY. ===== */
-
-/* --- 3 steps: image-led cards (the arrows are gone; the art carries the sequence) --- */
-.steps-row--art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
-  align-items:stretch;justify-content:initial;max-width:1080px;margin:0 auto}
-.steps-row--art .step{flex:initial;max-width:none;padding:0;text-align:left;
-  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
-  display:flex;flex-direction:column;
-  transition:transform .15s,box-shadow .15s,border-color .15s}
-.steps-row--art .step:hover{border-color:var(--brand);transform:translateY(-2px);
-  box-shadow:0 16px 34px -24px rgba(12,30,58,.5)}
-.steps-row--art .step-img{position:relative;display:block;aspect-ratio:16/9;
-  overflow:hidden;background:#0d2144}
-.steps-row--art .step-img img{width:100%;height:100%;object-fit:cover;display:block}
-.steps-row--art .step-num{position:absolute;left:14px;bottom:14px;margin:0;
-  width:40px;height:40px;box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
-.steps-row--art .step h3{margin:16px 18px 6px}
-.steps-row--art .step p{margin:0 18px 20px}
-@media(max-width:860px){.steps-row--art{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.steps-row--art{grid-template-columns:1fr;gap:16px}}
-
-/* --- guarantees: same component as the homepage --- */
-.guarantees{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
-.guar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
-  border-radius:10px;padding:20px;text-align:center}
-.guar .gi{font-size:26px;margin-bottom:8px}
-.guar .gi img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto}
-.guar h4{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14.5px;
-  text-transform:uppercase;color:#fff}
-.guar p{font-size:12px;color:#b7c4dc;margin-top:5px;line-height:1.5}
-@media(max-width:980px){.guarantees{grid-template-columns:1fr 1fr;gap:24px}}
-@media(max-width:520px){.guarantees{grid-template-columns:1fr}}
-
-/* --- offer cards on photography: scrim first, then the existing text turns white --- */
-.offer-card--photo{background-size:cover;background-position:center;background-repeat:no-repeat;
-  border-color:rgba(255,255,255,.16);isolation:isolate}
-.offer-card--photo::before{content:"";position:absolute;inset:0;z-index:0;
-  background:linear-gradient(200deg,rgba(9,22,48,.38) 0%,rgba(9,22,48,.74) 42%,rgba(9,22,48,.92) 100%)}
-.offer-card--photo.feat::before{
-  background:linear-gradient(200deg,rgba(160,20,28,.46) 0%,rgba(140,16,22,.82) 42%,rgba(110,10,16,.95) 100%)}
-.offer-card--photo>*{position:relative;z-index:1}
-.offer-card--photo h3{color:#fff}
-.offer-card--photo p{color:#d7e0f0}
-.offer-card--photo .offer-tag{color:#ff8b7a}
-.offer-card--photo.feat p{color:#ffe1e2}
-.offer-card--photo.feat .offer-tag{color:#ffd7d9}
-.offer-card--photo:hover{border-color:rgba(255,255,255,.28)}
-</style>
-<div class="ats-netlify-port">
-<style>
-  .ats-netlify-port .crumbs{background:var(--bg-alt);border-bottom:1px solid var(--line)}
-  .ats-netlify-port .crumbs .wrap{padding:10px 24px;font-size:12.5px;color:var(--slate)}
-  .ats-netlify-port .crumbs a,.ats-netlify-port .crumbs b{color:var(--brand);font-weight:700}
-  .ats-netlify-port .crumbs span{margin:0 8px;color:#b3bed3}
-</style>
-<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a><span>&rsaquo;</span><b>Locations</b></div></nav>
-
-<!-- HERO -->
-<section class="loc-index-hero" style="position:relative;background:linear-gradient(rgba(12,30,58,.82),rgba(12,30,58,.88)),url({{ 'netlify-locations-04-6f7ddc7495ecbb15.jpg' | asset_url }}) center/cover;color:#fff">
+{%- capture tc_tires -%}{%- render 'ats-tc-url', kind: 'tires' -%}{%- endcapture -%}{%- assign tc_tires = tc_tires | strip -%}
+{%- capture tc_wheels -%}{%- render 'ats-tc-url', kind: 'wheels' -%}{%- endcapture -%}{%- assign tc_wheels = tc_wheels | strip -%}
+{%- capture tc_packages -%}{%- render 'ats-tc-url', kind: 'packages' -%}{%- endcapture -%}{%- assign tc_packages = tc_packages | strip -%}
+{%- capture tc_book -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}{%- assign tc_book = tc_book | strip -%}
+<link rel="preload" as="image" href="{{ 'v10-7a6d385dd0e0-m.webp' | asset_url }}" media="(max-width:600px)" fetchpriority="high">
+<div class="crumbs"><div class="wrap"><a href="/">Home</a> <span>&rsaquo;</span> <b>Locations</b></div></div>
+<section class="loc-index-hero" style="position:relative;background:linear-gradient(rgba(12,30,58,.82),rgba(12,30,58,.88)),url({{ 'v10-7a6d385dd0e0.webp' | asset_url }}) center/cover;color:#fff">
   <div class="wrap">
   <div class="sec-head">
-    <div class="sec-eye">Southern California's Tire Shop Locator &middot; 9 Local Stores</div>
+    <div class="sec-eye">Southern California's Tire Shop Locator &middot; 10 Local Stores</div>
     <h1 style="font-family:'Akira Expanded','Archivo',sans-serif;font-weight:800;font-size:clamp(24px,3vw,36px);text-transform:uppercase;color:#fff;line-height:1.1;margin-bottom:14px">Find a Tire Shop<br>Near You in Southern California</h1>
-    <p style="color:#b7c4dc">American Tire Stores operates 9 tire shops across Southern California &mdash; serving Ventura County, Greater Los Angeles, Orange County, and the Coachella Valley. Every location offers tire and wheel sales, certified auto service, $0-down financing, and easy online booking. Choose your nearest store below for local pricing and availability.</p>
-
+    <p style="color:#b7c4dc">American Tire Stores operates 10 tire shops across Southern California &mdash; serving Ventura County, Greater Los Angeles, Orange County, and the Coachella Valley. Every location offers tire and wheel sales, certified auto service, $0-down financing, and easy online booking. Choose your nearest store below for local pricing and availability.</p>
     <ul class="hero-checks">
-      <li>Same-day installation at most stores</li>
+      <li>Same-day installation at most stores </li>
       <li>$0-down financing</li>
       <li>Nationwide warranty</li>
       <li>100+ tire &amp; wheel brands</li>
     </ul>
-    <p class="hero-serving">Serving Ventura, Thousand Oaks, Valencia, Hollywood, Glendale, Bellflower, Costa Mesa &amp; Cathedral City.</p>
   </div>
   <div class="hero-finder">
-    <select id="storePicker" >
-      <option value="/pages/location-downey-ca">Downey — 12300 Lakewood Blvd</option>
-<option value="" selected>Choose your nearest store...</option><option value="/pages/location-ventura-ca">Ventura &mdash; 3059 E Main St</option><option value="/pages/location-thousand-oaks-ca">Thousand Oaks &mdash; 621 E Thousand Oaks Blvd</option><option value="/pages/location-valencia-ca">Valencia &mdash; 23510 Valencia Blvd, Unit A</option><option value="/pages/location-hollywood-ca">Hollywood &mdash; 1174 N. Western Ave.</option><option value="/pages/location-glendale-ca">Glendale &mdash; 737 S Glendale Ave</option><option value="/pages/location-glendale-ii-ca">Glendale 2 &mdash; 1130 S Central Ave</option><option value="/pages/location-bellflower-ca">Bellflower &mdash; 9509 Alondra Blvd</option><option value="/pages/location-costa-mesa-ca">Costa Mesa &mdash; 2049 Harbor Blvd</option><option value="/pages/location-cathedral-city-ca">Cathedral City &mdash; 68406 E Palm Canyon Dr</option></select>
+    <label for="storePicker" class="sr-only">Choose your nearest store</label><select id="storePicker">
+      <option value="">Choose your nearest store...</option><option value="/pages/location-bellflower-ca">Bellflower &mdash; 9509 Alondra Blvd</option><option value="/pages/location-cathedral-city-ca">Cathedral City &mdash; 68406 E Palm Canyon Dr</option><option value="/pages/location-costa-mesa-ca">Costa Mesa &mdash; 2049 Harbor Blvd</option><option value="/pages/location-downey-ca">Downey &mdash; 12300 Lakewood Blvd</option><option value="/pages/location-glendale-ca">Glendale &mdash; 737 S Glendale Ave</option><option value="/pages/location-glendale-ii-ca">Glendale 2 &mdash; 1130 S Central Ave</option><option value="/pages/location-hollywood-ca">Hollywood &mdash; 1174 N. Western Ave.</option><option value="/pages/location-thousand-oaks-ca">Thousand Oaks &mdash; 621 E Thousand Oaks Blvd</option><option value="/pages/location-valencia-ca">Valencia &mdash; 23510 Valencia Blvd, Unit A</option><option value="/pages/location-ventura-ca">Ventura &mdash; 3059 E Main St</option></select>
     <button class="btn btn-red" onclick="goStore()">Go &#8594;</button>
   </div>
 </div></section>
-
-
-
-<!-- STORE DIRECTORY -->
 <section class="block"><div class="wrap">
   <div class="sec-head sec-head--left">
     <div class="sec-eye">Our stores</div>
     <h2>10 American Tire Stores Locations Across Southern California</h2>
     <p>Find your nearest American Tire Stores location below. Each of our 10 Southern California tire shops is staffed by certified technicians and offers the full lineup of tires, wheels, packages, and auto services &mdash; with local pricing and online scheduling available at every store.</p>
   </div>
-
-  <div class="compact-store-directory">
-    <a class="loc-card" href="/pages/location-ventura-ca"><div class="loc-card__img"><img src="{{ 'netlify-locations-11-cdcc940270ee642e.jpg' | asset_url }}" alt="American Tire Stores Ventura storefront" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Ventura</div><div class="loc-card__addr">3059 E Main St, Ventura, CA 93003</div><div class="loc-card__ph">(805) 826-1788</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">Store details →</span></div></div></a>
-    <a class="loc-card" href="/pages/location-thousand-oaks-ca"><div class="loc-card__img"><img src="{{ 'netlify-locations-12-6e4031c59d65386a.jpg' | asset_url }}" alt="American Tire Stores Thousand Oaks storefront" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Thousand Oaks</div><div class="loc-card__addr">621 E Thousand Oaks Blvd, Thousand Oaks, CA 91360</div><div class="loc-card__ph">(805) 379-1910</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">Store details →</span></div></div></a>
-    <a class="loc-card" href="/pages/location-valencia-ca"><div class="loc-card__img"><img src="{{ 'netlify-locations-05-5746055301668a88.jpg' | asset_url }}" alt="American Tire Stores Valencia storefront" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Valencia</div><div class="loc-card__addr">23510 Valencia Blvd, Unit A, Valencia, CA 91355</div><div class="loc-card__ph">(661) 596-1444</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">Store details →</span></div></div></a>
-    <a class="loc-card" href="/pages/location-hollywood-ca"><div class="loc-card__img"><img src="{{ 'netlify-locations-06-582faf17016f2ac3.jpg' | asset_url }}" alt="American Tire Stores Hollywood storefront" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Hollywood</div><div class="loc-card__addr">1174 N. Western Ave, Hollywood, CA 90029</div><div class="loc-card__ph">(323) 372-9372</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">Store details →</span></div></div></a>
-    <a class="loc-card" href="/pages/location-glendale-ca"><div class="loc-card__img"><img src="{{ 'netlify-locations-07-196b5cddf165f34f.jpg' | asset_url }}" alt="American Tire Stores Glendale storefront" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Glendale</div><div class="loc-card__addr">737 S Glendale Ave, Glendale, CA 91205</div><div class="loc-card__ph">(818) 243-3191</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">Store details →</span></div></div></a>
-    <a class="loc-card" href="/pages/location-glendale-ii-ca"><div class="loc-card__img"><img src="{{ 'netlify-locations-08-3dd9a67fa7ded918.jpg' | asset_url }}" alt="American Tire Stores Glendale II storefront" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Glendale II</div><div class="loc-card__addr">1130 S Central Ave, Glendale II, CA 91204</div><div class="loc-card__ph">(818) 547-2010</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">Store details →</span></div></div></a>
-    <a class="loc-card" href="/pages/location-bellflower-ca"><div class="loc-card__img"><img src="{{ 'netlify-locations-09-60c7e57b01287bb2.jpg' | asset_url }}" alt="American Tire Stores Bellflower storefront" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Bellflower</div><div class="loc-card__addr">9509 Alondra Blvd, Bellflower, CA 90706</div><div class="loc-card__ph">(562) 804-4737</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">Store details →</span></div></div></a>
-    <a class="loc-card" href="/pages/location-costa-mesa-ca"><div class="loc-card__img"><img src="{{ 'netlify-locations-13-eafa51160dc4abe4.jpg' | asset_url }}" alt="American Tire Stores Costa Mesa storefront" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Costa Mesa</div><div class="loc-card__addr">2049 Harbor Blvd, Costa Mesa, CA 92627</div><div class="loc-card__ph">(949) 802-6419</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">Store details →</span></div></div></a>
-    <a class="loc-card" href="/pages/location-cathedral-city-ca"><div class="loc-card__img"><img src="{{ 'netlify-locations-14-cb2ff932283299c3.jpg' | asset_url }}" alt="American Tire Stores Cathedral City storefront" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Cathedral City</div><div class="loc-card__addr">68406 E Palm Canyon Dr, Cathedral City, CA 92234</div><div class="loc-card__ph">(760) 469-9510</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">Store details →</span></div></div></a>
-    <a class="loc-card" href="/pages/location-downey-ca"><div class="loc-card__img"><img src="{{ 'ats-downey-storefront.jpg' | asset_url }}" alt="American Tire Stores Downey storefront on Firestone Boulevard" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Downey</div><div class="loc-card__addr">12300 Lakewood Blvd, Downey, CA 90242</div><div class="loc-card__ph">(562) 395-0220</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">View store details →</span></div></div></a><div class="loc-card loc-card--soon"><div class="loc-card__img"><img src="{{ 'netlify-locations-10-7c8480f624f21c6a.jpg' | asset_url }}" alt="Signal Hill opening soon" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Signal Hill</div><div class="loc-card__addr">Signal Hill, CA</div><div class="loc-card__actions"><span class="loc-card__link">Coming soon</span></div></div></div>
-  </div>
-
-  <div class="region">
-    <h3 class="region-name">Greater Los Angeles <span class="region-count">5 stores &middot; 1 opening soon</span></h3>
-    <p class="region-desc">Five tire shops covering Hollywood, Glendale, Valencia, and Bellflower &mdash; plus the surrounding Santa Clarita Valley, San Fernando Valley, and Gateway Cities communities. A sixth store is opening soon in Signal Hill.</p>
-    <div class="region-grid">
-<a class="loc-card" href="/pages/location-valencia-ca"><div class="loc-card__img"><!-- Source: American Tire Stores - Valencia.jpg -->
-      <img src="{{ 'netlify-locations-05-5746055301668a88.jpg' | asset_url }}" alt="American Tire Stores Valencia, CA storefront" loading="lazy"></div><div class="loc-card__body">
-      <div class="loc-card__city">Valencia</div>
-      <div class="loc-card__addr">23510 Valencia Blvd, Unit A, Valencia, CA 91355</div>
-      <div class="loc-card__ph"><span>&#9742;</span> (661) 596-1444</div>
-      <div class="loc-card__hrs">&#128339; Mon–Fri 8am–6pm · Sat 8am–5pm</div>
-      <div class="loc-card__actions">
-        <span class="loc-card__link">Store details →</span>
-      </div>
-    </div></a><a class="loc-card" href="/pages/location-hollywood-ca"><div class="loc-card__img"><!-- Source: American_Tire_Stores_Hollywood.jpg -->
-      <img src="{{ 'netlify-locations-06-582faf17016f2ac3.jpg' | asset_url }}" alt="American Tire Stores Hollywood, CA storefront" loading="lazy"></div><div class="loc-card__body">
-      <div class="loc-card__city">Hollywood</div>
-      <div class="loc-card__addr">1174 N Western Ave, Los Angeles, CA 90029</div>
-      <div class="loc-card__ph"><span>&#9742;</span> (323) 372-9372</div>
-      <div class="loc-card__hrs">&#128339; Mon–Fri 8am–6pm · Sat 8am–5pm</div>
-      <div class="loc-card__actions">
-        <span class="loc-card__link">Store details →</span>
-      </div>
-    </div></a><a class="loc-card" href="/pages/location-glendale-ca"><div class="loc-card__img"><!-- Source: American_Tire_Stores_-_Glendale.jpg -->
-      <img src="{{ 'netlify-locations-07-196b5cddf165f34f.jpg' | asset_url }}" alt="American Tire Stores Glendale, CA storefront" loading="lazy"></div><div class="loc-card__body">
-      <div class="loc-card__city">Glendale</div>
-      <div class="loc-card__addr">737 S Glendale Ave, Glendale, CA 91205</div>
-      <div class="loc-card__ph"><span>&#9742;</span> (818) 243-3191</div>
-      <div class="loc-card__hrs">&#128339; Mon–Fri 8am–6pm · Sat 8am–5pm</div>
-      <div class="loc-card__actions">
-        <span class="loc-card__link">Store details →</span>
-      </div>
-    </div></a><a class="loc-card" href="/pages/location-glendale-ii-ca"><div class="loc-card__img"><!-- Source: American_Tire_Stores_-_Glendale_II_Central.jpg -->
-      <img src="{{ 'netlify-locations-08-3dd9a67fa7ded918.jpg' | asset_url }}" alt="American Tire Stores Glendale 2, CA storefront" loading="lazy"></div><div class="loc-card__body">
-      <div class="loc-card__city">Glendale 2</div>
-      <div class="loc-card__addr">1130 S Central Ave, Glendale, CA 91203</div>
-      <div class="loc-card__ph"><span>&#9742;</span> (818) 547-2010</div>
-      <div class="loc-card__hrs">&#128339; Mon–Fri 8am–6pm · Sat 8am–5pm</div>
-      <div class="loc-card__actions">
-        <span class="loc-card__link">Store details →</span>
-      </div>
-    </div></a><a class="loc-card" href="/pages/location-bellflower-ca"><div class="loc-card__img"><!-- Source: American_Tire_Stores_-_BellFlower.jpg -->
-      <img src="{{ 'netlify-locations-09-60c7e57b01287bb2.jpg' | asset_url }}" alt="American Tire Stores Bellflower, CA storefront" loading="lazy"></div><div class="loc-card__body">
+  <div class="region loc-az">
+    <div class="region-grid loc-az-grid">
+<a class="loc-card" href="/pages/location-bellflower-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-0c216e20d3ff-240.webp' | asset_url }} 240w, {{ 'v10-0c216e20d3ff-480.webp' | asset_url }} 480w, {{ 'v10-0c216e20d3ff.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-0c216e20d3ff.webp' | asset_url }}" alt="American Tire Stores Bellflower, CA storefront" loading="lazy"></div><div class="loc-card__body">
       <div class="loc-card__city">Bellflower</div>
       <div class="loc-card__addr">9509 Alondra Blvd, Bellflower, CA 90706</div>
-      <div class="loc-card__ph"><span>&#9742;</span> (562) 804-4737</div>
-      <div class="loc-card__hrs">&#128339; Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__ph">(562) 804-4737</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
       <div class="loc-card__actions">
-        <span class="loc-card__link">Store details →</span>
+        <span class="loc-card__link">Store details&nbsp;→</span>
       </div>
-    </div></a><a class="loc-card" href="/pages/location-downey-ca"><div class="loc-card__img"><img src="{{ 'ats-downey-storefront.jpg' | asset_url }}" alt="American Tire Stores Downey storefront on Firestone Boulevard" loading="lazy"></div><div class="loc-card__body"><div class="loc-card__city">Downey</div><div class="loc-card__addr">12300 Lakewood Blvd, Downey, CA 90242</div><div class="loc-card__ph">(562) 395-0220</div><div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><div class="loc-card__actions"><span class="loc-card__link">View store details →</span></div></div></a><div class="loc-card loc-card--soon"><div class="loc-card__img"><!-- Source: American Tire Stores - Costa Mesa.jpg (client-supplied 16 Sep 2026) -->
-      <img src="{{ 'netlify-locations-10-7c8480f624f21c6a.jpg' | asset_url }}" alt="American Tire Stores Signal Hill - opening soon" loading="lazy"></div><div class="loc-card__body">
+    </div></a>
+<a class="loc-card" href="/pages/location-cathedral-city-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-f75eaa6db3a9-240.webp' | asset_url }} 240w, {{ 'v10-f75eaa6db3a9-480.webp' | asset_url }} 480w, {{ 'v10-f75eaa6db3a9.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-f75eaa6db3a9.webp' | asset_url }}" alt="American Tire Stores Cathedral City, CA storefront" loading="lazy"></div><div class="loc-card__body">
+      <div class="loc-card__city">Cathedral City</div>
+      <div class="loc-card__addr">68406 E Palm Canyon Dr, Cathedral City, CA 92234</div>
+      <div class="loc-card__ph">(760) 469-9510</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__actions">
+        <span class="loc-card__link">Store details&nbsp;→</span>
+      </div>
+    </div></a>
+<a class="loc-card" href="/pages/location-costa-mesa-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-1ee279a76869-240.webp' | asset_url }} 240w, {{ 'v10-1ee279a76869-480.webp' | asset_url }} 480w, {{ 'v10-1ee279a76869.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-1ee279a76869.webp' | asset_url }}" alt="American Tire Stores Costa Mesa, CA storefront" loading="lazy"></div><div class="loc-card__body">
+      <div class="loc-card__city">Costa Mesa</div>
+      <div class="loc-card__addr">2049 Harbor Blvd, Costa Mesa, CA 92627</div>
+      <div class="loc-card__ph">(949) 802-6419</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__actions">
+        <span class="loc-card__link">Store details&nbsp;→</span>
+      </div>
+    </div></a>
+<a class="loc-card" href="/pages/location-downey-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-19fade9edd4d-240.webp' | asset_url }} 240w, {{ 'v10-19fade9edd4d-480.webp' | asset_url }} 480w, {{ 'v10-19fade9edd4d.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-19fade9edd4d.webp' | asset_url }}" alt="American Tire Stores Downey, CA storefront" loading="lazy"></div><div class="loc-card__body">
+      <div class="loc-card__city">Downey</div>
+      <div class="loc-card__addr">12300 Lakewood Blvd, Downey, CA 90242</div>
+      <div class="loc-card__ph">(562) 395-0220</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__actions">
+        <span class="loc-card__link">Store details&nbsp;→</span>
+      </div>
+    </div></a>
+<a class="loc-card" href="/pages/location-glendale-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-48556718cee1-240.webp' | asset_url }} 240w, {{ 'v10-48556718cee1-480.webp' | asset_url }} 480w, {{ 'v10-48556718cee1.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-48556718cee1.webp' | asset_url }}" alt="American Tire Stores Glendale, CA storefront" loading="lazy"></div><div class="loc-card__body">
+      <div class="loc-card__city">Glendale</div>
+      <div class="loc-card__addr">737 S Glendale Ave, Glendale, CA 91205</div>
+      <div class="loc-card__ph">(818) 243-3191</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__actions">
+        <span class="loc-card__link">Store details&nbsp;→</span>
+      </div>
+    </div></a>
+<a class="loc-card" href="/pages/location-glendale-ii-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-70509e42e49e-240.webp' | asset_url }} 240w, {{ 'v10-70509e42e49e-480.webp' | asset_url }} 480w, {{ 'v10-70509e42e49e.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-70509e42e49e.webp' | asset_url }}" alt="American Tire Stores Glendale 2, CA storefront" loading="lazy"></div><div class="loc-card__body">
+      <div class="loc-card__city">Glendale 2</div>
+      <div class="loc-card__addr">1130 S Central Ave, Glendale, CA 91204</div>
+      <div class="loc-card__ph">(818) 547-2010</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__actions">
+        <span class="loc-card__link">Store details&nbsp;→</span>
+      </div>
+    </div></a>
+<a class="loc-card" href="/pages/location-hollywood-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-0e111002a31d-240.webp' | asset_url }} 240w, {{ 'v10-0e111002a31d-480.webp' | asset_url }} 480w, {{ 'v10-0e111002a31d.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-0e111002a31d.webp' | asset_url }}" alt="American Tire Stores Hollywood, CA storefront" loading="lazy"></div><div class="loc-card__body">
+      <div class="loc-card__city">Hollywood</div>
+      <div class="loc-card__addr">1174 N Western Ave, Los Angeles, CA 90029</div>
+      <div class="loc-card__ph">(323) 372-9372</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__actions">
+        <span class="loc-card__link">Store details&nbsp;→</span>
+      </div>
+    </div></a>
+<a class="loc-card" href="/pages/location-thousand-oaks-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-bd6464cb29b2-240.webp' | asset_url }} 240w, {{ 'v10-bd6464cb29b2-480.webp' | asset_url }} 480w, {{ 'v10-bd6464cb29b2.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-bd6464cb29b2.webp' | asset_url }}" alt="American Tire Stores Thousand Oaks, CA storefront" loading="lazy"></div><div class="loc-card__body">
+      <div class="loc-card__city">Thousand Oaks</div>
+      <div class="loc-card__addr">621 E Thousand Oaks Blvd, Thousand Oaks, CA 91360</div>
+      <div class="loc-card__ph">(805) 379-1910</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__actions">
+        <span class="loc-card__link">Store details&nbsp;→</span>
+      </div>
+    </div></a>
+<a class="loc-card" href="/pages/location-valencia-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-fac838ffeeb7-240.webp' | asset_url }} 240w, {{ 'v10-fac838ffeeb7-480.webp' | asset_url }} 480w, {{ 'v10-fac838ffeeb7.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-fac838ffeeb7.webp' | asset_url }}" alt="American Tire Stores Valencia, CA storefront" loading="lazy"></div><div class="loc-card__body">
+      <div class="loc-card__city">Valencia</div>
+      <div class="loc-card__addr">23510 Valencia Blvd, Unit A, Valencia, CA 91355</div>
+      <div class="loc-card__ph">(661) 596-1444</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__actions">
+        <span class="loc-card__link">Store details&nbsp;→</span>
+      </div>
+    </div></a>
+<a class="loc-card" href="/pages/location-ventura-ca"><div class="loc-card__img">
+      <img srcset="{{ 'v10-a5febc67ad8e-240.webp' | asset_url }} 240w, {{ 'v10-a5febc67ad8e-480.webp' | asset_url }} 480w, {{ 'v10-a5febc67ad8e.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-a5febc67ad8e.webp' | asset_url }}" alt="American Tire Stores Ventura, CA storefront" loading="lazy"></div><div class="loc-card__body">
+      <div class="loc-card__city">Ventura</div>
+      <div class="loc-card__addr">3059 E Main St, Ventura, CA 93003</div>
+      <div class="loc-card__ph">(805) 826-1788</div>
+      <div class="loc-card__hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
+      <div class="loc-card__actions">
+        <span class="loc-card__link">Store details&nbsp;→</span>
+      </div>
+    </div></a>
+<div class="loc-card loc-card--soon"><div class="loc-card__img">
+      <img srcset="{{ 'v10-b54e7b9e6a49-240.webp' | asset_url }} 240w, {{ 'v10-b54e7b9e6a49-480.webp' | asset_url }} 480w, {{ 'v10-b54e7b9e6a49.webp' | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 274px" width="760" height="428" src="{{ 'v10-b54e7b9e6a49.webp' | asset_url }}" alt="American Tire Stores Signal Hill - opening soon" loading="lazy"></div><div class="loc-card__body">
       <div class="loc-card__city">Signal Hill</div>
       <div class="loc-card__addr">Signal Hill, CA</div>
       <div class="loc-card__actions">
@@ -526,155 +141,93 @@ footer .fcols>div{min-width:0}
     </div></div>
     </div>
   </div>
-
-  <div class="region">
-    <h3 class="region-name">Ventura County <span class="region-count">2 stores</span></h3>
-    <p class="region-desc">Serving Ventura, Oxnard, Camarillo, Thousand Oaks, and the 101 corridor with 2 convenient tire and auto-service locations.</p>
-    <div class="region-grid">
-<a class="loc-card" href="/pages/location-ventura-ca"><div class="loc-card__img"><!-- Source: American_Tire_Stores_-_Venture.jpg -->
-      <img src="{{ 'netlify-locations-11-cdcc940270ee642e.jpg' | asset_url }}" alt="American Tire Stores Ventura, CA storefront" loading="lazy"></div><div class="loc-card__body">
-      <div class="loc-card__city">Ventura</div>
-      <div class="loc-card__addr">3059 E Main St, Ventura, CA 93003</div>
-      <div class="loc-card__ph"><span>&#9742;</span> (805) 826-1788</div>
-      <div class="loc-card__hrs">&#128339; Mon–Fri 8am–6pm · Sat 8am–5pm</div>
-      <div class="loc-card__actions">
-        <span class="loc-card__link">Store details →</span>
-      </div>
-    </div></a><a class="loc-card" href="/pages/location-thousand-oaks-ca"><div class="loc-card__img"><!-- Source: American_Tire_Stores_-_Thousand_Oaks.jpg -->
-      <img src="{{ 'netlify-locations-12-6e4031c59d65386a.jpg' | asset_url }}" alt="American Tire Stores Thousand Oaks, CA storefront" loading="lazy"></div><div class="loc-card__body">
-      <div class="loc-card__city">Thousand Oaks</div>
-      <div class="loc-card__addr">621 E Thousand Oaks Blvd, Thousand Oaks, CA 91360</div>
-      <div class="loc-card__ph"><span>&#9742;</span> (805) 379-1910</div>
-      <div class="loc-card__hrs">&#128339; Mon–Fri 8am–6pm · Sat 8am–5pm</div>
-      <div class="loc-card__actions">
-        <span class="loc-card__link">Store details →</span>
-      </div>
-    </div></a>
-    </div>
-  </div>
-
-  <div class="region">
-    <h3 class="region-name">Orange County <span class="region-count">1 store</span></h3>
-    <p class="region-desc">Tire and auto service on Harbor Blvd in Costa Mesa, serving Newport Beach, Huntington Beach, Fountain Valley, Santa Ana, Irvine, and Orange.</p>
-    <div class="region-grid">
-<a class="loc-card" href="/pages/location-costa-mesa-ca"><div class="loc-card__img"><!-- Source: American Tire Stores - Costa Mesa.jpg (client-supplied 16 Sep 2026) -->
-      <img src="{{ 'netlify-locations-13-eafa51160dc4abe4.jpg' | asset_url }}" alt="American Tire Stores Costa Mesa, CA storefront" loading="lazy"></div><div class="loc-card__body">
-      <div class="loc-card__city">Costa Mesa</div>
-      <div class="loc-card__addr">2049 Harbor Blvd, Costa Mesa, CA 92627</div>
-      <div class="loc-card__ph"><span>&#9742;</span> (949) 802-6419</div>
-      <div class="loc-card__hrs">&#128339; Mon–Fri 8am–6pm · Sat 8am–5pm</div>
-      <div class="loc-card__actions">
-        <span class="loc-card__link">Store details →</span>
-      </div>
-    </div></a>
-    </div>
-  </div>
-
-  <div class="region">
-    <h3 class="region-name">Coachella Valley <span class="region-count">1 store</span></h3>
-    <p class="region-desc">Desert-area tire and auto service for Cathedral City, Palm Springs, Palm Desert, and the greater Coachella Valley.</p>
-    <div class="region-grid">
-<a class="loc-card" href="/pages/location-cathedral-city-ca"><div class="loc-card__img"><!-- Source: American_Tire_Stores_-_Cathedral_City.jpg -->
-      <img src="{{ 'netlify-locations-14-cb2ff932283299c3.jpg' | asset_url }}" alt="American Tire Stores Cathedral City, CA storefront" loading="lazy"></div><div class="loc-card__body">
-      <div class="loc-card__city">Cathedral City</div>
-      <div class="loc-card__addr">68406 E Palm Canyon Dr, Cathedral City, CA 92234</div>
-      <div class="loc-card__ph"><span>&#9742;</span> (760) 469-9510</div>
-      <div class="loc-card__hrs">&#128339; Mon–Fri 8am–6pm · Sat 8am–5pm</div>
-      <div class="loc-card__actions">
-        <span class="loc-card__link">Store details →</span>
-      </div>
-    </div></a>
-    </div>
-  </div>
-
 </div></section>
-
-<!-- WHAT YOU CAN GET -->
-<!-- Source: ATS_Store_Front-_Background_Image.jpg | Alt: American Tire Stores service bay, Southern California -->
-<section class="block alt" style="position:relative;background:linear-gradient(rgba(244,246,250,.91),rgba(244,246,250,.93)),url({{ 'netlify-locations-15-58ebe62bc8049032.jpg' | asset_url }}) center/cover"><div class="wrap">
+<section class="block alt incl-photo-bg" id="loc-under-one-roof" style="position:relative"><div class="wrap">
   <div class="sec-head">
     <div class="sec-eye">Tires, wheels &amp; service</div>
     <h2>Everything Under One Roof</h2>
-    <p>Every American Tire Stores location is a full-service shop — not just tires. Here is what you can get done at any of our 9 stores.</p>
+    <p>Every American Tire Stores location is a full-service shop — not just tires. Here is what you can get done at any of our 10 stores.</p>
   </div>
   <div class="what-grid">
     <div class="what-card">
-      <div class="what-ic shop"><img src="{{ 'netlify-locations-16-6f2575a363c7bb8b.png' | asset_url }}" alt=""></div><h3>Tires &amp; Wheels</h3>
+      <div class="what-img"><img srcset="{{ 'v10-ef843d6d066d-480.webp' | asset_url }} 480w, {{ 'v10-ef843d6d066d.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 93vw, 370px" src="{{ 'v10-ef843d6d066d.webp' | asset_url }}" alt="A store associate helping a customer choose wheels on a tablet in the showroom" width="800" height="450" loading="lazy" decoding="async"></div><div class="what-body"><h3>Tires &amp; Wheels</h3>
       <p>100+ tire and wheel brands, matched to your vehicle. Shop by year/make/model or tire size, see local pricing, and get back on the road fast.</p>
-      <a href="/pages/tire-search" class="what-link">Shop tires →</a>
-    </div>
+      <a class="what-link" href="{{ tc_tires }}" data-tc="tires">Shop tires&nbsp;→</a>
+    </div></div>
     <div class="what-card">
-      <div class="what-ic book"><img src="{{ 'netlify-locations-17-6da66481a09929db.png' | asset_url }}" alt=""></div><h3>Auto Service</h3>
+      <div class="what-img"><img srcset="{{ 'v10-10a2f5efb1ca-480.webp' | asset_url }} 480w, {{ 'v10-10a2f5efb1ca.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 93vw, 370px" src="{{ 'v10-10a2f5efb1ca.webp' | asset_url }}" alt="Technician fitting an alignment sensor to the wheel, with live alignment readings on screen" width="800" height="450" loading="lazy" decoding="async"></div><div class="what-body"><h3>Auto Service</h3>
       <p>Oil changes, wheel alignment, brake repair, tire installation, TPMS, and battery service — plus 15+ free inspections at every location.</p>
-      <a href="/pages/services" class="what-link">See all services →</a>
-    </div>
+      <a href="/pages/services" class="what-link">See all services&nbsp;→</a>
+    </div></div>
     <div class="what-card">
-      <div class="what-ic fin"><img src="{{ 'netlify-locations-18-2671a72d07ab17a8.png' | asset_url }}" alt=""></div><h3>Financing &amp; Deals</h3>
+      <div class="what-img"><img srcset="{{ 'v10-335fd9bf7bdf-480.webp' | asset_url }} 480w, {{ 'v10-335fd9bf7bdf.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 93vw, 370px" src="{{ 'v10-335fd9bf7bdf.webp' | asset_url }}" alt="A service advisor going over options with a customer on a tablet in the service bay" width="800" height="450" loading="lazy" decoding="async"></div><div class="what-body"><h3>Financing &amp; Deals</h3>
       <p>$0-down financing with quick online approval, Buy 3 Get 1 Free on most tires, and rotating service specials. Never wait for payday.</p>
-      <a href="/pages/financing" class="what-link">Apply now →</a>
-    </div>
+      <a href="/pages/financing" class="what-link">Apply now&nbsp;→</a>
+    </div></div>
   </div>
 </div></section>
-
-
-<!-- HOW IT WORKS -->
 <section class="block"><div class="wrap">
   <div class="sec-head">
     <div class="sec-eye">How it works</div>
     <h2>From Search to Service in 3 Steps</h2>
   </div>
   <div class="steps-row steps-row--art">
-    <div class="step"><div class="step-img"><img src="{{ 'netlify-locations-19-ab316ab63bedf8b1.jpg' | asset_url }}" alt="An American Tire Stores storefront in Southern California" width="800" height="450" loading="lazy" decoding="async"><span class="step-num">1</span></div><h3>Choose your store</h3><p>Pick the location nearest you. Pricing, availability, and appointments are set to your store.</p></div>
-    <div class="step"><div class="step-img"><img src="{{ 'netlify-locations-20-4fb98e91a9112129.jpg' | asset_url }}" alt="A driver looking up tires for her vehicle on a phone" width="800" height="450" loading="lazy" decoding="async"><span class="step-num">2</span></div><h3>Enter your vehicle</h3><p>Add your year, make, and model (or tire size) so we show only tires, wheels, and packages that fit.</p></div>
-    <div class="step"><div class="step-img"><img src="{{ 'netlify-locations-21-76e7722b46f0868f.jpg' | asset_url }}" alt="A customer checking in with a service advisor at the counter" width="800" height="450" loading="lazy" decoding="async"><span class="step-num">3</span></div><h3>Shop or book</h3><p>Compare options with local pricing, or request a service appointment &mdash; the shop confirms your appointment, often quickly.</p></div>
+    <div class="step"><div class="step-img"><img srcset="{{ 'v10-856ebf86c87d-480.webp' | asset_url }} 480w, {{ 'v10-856ebf86c87d.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 345px" src="{{ 'v10-856ebf86c87d.webp' | asset_url }}" alt="Customer searching for tires on her phone outside the store" width="800" height="450" loading="lazy" decoding="async"><span class="step-num">1</span></div><h3>Choose your store</h3><p>Pick the location nearest you. Pricing, availability, and appointments are set to your store.</p></div>
+    <div class="step"><div class="step-img"><img srcset="{{ 'v10-c4fd3cd7e103-480.webp' | asset_url }} 480w, {{ 'v10-c4fd3cd7e103.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 345px" src="{{ 'v10-c4fd3cd7e103.webp' | asset_url }}" alt="Store associate comparing tire options with a customer on a tablet" width="800" height="450" loading="lazy" decoding="async"><span class="step-num">2</span></div><h3>Enter your vehicle</h3><p>Add your year, make, and model (or tire size) so we show only tires, wheels, and packages that fit.</p></div>
+    <div class="step"><div class="step-img"><img srcset="{{ 'v10-2994b7fcbf76-480.webp' | asset_url }} 480w, {{ 'v10-2994b7fcbf76.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 345px" src="{{ 'v10-2994b7fcbf76.webp' | asset_url }}" alt="Technician reviewing the order and out-the-door price with a customer on a tablet" width="800" height="450" loading="lazy" decoding="async"><span class="step-num">3</span></div><h3>Shop or book</h3><p>Compare options with local pricing, or request a service appointment &mdash; the shop confirms your appointment, often quickly.</p></div>
   </div>
   <div class="center" style="margin-top:28px">
-    <a class="btn btn-red" href="/pages/tire-search">Shop tires →</a>
-    <a class="btn btn-ghost" href="/pages/services" style="margin-left:12px">Book a service →</a>
+    <a class="btn btn-red" href="{{ tc_tires }}" data-tc="tires">Shop tires&nbsp;→</a>
+    <a class="btn btn-ghost" style="margin-left:12px" href="{{ tc_book }}" data-tc="book">Book a service&nbsp;→</a>
   </div>
 </div></section>
-
-<!-- WHY DRIVERS CHOOSE US -->
-<section class="block dark" style="background:linear-gradient(rgba(19,49,95,.90),rgba(12,30,58,.94)),url({{ 'netlify-locations-22-72c6973359decc41.jpg' | asset_url }}) center/cover">
+<section class="block dark why-ats" style="background:linear-gradient(rgba(12,30,58,.12),rgba(12,30,58,.42)),url({{ 'v10-1f32ff08d687.webp' | asset_url }}) center/cover no-repeat,#0c1e3a">
   <div class="wrap">
   <div class="sec-head">
     <div class="sec-eye">Why drivers choose us</div>
     <h2>25+ Years Serving Southern California</h2>
-    <p style="color:#b7c4dc">Nine neighborhood stores, certified technicians, and a promise: honest pricing, quality work, and warranties that mean something.</p>
+    <p style="color:#b7c4dc">Ten neighborhood stores, certified technicians, and a promise: honest pricing, quality work, and warranties that mean something.</p>
   </div>
   <div class="trust-strip">
-    <div class="ts-item"><span class="ts-num">9</span>Local stores</div>
+    <div class="ts-item"><span class="ts-num">10</span>Local stores</div>
     <div class="ts-item"><span class="ts-num">25+</span>Years in business</div>
     <div class="ts-item"><span class="ts-num">4.8★</span>Average rating</div>
     <div class="ts-item"><span class="ts-num">100+</span>Brands carried</div>
   </div>
-  <div class="guarantees">
-    <div class="guar"><div class="gi"><img src="{{ 'netlify-locations-23-153ad892e701d483.png' | asset_url }}" alt="" width="46" height="46"></div><h4>Nationwide warranty</h4><p>Coverage that travels with you, wherever you drive.</p></div>
-    <div class="guar"><div class="gi"><img src="{{ 'netlify-locations-24-318cc0fdc2bcc836.png' | asset_url }}" alt="" width="46" height="46"></div><h4>Certified technicians</h4><p>Trained pros handling every install and service.</p></div>
-    <div class="guar"><div class="gi"><img src="{{ 'netlify-locations-25-0b25095e7ac99fc6.png' | asset_url }}" alt="" width="46" height="46"></div><h4>Road hazard protection</h4><p>Optional coverage against the pothole you didn't see.</p></div>
-    <div class="guar"><div class="gi"><img src="{{ 'netlify-locations-26-e3e6b4447580733f.png' | asset_url }}" alt="" width="46" height="46"></div><h4>Fair, upfront pricing</h4><p>Out-the-door pricing before you commit. No surprises.</p></div>
-  </div>
+  <div class="usp-cards"><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-60bb3a748b46-480.webp' | asset_url }} 480w, {{ 'v10-60bb3a748b46.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-60bb3a748b46.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Nationwide warranty</h3><p>Coverage that travels with you, wherever you drive.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-c9c8e77eaa9b-480.webp' | asset_url }} 480w, {{ 'v10-c9c8e77eaa9b.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-c9c8e77eaa9b.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2l-6 6a1.8 1.8 0 0 0 2.5 2.5l6-6a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.3-.3-.3-2.3z"/><path d="M4 4l5 5M3.5 6.5l3-3"/></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Certified technicians</h3><p>Trained pros handling every install and service.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-06e2a15471b1-480.webp' | asset_url }} 480w, {{ 'v10-06e2a15471b1.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-06e2a15471b1.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="13.5" r="7"/><circle cx="10" cy="13.5" r="2.8"/><path d="M17.5 2.5l4 1.6v3.2c0 2.3-1.6 4.2-4 5.1-2.4-.9-4-2.8-4-5.1V4.1z"/></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Road hazard protection</h3><p>Optional coverage against the pothole you didn't see.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-4e086362cf6a-480.webp' | asset_url }} 480w, {{ 'v10-4e086362cf6a.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-4e086362cf6a.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M14.4 8.6h-3a1.4 1.4 0 0 0 0 2.8h1.2a1.4 1.4 0 0 1 0 2.8H9.6M12 7.2v1.4M12 14.2v1.4"/></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Fair, upfront pricing</h3><p>Out-the-door pricing before you commit. No surprises.</p></div></div></div></div>
 </div></section>
-
-
-<!-- BRANDS -->
-{% render 'ats-location-brand-directory' %}
-
-
-<!-- EVERY VISIT INCLUDES -->
-<!-- Source: Waiting_Area_-_Photos.jpg | Alt: American Tire Stores waiting area -->
-<section class="block alt" style="position:relative;background:linear-gradient(rgba(244,246,250,.91),rgba(244,246,250,.93)),url({{ 'netlify-locations-27-3f48a012b62adfa2.jpg' | asset_url }}) center/cover"><div class="wrap">
+<section class="block alt"><div class="wrap">
+  <div class="sec-head">
+    <div class="sec-eye">Brands we carry</div>
+    <h2>100+ Tire &amp; Wheel Brands at Every Store</h2>
+    <p>From premium to budget-friendly — all with fitment checked for your vehicle before you buy.</p>
+  </div>
+  <div class="brand-rail-wrap">
+    <button class="brail-nav prev" id="brandPrev" type="button" aria-label="Previous brands">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="brand-rail" id="brandRail" role="list" tabindex="0"
+         aria-label="Tire and wheel brands — scroll for more">
+{% render 'ats-v10-brand-rail' %}
+</div>
+    <button class="brail-nav next" id="brandNext" type="button" aria-label="More brands">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="brand-dots" id="brandDots" role="group" aria-label="Brand pages"></div>
+  <div class="brand-dots" id="brandDots" role="group" aria-label="Brand pages"></div>
+  <div class="center" style="margin-top:24px"><a class="pill red" href="/pages/tire-search">View all tire brands</a> <a class="pill outline" href="/pages/wheel-brands" style="margin-left:10px">View all wheel brands</a></div>
+</div></section>
+<section class="block alt" style="position:relative;background:linear-gradient(rgba(244,246,250,.91),rgba(244,246,250,.93)),url({{ 'v10-cd8410039458.webp' | asset_url }}) center/cover"><div class="wrap">
   <div class="sec-head">
     <div class="sec-eye">Every visit includes</div>
     <h2>What to Expect at Any Location</h2>
   </div>
   <div class="usp-grid">
-    <div class="usp"><span class="ico"><img src="{{ 'netlify-locations-28-97bd9c1ef759b114.png' | asset_url }}" alt=""></span><div><h4>Certified technicians</h4><p>ASE-certified pros at every location handle everything from oil changes to brakes and alignment.</p></div></div>
-    <div class="usp"><span class="ico"><img src="{{ 'netlify-locations-29-e3ab8971f32b1b08.png' | asset_url }}" alt=""></span><div><h4>Upfront, no-surprise pricing</h4><p>You approve an upfront quote before any work begins &mdash; what's needed now vs. what can wait.</p></div></div>
-    <div class="usp"><span class="ico"><img src="{{ 'netlify-locations-30-8be407e4bd1143e3.png' | asset_url }}" alt=""></span><div><h4>Nationwide warranty</h4><p>Qualifying work is backed by a warranty that travels with you, honored at locations across the country.</p></div></div>
-    <div class="usp"><span class="ico"><img src="{{ 'netlify-locations-31-d8aca53d5347ac98.png' | asset_url }}" alt=""></span><div><h4>Road hazard protection</h4><p>Optional coverage repairs or replaces tires damaged by potholes, nails, and road debris &mdash; so a flat doesn't cost you a new tire.</p></div></div>
-    <div class="usp"><span class="ico"><img src="{{ 'netlify-locations-32-aa2eac0712dc90be.png' | asset_url }}" alt=""></span><div><h4>Easy online booking</h4><p>Request a service and your preferred time online &mdash; the shop confirms your appointment. Walk-ins welcome, too.</p></div></div>
-    <div class="usp"><span class="ico"><img src="{{ 'netlify-locations-33-ae5b2ecec272adf0.png' | asset_url }}" alt=""></span><div><h4>Tires bought elsewhere? No problem</h4><p>Bring your own tires and we'll mount, balance, torque to spec, and reset your TPMS.</p></div></div>
+    <div class="usp"><span class="ico"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-b5e748584852.webp' | asset_url }}" alt=""></span><div><h3>Certified technicians</h3><p>ASE-certified pros at every location handle everything from oil changes to brakes and alignment.</p></div></div>
+    <div class="usp"><span class="ico"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-1f4183315b2f.webp' | asset_url }}" alt=""></span><div><h3>Upfront, no-surprise pricing</h3><p>You approve an upfront quote before any work begins &mdash; what's needed now vs. what can wait.</p></div></div>
+    <div class="usp"><span class="ico"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-a15ba94e9e64.webp' | asset_url }}" alt=""></span><div><h3>Nationwide warranty</h3><p>Qualifying work is backed by a warranty that travels with you, honored at locations across the country.</p></div></div>
+    <div class="usp"><span class="ico"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-6de65ce7e719.webp' | asset_url }}" alt=""></span><div><h3>Road hazard protection</h3><p>Optional coverage repairs or replaces tires damaged by potholes, nails, and road debris &mdash; so a flat doesn't cost you a new tire.</p></div></div>
+    <div class="usp"><span class="ico"><img loading="lazy" decoding="async" width="68" height="68" src="{{ 'v10-d1c08c9cd9e2.webp' | asset_url }}" alt=""></span><div><h3>Easy online booking</h3><p>Request a service and your preferred time online &mdash; the shop confirms your appointment. Walk-ins welcome, too.</p></div></div>
+    <div class="usp"><span class="ico"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-5d6505abb098.webp' | asset_url }}" alt=""></span><div><h3>Tires bought elsewhere? No problem</h3><p>Bring your own tires and we'll mount, balance, torque to spec, and reset your TPMS.</p></div></div>
   </div>
   <div class="expect-strip">
     <span>&#9749; Coffee</span>
@@ -690,138 +243,74 @@ footer .fcols>div{min-width:0}
   </div>
   <p style="text-align:center;font-size:12px;color:var(--slate);margin-top:14px">Amenities may vary by location.</p>
 </div></section>
-
-
-<!-- CURRENT OFFERS -->
 <section class="block"><div class="wrap">
   <div class="sec-head">
     <div class="sec-eye">Offers</div>
     <h2>Current Deals at All Locations</h2>
   </div>
   <div class="offers-row">
-    <div class="offer-card offer-card--photo feat" style="background-image:url({{ 'netlify-locations-34-c39c699f3b7289b7.jpg' | asset_url }})"><span class="offer-tag">Limited time</span><h3>Buy 3,<br>Get 1 Free</h3><p>On most tires, most brands. Installation &amp; tire protection plan required.</p><a class="offer-cta" href="/pages/tire-search#wh-widget">Shop eligible tires &rarr;</a></div>
-    <div class="offer-card offer-card--photo" style="background-image:url({{ 'netlify-locations-35-96a0e9a323bddd0c.jpg' | asset_url }})"><span class="offer-tag">Seasonal</span><h3>Service Specials</h3><p>Rotating savings on oil changes, wheel alignments, and brake service &mdash; refreshed regularly.</p><a class="offer-cta" href="/pages/coupons">See coupons &rarr;</a></div>
-    <div class="offer-card offer-card--photo" style="background-image:url({{ 'netlify-locations-36-a63e11ad839c45c2.jpg' | asset_url }})"><span class="offer-tag">Every day</span><h3>Manufacturer Rebates</h3><p>Mail-in and instant rebates from the brands you know, updated as they change.</p><a class="offer-cta" href="/pages/promotions">See rebates &rarr;</a></div>
+    <div class="offer-card offer-card--photo feat" style="background-image:url({{ 'v10-83d17130ebe6.webp' | asset_url }})"><span class="offer-tag">Limited time</span><h3>Buy 3,<br>Get 1 Free</h3><p>On most tires, most brands. Installation &amp; tire protection plan required.</p><a class="offer-cta" href="{{ tc_tires }}" data-tc="tires">Shop eligible tires&nbsp;&rarr;</a></div>
+    <div class="offer-card offer-card--photo" style="background-image:url({{ 'v10-333eb6a387c0.webp' | asset_url }})"><span class="offer-tag">Seasonal</span><h3>Service Specials</h3><p>Rotating savings on oil changes, wheel alignments, and brake service &mdash; refreshed regularly.</p><a class="offer-cta" href="/pages/coupons">See coupons&nbsp;&rarr;</a></div>
+    <div class="offer-card offer-card--photo" style="background-image:url({{ 'v10-2d21019b16e7.webp' | asset_url }})"><span class="offer-tag">Every day</span><h3>Manufacturer Rebates</h3><p>Mail-in and instant rebates from the brands you know, updated as they change.</p><a class="offer-cta" href="/pages/promotions">See rebates&nbsp;&rarr;</a></div>
   </div>
-  <div class="fin-banner" style="background:linear-gradient(rgba(19,49,95,.90),rgba(12,30,58,.94)),url({{ 'netlify-locations-22-72c6973359decc41.jpg' | asset_url }}) center/cover">
+  <div class="fin-banner" style="background:linear-gradient(rgba(19,49,95,.90),rgba(12,30,58,.94)),url({{ 'v10-dc07f98a5291.webp' | asset_url }}) center/cover">
     <div class="fin-banner__l">
       <div class="fe">&#128179; Financing</div>
       <h3>Get Rolling for $0 Down</h3>
-      <p>Flexible, quick-approval financing means new tires, brakes, or service never have to wait for payday. Apply online in minutes and use it at any of our 9 Southern California stores.</p>
+      <p>Flexible, quick-approval financing means new tires, brakes, or service never have to wait for payday. Apply online in minutes and use it at any of our 10 Southern California stores.</p>
     </div>
-    <a class="btn btn-white" href="/pages/financing">Apply in minutes &rarr;</a>
+    <a class="btn btn-white" href="/pages/financing">Apply in minutes&nbsp;&rarr;</a>
   </div>
 </div></section>
-
-
-<!-- REVIEWS -->
-<!-- Source: CUSTOMER_-_STORE-INTERIOR.jpg | Alt: American Tire Stores showroom interior -->
-<section class="block alt" style="position:relative;background:linear-gradient(rgba(244,246,250,.91),rgba(244,246,250,.93)),url({{ 'netlify-locations-38-4f849650ebd22b6f.jpg' | asset_url }}) center/cover"><div class="wrap">
+<section class="block alt" style="position:relative;background:linear-gradient(rgba(244,246,250,.91),rgba(244,246,250,.93)),url({{ 'v10-31ac7cfcdd60.webp' | asset_url }}) center/cover"><div class="wrap">
   <div class="sec-head">
     <div class="sec-eye">What drivers say</div>
     <h2>Rated 4.8 Across Southern California</h2>
   </div>
-  <div class="grev-bar">
-    <div class="grev-left">
-      <span class="grev-num">4.8</span>
-      <span class="grev-stars">★★★★★</span>
-      <span class="grev-count">Across all 9 locations</span>
-    </div>
-    <a class="grev-link" href="https://www.google.com/maps/search/American+Tire+Stores" target="_blank" rel="noopener">Read reviews on Google</a>
-  </div>
-  <div class="grev-grid">
-    <div class="grev"><div class="grev-top"><span class="grev-av">S</span><div><b>Sarah M.</b><span class="grev-meta">★★★★★ · Ventura</span></div></div><p>Had what I needed in stock, installed same afternoon. Fair price, no upsell.</p></div>
-    <div class="grev"><div class="grev-top"><span class="grev-av">J</span><div><b>James K.</b><span class="grev-meta">★★★★★ · Glendale</span></div></div><p>Best tire shop in Glendale. Quick alignment and honest about what I actually needed.</p></div>
-    <div class="grev"><div class="grev-top"><span class="grev-av">R</span><div><b>Rachel W.</b><span class="grev-meta">★★★★★ · Bellflower</span></div></div><p>Financing made it easy. New tires for my minivan and didn't have to wait for payday.</p></div>
-    <div class="grev"><div class="grev-top"><span class="grev-av">M</span><div><b>María G.</b><span class="grev-meta">★★★★★ · Ventura</span></div></div><p>Atención en español. Profesionales y precio justo.</p></div>
-    <div class="grev"><div class="grev-top"><span class="grev-av">T</span><div><b>Tony L.</b><span class="grev-meta">★★★★ · Cathedral City</span></div></div><p>Only tire shop in the desert I trust. Straight talk, fair prices.</p></div>
-    <div class="grev"><div class="grev-top"><span class="grev-av">K</span><div><b>Kevin D.</b><span class="grev-meta">★★★★★ · Thousand Oaks</span></div></div><p>Third time back. TPMS sensor replaced fast, no appointment needed.</p></div>
-  </div>
+  <div class="rv-summary"><div class="rv-score"><span class="rv-big">4.8</span><span class="rv-stars-lg" role="img" aria-label="4.8 out of 5 stars">★★★★★</span><span class="rv-across">Across all 10 locations</span></div><a class="rv-google" href="https://www.google.com/maps/search/American+Tire+Stores" target="_blank" rel="noopener">Read reviews on Google<span class="sr-only"> (opens in a new tab)</span></a></div>{% if settings.show_reviews %}
+<div class="rv-grid"><div class="rv-card"><div class="rv-head"><span class="rv-av" aria-hidden="true">S</span><div><div class="rv-name">Sarah M.</div><div class="rv-meta"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Ventura</div></div></div><p>Had what I needed in stock, installed same afternoon. Fair price, no upsell.</p></div><div class="rv-card"><div class="rv-head"><span class="rv-av" aria-hidden="true">J</span><div><div class="rv-name">James K.</div><div class="rv-meta"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Glendale</div></div></div><p>Best tire shop in Glendale. Quick alignment and honest about what I actually needed.</p></div><div class="rv-card"><div class="rv-head"><span class="rv-av" aria-hidden="true">R</span><div><div class="rv-name">Rachel W.</div><div class="rv-meta"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Bellflower</div></div></div><p>Financing made it easy. New tires for my minivan and didn't have to wait for payday.</p></div><div class="rv-card"><div class="rv-head"><span class="rv-av" aria-hidden="true">M</span><div><div class="rv-name">María G.</div><div class="rv-meta"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Ventura</div></div></div><p lang="es">Atención en español. Profesionales y precio justo.</p></div><div class="rv-card"><div class="rv-head"><span class="rv-av" aria-hidden="true">T</span><div><div class="rv-name">Tony L.</div><div class="rv-meta"><span class="rv-stars" role="img" aria-label="4 out of 5 stars">★★★★</span> · Cathedral City</div></div></div><p>Only tire shop in the desert I trust. Straight talk, fair prices.</p></div><div class="rv-card"><div class="rv-head"><span class="rv-av" aria-hidden="true">K</span><div><div class="rv-name">Kevin D.</div><div class="rv-meta"><span class="rv-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Thousand Oaks</div></div></div><p>Third time back. TPMS sensor replaced fast, no appointment needed.</p></div></div>
+{% endif %}
 </div></section>
-
-<!-- FAQ -->
 <section class="block"><div class="wrap">
   <div class="sec-head">
     <div class="sec-eye">Good to know</div>
     <h2>Frequently Asked Questions</h2>
   </div>
-  <div class="faq" id="faq"><details><summary>Which American Tire Stores location is closest to me?</summary><p>Use the location selector above or browse the ten store cards to find the nearest store and its contact details.</p></details><details><summary>Can I shop tires or book service at any location?</summary><p>Yes. Every listed location can help with tires, wheels, packages, and auto service. Choose a store for local availability and appointment options.</p></details><details><summary>Do all locations offer the same services?</summary><p>Core tire and auto services are available across the network. Contact your selected store if you need to confirm a specific service or product.</p></details><details><summary>Can I bring tires purchased elsewhere?</summary><p>Yes. Contact your preferred location to arrange mounting, balancing, and installation for tires you bring in.</p></details><details><summary>Do I need an appointment?</summary><p>Appointments are recommended for service, but stores may also accommodate walk-ins based on availability.</p></details></div>
+  <div class="faq" id="faq">
+<div class="qa" id="qa0"><button onclick="toggleFaq(0)"><span>Where is the nearest American Tire Stores location?</span><span class="ic">+</span></button><div class="a"><p>American Tire Stores has 10 locations across Southern California — Bellflower, Cathedral City, Costa Mesa, Downey, Glendale (two stores), Hollywood, Thousand Oaks, Valencia, and Ventura. Use the store finder above to find the location closest to you.</p></div></div>
+<div class="qa" id="qa1"><button onclick="toggleFaq(1)"><span>What are American Tire Stores' hours?</span><span class="ic">+</span></button><div class="a"><p>American Tire Stores locations are open Monday through Friday from 8am to 6pm and Saturday from 8am to 5pm. Stores are closed on Sundays.</p></div></div>
+<div class="qa" id="qa2"><button onclick="toggleFaq(2)"><span>Do I need an appointment for tire service?</span><span class="ic">+</span></button><div class="a"><p>No — walk-ins are welcome at every American Tire Stores location. Booking online guarantees your spot and typically means the shortest wait.</p></div></div>
+<div class="qa" id="qa3"><button onclick="toggleFaq(3)"><span>Do all American Tire Stores locations offer the same services?</span><span class="ic">+</span></button><div class="a"><p>Yes. Every location offers tire sales, wheel and package fitting, oil changes, wheel alignment, brake service, tire installation, TPMS service, and battery service, all performed by certified technicians.</p></div></div>
+<div class="qa" id="qa4"><button onclick="toggleFaq(4)"><span>Can I buy tires online and pick them up at a store?</span><span class="ic">+</span></button><div class="a"><p>Yes. Enter your vehicle and choose your nearest store to see live local pricing and in-stock availability — your tires will be ready when you arrive.</p></div></div>
+<div class="qa" id="qa5"><button onclick="toggleFaq(5)"><span>Does American Tire Stores offer financing?</span><span class="ic">+</span></button><div class="a"><p>Yes — every location offers $0-down financing with quick online approval, so you can get new tires or service without waiting for payday.</p></div></div>
+<div class="qa" id="qa6"><button onclick="toggleFaq(6)"><span>Can I get tires I bought elsewhere installed?</span><span class="ic">+</span></button><div class="a"><p>Absolutely. Book a tire installation appointment at any location and bring your tires — we will mount, balance, and reset your TPMS.</p></div></div>
+</div>
 </div></section>
-
-<!-- FINAL CTA -->
-<section class="final" style="background:linear-gradient(rgba(12,30,58,.82),rgba(12,30,58,.90)),url({{ 'netlify-locations-22-72c6973359decc41.jpg' | asset_url }}) center/cover">
+<section class="final">
   <div class="wrap">
     <h2>Ready to Find Your Nearest Store?</h2>
     <p>Choose your location for local pricing, in-stock availability, and certified service.</p>
     <a class="btn btn-red" href="#storePicker">Find my store &#8594;</a>
-    <a class="btn btn-ghost" style="border-color:#fff;color:#fff" href="/pages/services">Book a service &#8594;</a>
+    <a class="btn btn-ghost" style="border-color:#fff;color:#fff" href="{{ tc_book }}" data-tc="book">Book a service &#8594;</a>
   </div>
 </section>
-
-<!-- FOOTER -->
-<style>/* ===== locations page: step art, guarantees, offer backgrounds.
-   Appended at end of document on purpose - this page keeps its styles in the BODY. ===== */
-
-/* --- 3 steps: image-led cards (the arrows are gone; the art carries the sequence) --- */
-.steps-row--art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;
-  align-items:stretch;justify-content:initial;max-width:1080px;margin:0 auto}
-.steps-row--art .step{flex:initial;max-width:none;padding:0;text-align:left;
-  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
-  display:flex;flex-direction:column;
-  transition:transform .15s,box-shadow .15s,border-color .15s}
-.steps-row--art .step:hover{border-color:var(--brand);transform:translateY(-2px);
-  box-shadow:0 16px 34px -24px rgba(12,30,58,.5)}
-.steps-row--art .step-img{position:relative;display:block;aspect-ratio:16/9;
-  overflow:hidden;background:#0d2144}
-.steps-row--art .step-img img{width:100%;height:100%;object-fit:cover;display:block}
-.steps-row--art .step-num{position:absolute;left:14px;bottom:14px;margin:0;
-  width:40px;height:40px;box-shadow:0 6px 18px -6px rgba(0,0,0,.6)}
-.steps-row--art .step h3{margin:16px 18px 6px}
-.steps-row--art .step p{margin:0 18px 20px}
-@media(max-width:860px){.steps-row--art{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.steps-row--art{grid-template-columns:1fr;gap:16px}}
-
-/* --- guarantees: same component as the homepage --- */
-.guarantees{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
-.guar{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
-  border-radius:10px;padding:20px;text-align:center}
-.guar .gi{font-size:26px;margin-bottom:8px}
-.guar .gi img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto}
-.guar h4{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14.5px;
-  text-transform:uppercase;color:#fff}
-.guar p{font-size:12px;color:#b7c4dc;margin-top:5px;line-height:1.5}
-@media(max-width:980px){.guarantees{grid-template-columns:1fr 1fr;gap:24px}}
-@media(max-width:520px){.guarantees{grid-template-columns:1fr}}
-
-/* --- offer cards on photography: scrim first, then the existing text turns white --- */
-.offer-card--photo{background-size:cover;background-position:center;background-repeat:no-repeat;
-  border-color:rgba(255,255,255,.16);isolation:isolate}
-.offer-card--photo::before{content:"";position:absolute;inset:0;z-index:0;
-  background:linear-gradient(200deg,rgba(9,22,48,.38) 0%,rgba(9,22,48,.74) 42%,rgba(9,22,48,.92) 100%)}
-.offer-card--photo.feat::before{
-  background:linear-gradient(200deg,rgba(160,20,28,.46) 0%,rgba(140,16,22,.82) 42%,rgba(110,10,16,.95) 100%)}
-.offer-card--photo>*{position:relative;z-index:1}
-.offer-card--photo h3{color:#fff}
-.offer-card--photo p{color:#d7e0f0}
-.offer-card--photo .offer-tag{color:#ff8b7a}
-.offer-card--photo.feat p{color:#ffe1e2}
-.offer-card--photo.feat .offer-tag{color:#ffd7d9}
-.offer-card--photo:hover{border-color:rgba(255,255,255,.28)}</style>
-</div>
-
-<style>
-.hero-checks{justify-content:center}
-@media(min-width:1100px){.hero-checks{flex-wrap:nowrap}}
-#faq details{border-bottom:1px solid #dbe2ec;padding:18px 0}
-#faq summary{cursor:pointer;font-weight:700;list-style:none}
-#faq summary::after{content:'+';float:right;color:#ce192a}
-#faq details[open] summary::after{content:'−'}
-#faq p{padding-top:14px;line-height:1.6}
-@media(max-width:760px){.cta-row{display:flex;flex-direction:column;align-items:center;gap:16px}.cta-row .btn{margin:0;min-height:48px;max-width:100%;white-space:normal}}
-</style>
-<script>
-window.goStore=function(){const picker=document.getElementById('storePicker');if(picker&&/^\/pages\/location-[a-z-]+$/.test(picker.value))window.location.assign(picker.value);else if(picker)picker.focus();};
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"American Tire Stores Locations","description":"10 tire shop locations across Southern California","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"American Tire Stores — Bellflower","url":"https://www.americantirestores.com/pages/location-bellflower-ca"},{"@type":"ListItem","position":2,"name":"American Tire Stores — Cathedral City","url":"https://www.americantirestores.com/pages/location-cathedral-city-ca"},{"@type":"ListItem","position":3,"name":"American Tire Stores — Costa Mesa","url":"https://www.americantirestores.com/pages/location-costa-mesa-ca"},{"@type":"ListItem","position":4,"name":"American Tire Stores — Downey","url":"https://www.americantirestores.com/pages/location-downey-ca"},{"@type":"ListItem","position":5,"name":"American Tire Stores — Glendale","url":"https://www.americantirestores.com/pages/location-glendale-ca"},{"@type":"ListItem","position":6,"name":"American Tire Stores — Glendale 2","url":"https://www.americantirestores.com/pages/location-glendale-ii-ca"},{"@type":"ListItem","position":7,"name":"American Tire Stores — Hollywood","url":"https://www.americantirestores.com/pages/location-hollywood-ca"},{"@type":"ListItem","position":8,"name":"American Tire Stores — Thousand Oaks","url":"https://www.americantirestores.com/pages/location-thousand-oaks-ca"},{"@type":"ListItem","position":9,"name":"American Tire Stores — Valencia","url":"https://www.americantirestores.com/pages/location-valencia-ca"},{"@type":"ListItem","position":10,"name":"American Tire Stores — Ventura","url":"https://www.americantirestores.com/pages/location-ventura-ca"}]}</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Where is the nearest American Tire Stores location?","acceptedAnswer":{"@type":"Answer","text":"American Tire Stores has 10 locations across Southern California — Bellflower, Cathedral City, Costa Mesa, Downey, Glendale (two stores), Hollywood, Thousand Oaks, Valencia, and Ventura. Use the store finder above to find the location closest to you."}},
+    {"@type":"Question","name":"What are American Tire Stores' hours?","acceptedAnswer":{"@type":"Answer","text":"American Tire Stores locations are open Monday through Friday from 8am to 6pm and Saturday from 8am to 5pm. Stores are closed on Sundays."}},
+    {"@type":"Question","name":"Do I need an appointment for tire service?","acceptedAnswer":{"@type":"Answer","text":"No — walk-ins are welcome at every American Tire Stores location. Booking online guarantees your spot and typically means the shortest wait."}},
+    {"@type":"Question","name":"Do all American Tire Stores locations offer the same services?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every location offers tire sales, wheel and package fitting, oil changes, wheel alignment, brake service, tire installation, TPMS service, and battery service, all performed by certified technicians."}},
+    {"@type":"Question","name":"Can I buy tires online and pick them up at a store?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter your vehicle and choose your nearest store to see live local pricing and in-stock availability — your tires will be ready when you arrive."}},
+    {"@type":"Question","name":"Does American Tire Stores offer financing?","acceptedAnswer":{"@type":"Answer","text":"Yes — every location offers $0-down financing with quick online approval, so you can get new tires or service without waiting for payday."}},
+    {"@type":"Question","name":"Can I get tires I bought elsewhere installed?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. Book a tire installation appointment at any location and bring your tires — we will mount, balance, and reset your TPMS."}}
+  ]
+}
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://americantirestores.com/"}, {"@type": "ListItem", "position": 2, "name": "Locations", "item": "https://americantirestores.com/pages/locations"}]}</script>
 {% schema %}
-{ "name": "Netlify page port", "settings": [] }
+{ "name": "Locations", "settings": [] }
 {% endschema %}

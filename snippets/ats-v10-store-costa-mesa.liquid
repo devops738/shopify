@@ -1,0 +1,260 @@
+{%- comment -%} Copy that is specific to Costa Mesa. Rendered by sections/main-page-store.liquid. {%- endcomment -%}
+{%- case block -%}
+{%- when 1 -%}
+<div class="crumbs"><div class="wrap"><a href="/">Home</a> <span>&rsaquo;</span> <a href="/pages/locations">Locations</a> <span>&rsaquo;</span> <b>{{ store_name }}</b></div></div>
+<section class="loc-hero"><div class="wrap loc-hero__grid">
+<div class="loc-hero__main">
+<span class="eyebrow">Locations &middot; Los Angeles County</span>
+<h1>Tires &amp; Auto Service in {{ store_name }}, CA</h1>
+<p class="lead">American Tire Stores on Harbor Boulevard is {{ store_name }}'s local tire shop and auto service destination &mdash; tires, wheels, and full-service auto repair from certified technicians who know the 91, the 605, and the roads {{ store_name }} drivers use every day. Shop tires and wheels that fit your vehicle, or book a service appointment, with an upfront quote before any work begins.</p>
+<div class="nap">
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=2049%20Harbor%20Blvd%2C%20Costa%20Mesa%2C%20CA%2092627" target="_blank" rel="noopener"><span class="np-ic">&#128205;</span> {{ store_address }}</a>
+<span><span class="np-ic">&#128336;</span> Mon&ndash;Fri 8am&ndash;6pm &middot; Sat 8am&ndash;5pm &middot; Sun closed</span>
+</div>
+<div class="loc-cta">
+<a class="btn btn-red tc-btn" href="{{ tc_tires }}" data-tc="tires" data-tc-store="{{ store_slug }}">Shop tires &#8594;</a>
+<a class="btn btn-call" id="callBtn" href="tel:{{ store_tel }}" aria-label="Call {{ store_phone }}, Call the {{ store_name }} store at {{ store_phone }}">
+<span class="btn-call__ic" aria-hidden="true">&#9742;</span>Call {{ store_phone }}</a>
+<a class="btn btn-ghost tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-store="{{ store_slug }}">Book a service</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=2049%20Harbor%20Blvd%2C%20Costa%20Mesa%2C%20CA%2092627" class="btn btn-ghost" id="dirBtn" target="_blank" rel="noopener">Get directions</a>
+</div>
+</div>
+<aside class="store-card">
+<div class="store-card__img" style="overflow:hidden"><img srcset="{{ 'v10-73e3e14ca1b6-480.webp' | asset_url }} 480w, {{ 'v10-73e3e14ca1b6.webp' | asset_url }} 900w" sizes="(max-width:600px) 87vw, (max-width:1000px) 93vw, 471px" width="900" height="506" src="{{ 'v10-73e3e14ca1b6.webp' | asset_url }}" alt="American Tire Stores {{ store_name }} storefront on Harbor Boulevard" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div class="store-card__body">
+<div class="open-badge" id="openBadge"></div>
+<table class="hours">
+<tr data-d="1,2,3,4,5"><td>Mon&ndash;Fri</td><td>8:00am &ndash; 6:00pm</td></tr>
+<tr data-d="6"><td>Saturday</td><td>8:00am &ndash; 5:00pm</td></tr>
+<tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+</table>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=2049%20Harbor%20Blvd%2C%20Costa%20Mesa%2C%20CA%2092627" class="store-card__dir" id="dirBtn2" target="_blank" rel="noopener">&#128205; Get directions &#8594;</a>
+</div>
+</aside>
+</div></section>
+{%- when 2 -%}
+<p>The services this location offers, by certified technicians. Each links to its <b>{{ store_name }} service page</b> (the service × location cluster page).</p>
+{%- when 3 -%}
+<img src="{{ 'v10-2587684834ff.webp' | asset_url }}" alt="Wheel alignment being performed in the service bay at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 4 -%}
+<img src="{{ 'v10-7e281ffb467e.webp' | asset_url }}" alt="Brake inspection and pad replacement in progress at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 5 -%}
+<img src="{{ 'v10-35d742bfd6e4.webp' | asset_url }}" alt="Tire being mounted and balanced at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 6 -%}
+<img src="{{ 'v10-a10702cb1ecc.webp' | asset_url }}" alt="Tire pressure sensor being serviced at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 7 -%}
+<img src="{{ 'v10-fd4f1c83ee3e.webp' | asset_url }}" alt="Vehicle battery being tested and replaced at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 8 -%}
+<p>Beyond our core services, our certified {{ store_name }} technicians handle inspections, maintenance, and preventive care, including the shocks &amp; struts and air conditioning work called out on the store’s own listing. Free checks and inspections are marked below.</p>
+{%- when 9 -%}
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Heating &amp; Cooling System Check</span><span class="free-badge">Free</span></div>
+{%- when 10 -%}
+<h2>Tire &amp; wheel brands in {{ store_name }}</h2>
+<p>We carry 100+ tire and wheel brands across American Tire Stores &mdash; including Michelin, Goodyear, Bridgestone, Cooper, Firestone, and Pirelli &mdash; all with fitment checked for your exact vehicle before you buy.</p>
+{%- when 11 -%}
+<h2>Service {{ store_name }} Drivers Trust</h2>
+<p>Certified technicians have kept Southern California drivers on the road &mdash; including here in {{ store_name }}, where our team knows local routes like the 91, the 605, and Harbor Boulevard. Here's why {{ store_name }} customers keep coming back.</p>
+{%- when 12 -%}
+  {% if settings.show_reviews %}
+<div class="review" style="margin-top:34px">
+<div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+<p class="rq" style="color:#ffb199"></p>
+<div class="rw">&mdash; Verified customer &middot; {{ store_name }}</div>
+</div>
+{% endif %}
+{%- when 13 -%}
+<section class="block"><div class="wrap">
+<div class="sec-head sec-head--left"><div class="sec-eye">About this store</div><h2>Good to know before you visit</h2></div>
+<div class="facts">
+<div class="fact"><span class="fk">Appointments</span><span class="fv">Walk-ins welcome. Book online to lock in your preferred time &mdash; the shop confirms, usually the same day.</span></div>
+<div class="fact"><span class="fk">Payment</span><span class="fv">Visa, Mastercard, Amex, Discover &middot; Cash &middot; $0-down financing with quick online approval.</span></div>
+<div class="fact"><span class="fk">Languages</span><span class="fv">English, Spanish</span></div>
+<div class="fact"><span class="fk">Parking</span><span class="fv">On-site customer parking</span></div>
+</div>
+<div class="amenities-grid amenities-grid--merged">
+<div class="amenity"><span class="am-ic">&#9749;</span><span>Complimentary coffee</span></div>
+<div class="amenity"><span class="am-ic">&#128246;</span><span>Free Wi-Fi</span></div>
+<div class="amenity"><span class="am-ic">&#128186;</span><span>Comfortable waiting area</span></div>
+<div class="amenity"><span class="am-ic">&#128701;</span><span>Clean restrooms</span></div>
+</div>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="sec-head sec-head--left"><div class="sec-eye">Areas we serve</div><h2>Serving {{ store_name }} &amp; Nearby Communities</h2>
+<p>Conveniently located near Harbor Blvd and the {{ store_name }} (55) Freeway, our store proudly serves drivers from {{ store_name }}, Newport Beach, Huntington Beach, Fountain Valley, Santa Ana, Irvine, and Orange.</p></div>
+<div class="areas">
+<span class="area-chip">{{ store_name }}</span><span class="area-chip">Paramount</span><span class="area-chip">Lakewood</span><span class="area-chip">Cerritos</span><span class="area-chip">Downey</span><span class="area-chip">Norwalk</span><span class="area-chip">Compton</span>
+</div>
+</div></section>
+<section class="block" style="position:relative;background:linear-gradient(rgba(12,30,58,.80),rgba(12,30,58,.85)),url({{ 'v10-6dbce28e8371.webp' | asset_url }}) center/cover;color:#fff"><div class="wrap">
+<div class="sec-head sec-head--left"><div class="sec-eye" style="color:#ff5259">Getting here</div><h2 style="color:#fff">How to Find Us in {{ store_name }}</h2></div>
+<div class="getting-grid">
+<div class="getting-info">
+<div class="getting-addr" style="background:rgba(255,255,255,.85);border-radius:12px;padding:14px 18px">
+<span style="font-size:22px">&#128205;</span>
+<div>
+<b style="font-size:15px;color:#000">{{ store_address }}</b><br>
+<span style="font-size:13px;color:#466181">Near Flora Vista Street and E Harbor Avenue &middot; about 1.5 miles off Highway 91 (Artesia Freeway) &mdash; also easy via the 605 and 105</span>
+</div>
+</div>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=2049%20Harbor%20Blvd%2C%20Costa%20Mesa%2C%20CA%2092627" class="btn btn-red" id="dirBtn3" target="_blank" rel="noopener">Get directions &#8594;</a>
+</div>
+<div class="getting-map">
+<iframe src="https://maps.google.com/maps?q=33.6489377,-117.9195006&amp;z=16&amp;output=embed" title="Map showing American Tire Stores at {{ store_address }}" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div>
+</div>
+</div></section>
+{%- when 14 -%}
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Fast tire patch, fair price, and they explained exactly what was wrong before doing any work.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Alignment was done quickly and the technician showed me the before/after readout.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Needed a new battery on short notice &mdash; they had it in stock and had me back on the road same day.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Straightforward pricing, no upsell pressure. Would come back.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Friendly front-desk staff and a clean waiting area while I waited for my oil change.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;TPMS light diagnosed and fixed in one visit.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+{%- when 15 -%}
+<div class="qa" id="qa0"><button onclick="toggleFaq(0)"><span>Do I need an appointment at the {{ store_name }} store?</span><span class="ic">+</span></button><div class="a"><p>Walk-ins are welcome, but booking online guarantees your spot and the shortest wait. Request a preferred time and the shop confirms your appointment.</p></div></div>
+<div class="qa" id="qa1"><button onclick="toggleFaq(1)"><span>What are your {{ store_name }} hours?</span><span class="ic">+</span></button><div class="a"><p>Monday through Friday, 8:00am to 6:00pm; Saturday 8:00am to 5:00pm; closed Sunday. Holiday hours may vary.</p></div></div>
+<div class="qa" id="qa2"><button onclick="toggleFaq(2)"><span>Can you install tires I bought online?</span><span class="ic">+</span></button><div class="a"><p>Yes. Book a tire installation, bring your tires, and we'll mount, balance, torque to spec, and reset your TPMS &mdash; usually the same day.</p></div></div>
+<div class="qa" id="qa3"><button onclick="toggleFaq(3)"><span>Where are you located in {{ store_name }}?</span><span class="ic">+</span></button><div class="a"><p>We're at {{ store_address }}, near Flora Vista Street and about 1.5 miles off Highway 91. Use the directions link above for turn-by-turn navigation from wherever you are.</p></div></div>
+<div class="qa" id="qa4"><button onclick="toggleFaq(4)"><span>Do you offer financing?</span><span class="ic">+</span></button><div class="a"><p>Yes &mdash; flexible financing options are available, including promotional no-interest offers on qualifying purchases. Apply online in minutes and use it at this location.</p></div></div>
+<div class="qa" id="qa5"><button onclick="toggleFaq(5)"><span>What tire and wheel brands do you carry in {{ store_name }}?</span><span class="ic">+</span></button><div class="a"><p>We stock 100+ brands including Michelin, Goodyear, Bridgestone, Cooper, Firestone, and Pirelli, plus alloy and off-road wheels. Enter your vehicle to see what fits and is in stock at this store.</p></div></div>
+<div class="qa" id="qa6"><button onclick="toggleFaq(6)"><span>Do you take walk-ins, or do I need to book?</span><span class="ic">+</span></button><div class="a"><p>Both. Walk-ins are welcome, but booking online guarantees your spot and the shortest wait &mdash; and most appointments can be confirmed quickly.</p></div></div>
+<div class="qa" id="qa7"><button onclick="toggleFaq(7)"><span>Do you service trucks and larger vehicles?</span><span class="ic">+</span></button><div class="a"><p>Yes &mdash; we service most cars, trucks, SUVs, and vans. Add your vehicle when you shop or book so we can confirm the right tires, wheels, and fitment.</p></div></div>
+<div class="qa" id="qa8"><button onclick="toggleFaq(8)"><span>Can I change or cancel my appointment?</span><span class="ic">+</span></button><div class="a"><p>Yes. Because appointments are requested and then confirmed by the store, just call us at {{ store_phone }} and we'll reschedule to a time that works.</p></div></div>
+<div class="qa" id="qa9"><button onclick="toggleFaq(9)"><span>Where can I find a tire shop near {{ store_name }}, CA?</span><span class="ic">+</span></button><div class="a"><p>American Tire Stores on Harbor Boulevard serves {{ store_name }} and nearby Paramount, Lakewood, Cerritos, Downey, Norwalk, and Compton. Shop tires by vehicle to see local pricing and same-day availability.</p></div></div>
+<div class="qa" id="qa10"><button onclick="toggleFaq(10)"><span>How much does a wheel alignment or brake repair cost in {{ store_name }}?</span><span class="ic">+</span></button><div class="a"><p>Pricing depends on your vehicle. Shop tires by vehicle for a real, out-the-door price at this {{ store_name }} store &mdash; no phone call required.</p></div></div>
+{%- when 16 -%}
+  "@id": "https://americantirestores.com/pages/location-costa-mesa-ca#store",
+  "name": "American Tire Stores — {{ store_name }}",
+  "url": "https://americantirestores.com/pages/location-costa-mesa-ca",
+  "image": "https:{{ 'og-location-costa-mesa-ca.jpg' | asset_url }}",
+  "telephone": "+1-949-802-6419",
+{%- when 17 -%}
+    "streetAddress": "2049 Harbor Blvd",
+    "addressLocality": "{{ store_name }}",
+    "addressRegion": "CA",
+    "postalCode": "92627",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 33.6489377,
+    "longitude": -117.9195006
+  },
+  "hasMap": "https://www.google.com/maps/dir/?api=1&destination=2049%20Harbor%20Blvd%2C%20Costa%20Mesa%2C%20CA%2092627",
+{%- when 18 -%}
+      "name": "{{ store_name }}"
+    },
+    {
+      "@type": "City",
+      "name": "Paramount"
+    },
+    {
+      "@type": "City",
+      "name": "Lakewood"
+    },
+    {
+      "@type": "City",
+      "name": "Cerritos"
+    },
+    {
+      "@type": "City",
+      "name": "Downey"
+    },
+    {
+      "@type": "City",
+      "name": "Norwalk"
+    },
+    {
+      "@type": "City",
+      "name": "Compton"
+{%- when 19 -%}
+      "name": "Do I need an appointment at the {{ store_name }} store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Walk-ins are welcome, but booking online guarantees your spot and the shortest wait. Request a preferred time and the shop confirms your appointment."
+{%- when 20 -%}
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you install tires I bought online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Book a tire installation, bring your tires, and we'll mount, balance, torque to spec, and reset your TPMS — usually the same day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are you located in {{ store_name }}?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We're at {{ store_address }}, near Flora Vista Street and about 1.5 miles off Highway 91. Use the directions link above for turn-by-turn navigation from wherever you are."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer financing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — flexible financing options are available, including promotional no-interest offers on qualifying purchases. Apply online in minutes and use it at this location."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What tire and wheel brands do you carry in {{ store_name }}?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We stock 100+ brands including Michelin, Goodyear, Bridgestone, Cooper, Firestone, and Pirelli, plus alloy and off-road wheels. Enter your vehicle to see what fits and is in stock at this store."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you take walk-ins, or do I need to book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. Walk-ins are welcome, but booking online guarantees your spot and the shortest wait — and most appointments can be confirmed quickly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you service trucks and larger vehicles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — we service most cars, trucks, SUVs, and vans. Add your vehicle when you shop or book so we can confirm the right tires, wheels, and fitment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change or cancel my appointment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Because appointments are requested and then confirmed by the store, just call us at {{ store_phone }} and we'll reschedule to a time that works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I find a tire shop near {{ store_name }}, CA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "American Tire Stores on Harbor Boulevard serves {{ store_name }} and nearby Paramount, Lakewood, Cerritos, Downey, Norwalk, and Compton. Shop tires by vehicle to see local pricing and same-day availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a wheel alignment or brake repair cost in {{ store_name }}?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pricing depends on your vehicle. Shop tires by vehicle for a real, out-the-door price at this {{ store_name }} store — no phone call required."
+{%- when 21 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://americantirestores.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Locations", "item": "https://americantirestores.com/pages/locations" },
+    { "@type": "ListItem", "position": 3, "name": "{{ store_name }}", "item": "https://americantirestores.com/pages/location-costa-mesa-ca" }
+  ]
+}
+</script>
+{%- endcase -%}

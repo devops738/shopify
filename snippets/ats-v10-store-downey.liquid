@@ -1,0 +1,227 @@
+{%- comment -%} Copy that is specific to Downey. Rendered by sections/main-page-store.liquid. {%- endcomment -%}
+{%- case block -%}
+{%- when 1 -%}
+<div class="crumbs"><div class="wrap"><a href="/">Home</a> <span>&rsaquo;</span> <a href="/pages/locations">Locations</a> <span>&rsaquo;</span> <b>{{ store_name }}</b></div></div>
+<section class="loc-hero"><div class="wrap loc-hero__grid">
+<div class="loc-hero__main">
+<span class="eyebrow">Locations &middot; Los Angeles County</span>
+<h1>Tires &amp; Auto Service in {{ store_name }}, CA</h1>
+<p class="lead">American Tire Stores in {{ store_name }} provides tires, wheels, and automotive services for drivers throughout {{ store_name }} and nearby communities. Shop tires and wheels that fit your vehicle, or book a service appointment, with an upfront quote before any work begins.</p>
+<div class="nap">
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=12300%20Lakewood%20Blvd%2C%20Downey%2C%20CA%2090242" target="_blank" rel="noopener"><span class="np-ic">&#128205;</span> {{ store_address }}</a>
+<span><span class="np-ic">&#128336;</span> Mon&ndash;Fri 8am&ndash;6pm &middot; Sat 8am&ndash;5pm &middot; Sun closed</span>
+</div>
+<div class="loc-cta">
+<a class="btn btn-red tc-btn" href="{{ tc_tires }}" data-tc="tires" data-tc-store="{{ store_slug }}">Shop tires &#8594;</a>
+<a class="btn btn-call" id="callBtn" href="tel:{{ store_tel }}" aria-label="Call {{ store_phone }}, Call the {{ store_name }} store at {{ store_phone }}">
+<span class="btn-call__ic" aria-hidden="true">&#9742;</span>Call {{ store_phone }}</a>
+<a class="btn btn-ghost tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-store="{{ store_slug }}">Book a service</a>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=12300%20Lakewood%20Blvd%2C%20Downey%2C%20CA%2090242" class="btn btn-ghost" id="dirBtn" target="_blank" rel="noopener">Get directions</a>
+</div>
+</div>
+<aside class="store-card">
+<div class="store-card__img" style="overflow:hidden"><img srcset="{{ 'v10-13a2eb591138-480.webp' | asset_url }} 480w, {{ 'v10-13a2eb591138-960.webp' | asset_url }} 960w, {{ 'v10-13a2eb591138.webp' | asset_url }} 1280w" sizes="(max-width:600px) 87vw, (max-width:1000px) 93vw, 471px" width="1280" height="720" src="{{ 'v10-13a2eb591138.webp' | asset_url }}" alt="American Tire Stores {{ store_name }} storefront on Lakewood Boulevard" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div class="store-card__body">
+<div class="open-badge" id="openBadge"></div>
+<table class="hours">
+<tr data-d="1,2,3,4,5"><td>Mon&ndash;Fri</td><td>8:00am &ndash; 6:00pm</td></tr>
+<tr data-d="6"><td>Saturday</td><td>8:00am &ndash; 5:00pm</td></tr>
+<tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+</table>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=12300%20Lakewood%20Blvd%2C%20Downey%2C%20CA%2090242" class="store-card__dir" id="dirBtn2" target="_blank" rel="noopener">&#128205; Get directions &#8594;</a>
+</div>
+</aside>
+</div></section>
+{%- when 2 -%}
+<p>The services this location offers, by certified technicians. Each links to its <b>{{ store_name }} service page</b> (the service × location cluster page).</p>
+{%- when 3 -%}
+<img src="{{ 'v10-2587684834ff.webp' | asset_url }}" alt="Wheel alignment being performed in the service bay at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 4 -%}
+<img src="{{ 'v10-7e281ffb467e.webp' | asset_url }}" alt="Brake inspection and pad replacement in progress at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 5 -%}
+<img src="{{ 'v10-35d742bfd6e4.webp' | asset_url }}" alt="Tire being mounted and balanced at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 6 -%}
+<img src="{{ 'v10-a10702cb1ecc.webp' | asset_url }}" alt="Tire pressure sensor being serviced at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 7 -%}
+<img src="{{ 'v10-fd4f1c83ee3e.webp' | asset_url }}" alt="Vehicle battery being tested and replaced at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async">
+{%- when 8 -%}
+<p>Beyond our core services, our certified {{ store_name }} technicians handle inspections, maintenance, and preventive care, including the shocks &amp; struts and air conditioning service called out on the store’s own listing. Free checks and inspections are marked below.</p>
+{%- when 9 -%}
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Heating &amp; Cooling System Check</span><span class="free-badge">Free</span></div>
+{%- when 10 -%}
+<h2>Tire &amp; wheel brands in {{ store_name }}</h2>
+<p>We carry 100+ tire and wheel brands across American Tire Stores &mdash; including Michelin, Goodyear, Bridgestone, Cooper, Firestone, and Pirelli &mdash; all with fitment checked for your exact vehicle before you buy.</p>
+{%- when 11 -%}
+<h2>Service {{ store_name }} Drivers Trust</h2>
+<p>Certified technicians have kept Southern California drivers on the road &mdash; including here in {{ store_name }}. Here's what {{ store_name }} drivers can count on.</p>
+{%- when 12 -%}
+
+{%- when 13 -%}
+<section class="block"><div class="wrap">
+<div class="sec-head sec-head--left"><div class="sec-eye">About this store</div><h2>Good to know before you visit</h2></div>
+<div class="facts">
+<div class="fact"><span class="fk">Appointments</span><span class="fv">Same-day appointments available. Book online, or call {{ store_phone }} to schedule.</span></div>
+<div class="fact"><span class="fk">Payment</span><span class="fv">Visa, Mastercard, Amex, Discover &middot; Cash &middot; $0-down financing with quick online approval.</span></div>
+</div>
+</div></section>
+<section class="block" style="position:relative;background:linear-gradient(rgba(12,30,58,.80),rgba(12,30,58,.85)),url({{ 'v10-13a2eb591138.webp' | asset_url }}) center/cover;color:#fff"><div class="wrap">
+<div class="sec-head sec-head--left"><div class="sec-eye" style="color:#ff5259">Getting here</div><h2 style="color:#fff">How to Find Us in {{ store_name }}</h2></div>
+<div class="getting-grid">
+<div class="getting-info">
+<div class="getting-addr" style="background:rgba(255,255,255,.85);border-radius:12px;padding:14px 18px">
+<span style="font-size:22px">&#128205;</span>
+<div>
+<b style="font-size:15px;color:#000">{{ store_address }}</b><br>
+<span style="font-size:13px;color:#466181">On Lakewood Boulevard, near the Columbia Memorial Space Center</span>
+</div>
+</div>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=12300%20Lakewood%20Blvd%2C%20Downey%2C%20CA%2090242" class="btn btn-red" id="dirBtn3" target="_blank" rel="noopener">Get directions &#8594;</a>
+</div>
+<div class="getting-map">
+<iframe src="https://maps.google.com/maps?q=12300%20Lakewood%20Blvd%2C%20Downey%2C%20CA%2090242&amp;z=16&amp;output=embed" title="Map showing American Tire Stores at {{ store_address }}" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div>
+</div>
+</div></section>
+{%- when 14 -%}
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Fast tire patch, fair price, and they explained exactly what was wrong before doing any work.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Alignment was done quickly and the technician showed me the before/after readout.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Needed a new battery on short notice &mdash; they had it in stock and had me back on the road same day.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Straightforward pricing, no upsell pressure. Would come back.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Friendly front-desk staff and a clean waiting area while I waited for my oil change.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+<div class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;TPMS light diagnosed and fixed in one visit.&rdquo;</p><div class="who">&mdash; Verified customer &middot; {{ store_name }}</div></div>
+{%- when 15 -%}
+<div class="qa" id="qa0"><button onclick="toggleFaq(0)"><span>Do you do oil changes at this location?</span><span class="ic">+</span></button><div class="a"><p>Yes. Our {{ store_name }} location offers oil change services for most vehicles. You can also make an appointment through our website.</p></div></div>
+<div class="qa" id="qa1"><button onclick="toggleFaq(1)"><span>What is the starting price for an oil change?</span><span class="ic">+</span></button><div class="a"><p>Oil change pricing depends on your vehicle, oil type, required oil capacity, and current offers. Call {{ store_phone }} for current pricing.</p></div></div>
+<div class="qa" id="qa2"><button onclick="toggleFaq(2)"><span>Do you offer same-day tire installation in {{ store_name }}?</span><span class="ic">+</span></button><div class="a"><p>Same-day tire installation may be available depending on tire inventory and shop availability. Call our {{ store_name }} store at {{ store_phone }} or book a quick appointment online.</p></div></div>
+<div class="qa" id="qa3"><button onclick="toggleFaq(3)"><span>What tire brands are available?</span><span class="ic">+</span></button><div class="a"><p>We offer tires from brands including Michelin, Nitto, Falken, Continental, Arroyo, Pirelli, Kumho, Goodyear, and more. Availability varies by tire size and vehicle.</p></div></div>
+<div class="qa" id="qa4"><button onclick="toggleFaq(4)"><span>Can I book a wheel alignment online?</span><span class="ic">+</span></button><div class="a"><p>Yes. You can book a wheel alignment online or call {{ store_phone }} to schedule an appointment at our {{ store_name }} location.</p></div></div>
+<div class="qa" id="qa5"><button onclick="toggleFaq(5)"><span>What areas does your {{ store_name }} tire shop serve?</span><span class="ic">+</span></button><div class="a"><p>Our {{ store_name }} location serves customers from {{ store_name }} and nearby communities including Norwalk, Bellflower, Paramount, South Gate, Pico Rivera, Santa Fe Springs, and Whittier.</p></div></div>
+<div class="qa" id="qa6"><button onclick="toggleFaq(6)"><span>How can I contact American Tire Stores in {{ store_name }}?</span><span class="ic">+</span></button><div class="a"><p>Call our {{ store_name }} store at {{ store_phone }} or visit us at 12300 Lakewood Boulevard, {{ store_name }}, CA 90242.</p></div></div>
+<div class="qa" id="qa7"><button onclick="toggleFaq(7)"><span>What are your {{ store_name }} hours?</span><span class="ic">+</span></button><div class="a"><p>Monday through Friday, 8:00am to 6:00pm; Saturday 8:00am to 5:00pm; closed Sunday. Holiday hours may vary.</p></div></div>
+{%- when 16 -%}
+  "@id": "https://americantirestores.com/pages/location-downey-ca#store",
+  "name": "American Tire Stores — {{ store_name }}",
+  "url": "https://americantirestores.com/pages/location-downey-ca",
+  "image": "https:{{ 'og-location-downey-ca.jpg' | asset_url }}",
+  "telephone": "+1-562-395-0220",
+{%- when 17 -%}
+    "streetAddress": "12300 Lakewood Blvd",
+    "addressLocality": "{{ store_name }}",
+    "addressRegion": "CA",
+    "postalCode": "90242",
+    "addressCountry": "US"
+  },
+  "hasMap": "https://maps.app.goo.gl/bLyXQG9TqQv63crG9",
+{%- when 18 -%}
+      "name": "{{ store_name }}"
+    },
+    {
+      "@type": "City",
+      "name": "Norwalk"
+    },
+    {
+      "@type": "City",
+      "name": "Bellflower"
+    },
+    {
+      "@type": "City",
+      "name": "Paramount"
+    },
+    {
+      "@type": "City",
+      "name": "South Gate"
+    },
+    {
+      "@type": "City",
+      "name": "Pico Rivera"
+    },
+    {
+      "@type": "City",
+      "name": "Santa Fe Springs"
+    },
+    {
+      "@type": "City",
+      "name": "Whittier"
+{%- when 19 -%}
+      "name": "Do you do oil changes at this location?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our {{ store_name }} location offers oil change services for most vehicles. You can also make an appointment through our website."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the starting price for an oil change?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oil change pricing depends on your vehicle, oil type, required oil capacity, and current offers. Call {{ store_phone }} for current pricing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you offer same-day tire installation in {{ store_name }}?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Same-day tire installation may be available depending on tire inventory and shop availability. Call our {{ store_name }} store at {{ store_phone }} or book a quick appointment online."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What tire brands are available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We offer tires from brands including Michelin, Nitto, Falken, Continental, Arroyo, Pirelli, Kumho, Goodyear, and more. Availability varies by tire size and vehicle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I book a wheel alignment online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can book a wheel alignment online or call {{ store_phone }} to schedule an appointment at our {{ store_name }} location."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What areas does your {{ store_name }} tire shop serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our {{ store_name }} location serves customers from {{ store_name }} and nearby communities including Norwalk, Bellflower, Paramount, South Gate, Pico Rivera, Santa Fe Springs, and Whittier."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I contact American Tire Stores in {{ store_name }}?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call our {{ store_name }} store at {{ store_phone }} or visit us at 12300 Lakewood Boulevard, {{ store_name }}, CA 90242."
+{%- when 20 -%}
+
+{%- when 21 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://americantirestores.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Locations",
+      "item": "https://americantirestores.com/pages/locations"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "{{ store_name }}",
+      "item": "https://americantirestores.com/pages/location-downey-ca"
+    }
+  ]
+}
+</script>
+{%- endcase -%}

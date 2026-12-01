@@ -14,5 +14,11 @@
     "settings": [
       { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Square PNG, at least 96 x 96 px" }
     ]
+  },
+  {
+    "name": "Customer reviews",
+    "settings": [
+      { "type": "checkbox", "id": "show_reviews", "label": "Show customer reviews", "default": false, "info": "The reviews in the design are placeholders. Turn on only after they are replaced with real, attributable reviews." }
+    ]
   }
 ]

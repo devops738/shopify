@@ -1,0 +1,257 @@
+{%- comment -%}
+  One template for every store page. What is the same on all stores is here; what differs (copy, map, FAQ, local
+  schema) is in snippets/ats-v10-store-<store>.liquid, and the store facts are in snippets/ats-store-data.liquid.
+{%- endcomment -%}
+{%- capture tc_tires -%}{%- render 'ats-tc-url', kind: 'tires' -%}{%- endcapture -%}{%- assign tc_tires = tc_tires | strip -%}
+{%- capture tc_wheels -%}{%- render 'ats-tc-url', kind: 'wheels' -%}{%- endcapture -%}{%- assign tc_wheels = tc_wheels | strip -%}
+{%- capture tc_packages -%}{%- render 'ats-tc-url', kind: 'packages' -%}{%- endcapture -%}{%- assign tc_packages = tc_packages | strip -%}
+{%- capture tc_book -%}{%- render 'ats-tc-url', kind: 'book' -%}{%- endcapture -%}{%- assign tc_book = tc_book | strip -%}
+{%- capture ats_store_data -%}{%- render 'ats-store-data' -%}{%- endcapture -%}
+{%- assign ats_store_rows = ats_store_data | strip | split: ';;' -%}
+{%- assign store_handle = page.handle -%}
+{%- if store_handle == 'location-los-angeles-ca' -%}{%- assign store_handle = 'location-hollywood-ca' -%}{%- endif -%}
+{%- assign store_name = '' -%}
+{%- for row in ats_store_rows -%}
+  {%- assign f = row | strip | split: '|' -%}
+  {%- if f[1] == store_handle -%}
+    {%- assign store_name = f[0] -%}{%- assign store_phone = f[6] -%}{%- assign store_tel = f[7] -%}
+    {%- assign store_slug = f[1] | remove_first: 'location-' -%}
+    {%- capture store_address -%}{{ f[3] }}, {{ f[4] }}, CA {{ f[5] }}{%- endcapture -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if store_name == '' -%}
+<div class="wrap" style="padding:48px 24px"><h1>{{ page.title }}</h1>{{ page.content }}<p><a href="/pages/locations">See all stores</a></p></div>
+{%- else -%}
+{% render 'ats-v10-store-copy', block: 1, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+<section class="block alt"><div class="wrap">
+<div class="sec-head"><div class="sec-eye">How booking works</div><h2>From request to back on the road</h2>
+<p>Booking at the {{ store_name }} store takes about a minute. Here's exactly what to expect &mdash; no phone tag, no waiting on a quote.</p></div>
+<div class="appt-journey">
+<div class="aj-step"><span class="aj-n">1</span><div class="aj-ic"><img loading="lazy" decoding="async" width="68" height="68" src="{{ 'v10-d1c08c9cd9e2.webp' | asset_url }}" alt=""></div><h3>Request online</h3><p>Pick your service and a preferred time. Add your vehicle so we pull the right parts.</p></div>
+<div class="aj-step"><span class="aj-n">2</span><div class="aj-ic"><img loading="lazy" decoding="async" width="68" height="68" src="{{ 'v10-fb57f9d5f4ef.webp' | asset_url }}" alt=""></div><h3>Check in</h3><p>The shop confirms your appointment, then you drop by at your time. Walk-ins welcome too.</p></div>
+<div class="aj-step"><span class="aj-n">3</span><div class="aj-ic"><img loading="lazy" decoding="async" width="68" height="68" src="{{ 'v10-3ce2ecb00262.webp' | asset_url }}" alt=""></div><h3>Inspect &amp; quote</h3><p>Certified techs check your vehicle and give you an upfront, out-the-door quote before any work begins.</p></div>
+<div class="aj-step"><span class="aj-n">4</span><div class="aj-ic"><img loading="lazy" decoding="async" width="68" height="68" src="{{ 'v10-bbe5e33ca2d5.webp' | asset_url }}" alt=""></div><h3>Back on the road</h3><p>Approve the work, we do it right, and you're rolling &mdash; backed by a nationwide warranty on qualifying work.</p></div>
+</div>
+<div style="text-align:center;margin-top:26px"><a class="btn btn-red tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-store="{{ store_slug }}">Request an appointment &#8594;</a></div>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="sec-head"><div class="sec-eye">Services at this store</div><h2>Auto Service in {{ store_name }}, Done Right</h2>
+{% render 'ats-v10-store-copy', block: 2, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+<div class="loc-svc-grid">
+<div class="loc-svc"><div class="loc-svc__img"><img src="{{ 'v10-9e5a09009879.webp' | asset_url }}" alt="Technician performing an oil change at American Tire Stores {{ store_name }}" width="640" height="240" loading="lazy" decoding="async"><div class="ic"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-a5a7d7bdd714.webp' | asset_url }}" alt=""></div></div><h3>Oil Change</h3><p>Manufacturer-grade oil and a new filter, plus a multi-point check.</p><div class="loc-svc-foot"><a class="loc-book tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-service="Oil Change" data-tc-store="{{ store_slug }}">Book</a><a href="/pages/service-oil-change">Details &#8594;</a></div></div>
+<div class="loc-svc"><div class="loc-svc__img">{% render 'ats-v10-store-copy', block: 3, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+<div class="ic"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-b24fd57dae33.webp' | asset_url }}" alt=""></div></div><h3>Wheel Alignment</h3><p>Even tire wear and straight, true steering.</p><div class="loc-svc-foot"><a class="loc-book tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-service="Wheel Alignment" data-tc-store="{{ store_slug }}">Book</a><a href="/pages/service-wheel-alignment">Details &#8594;</a></div></div>
+<div class="loc-svc"><div class="loc-svc__img">{% render 'ats-v10-store-copy', block: 4, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+<div class="ic"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-c89c131d53a5.webp' | asset_url }}" alt=""></div></div><h3>Brake Service</h3><p>Inspection, pads and rotors, and honest advice.</p><div class="loc-svc-foot"><a class="loc-book tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-service="Brake Service" data-tc-store="{{ store_slug }}">Book</a><a href="/pages/service-brake-service">Details &#8594;</a></div></div>
+<div class="loc-svc"><div class="loc-svc__img">{% render 'ats-v10-store-copy', block: 5, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+<div class="ic"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-835cd52bc788.webp' | asset_url }}" alt=""></div></div><h3>Tire Installation</h3><p>Mount, balance, TPMS reset, torque to spec &mdash; even tires bought elsewhere.</p><div class="loc-svc-foot"><a class="loc-book tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-service="Tire Installation" data-tc-store="{{ store_slug }}">Book</a><a href="/pages/service-tire-installation">Details &#8594;</a></div></div>
+<div class="loc-svc"><div class="loc-svc__img">{% render 'ats-v10-store-copy', block: 6, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+<div class="ic"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-5d6505abb098.webp' | asset_url }}" alt=""></div></div><h3>TPMS Service</h3><p>Diagnose and clear that low-pressure warning for good.</p><div class="loc-svc-foot"><a class="loc-book tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-service="TPMS Service" data-tc-store="{{ store_slug }}">Book</a><a href="/pages/service-tpms">Details &#8594;</a></div></div>
+<div class="loc-svc"><div class="loc-svc__img">{% render 'ats-v10-store-copy', block: 7, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+<div class="ic"><img loading="lazy" decoding="async" width="64" height="64" src="{{ 'v10-7deffcd0db78.webp' | asset_url }}" alt=""></div></div><h3>Battery Service</h3><p>Test, replace, or jump-start &mdash; get back on the road fast.</p><div class="loc-svc-foot"><a class="loc-book tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-service="Battery Service" data-tc-store="{{ store_slug }}">Book</a><a href="/pages/service-battery-service">Details &#8594;</a></div></div>
+</div>
+<div class="sec-head sec-head--left" style="margin-top:40px"><div class="sec-eye">Full service menu</div><h2>Additional Auto Services in {{ store_name }}</h2>
+{% render 'ats-v10-store-copy', block: 8, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+<div class="addl-grid">
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Brake Pad &amp; Rotor Inspection</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Wheel Alignment Check</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Tire Rotation</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Tire Pressure Check</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Battery Check</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Vehicle Fluid Check</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Engine Check</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Belts &amp; Hoses Inspection</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Shocks &amp; Struts Inspection</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>TPMS System Inspection</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Headlight &amp; Taillight Inspection</span><span class="free-badge">Free</span></div>
+{% render 'ats-v10-store-copy', block: 9, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Flat Tire Repair</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Tire Changeover Service</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Wheel Balancing Service</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Engine Air Filter Replacement</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Cabin Air Filter Replacement</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Wiper Blade Replacement</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Alternator &amp; Starter Inspection</span><span class="free-badge">Free</span></div>
+<div class="addl-svc"><span class="addl-check">&#10003;</span><span>Comprehensive Vehicle Inspection</span><span class="free-badge">Free</span></div>
+</div>
+<div style="margin-top:18px"><a class="btn btn-red tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-store="{{ store_slug }}">Request a service appointment &#8594;</a></div>
+</div></section>
+<section class="block alt"><div class="wrap">
+<div class="sec-head sec-head--left"><div class="sec-eye">Brands</div>{% render 'ats-v10-store-copy', block: 10, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+<div class="brand-rail-wrap">
+<button class="brail-nav prev" id="brandPrev" type="button" aria-label="Previous brands">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="brand-rail" id="brandRail" role="list" tabindex="0"
+         aria-label="Tire and wheel brands — scroll for more">
+{% render 'ats-v10-brand-rail' %}
+</div>
+<button class="brail-nav next" id="brandNext" type="button" aria-label="More brands">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="brand-dots" id="brandDots" role="group" aria-label="Brand pages"></div>
+<div class="brand-dots" id="brandDots" role="group" aria-label="Brand pages"></div>
+<div class="brand-all"><a class="pill red" href="/pages/tire-search">View all tire brands</a><a class="pill outline" href="/pages/wheel-brands">View all wheel brands</a></div></div></section>
+<section class="block dark" style="position:relative;background:linear-gradient(rgba(12,30,58,.82),rgba(12,30,58,.88)),url({{ 'v10-df5cb9b5bc86.webp' | asset_url }}) center/cover"><div class="wrap">
+<div class="sec-head"><div class="sec-eye">Why American Tire Stores</div>{% render 'ats-v10-store-copy', block: 11, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+<div class="usp-cards"><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-60bb3a748b46-480.webp' | asset_url }} 480w, {{ 'v10-60bb3a748b46.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-60bb3a748b46.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Nationwide warranty</h3><p>Coverage that travels with you, wherever you drive.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-c9c8e77eaa9b-480.webp' | asset_url }} 480w, {{ 'v10-c9c8e77eaa9b.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-c9c8e77eaa9b.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2l-6 6a1.8 1.8 0 0 0 2.5 2.5l6-6a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.3-.3-.3-2.3z"/><path d="M4 4l5 5M3.5 6.5l3-3"/></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Certified technicians</h3><p>Trained pros handling every install and service.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-06e2a15471b1-480.webp' | asset_url }} 480w, {{ 'v10-06e2a15471b1.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-06e2a15471b1.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="13.5" r="7"/><circle cx="10" cy="13.5" r="2.8"/><path d="M17.5 2.5l4 1.6v3.2c0 2.3-1.6 4.2-4 5.1-2.4-.9-4-2.8-4-5.1V4.1z"/></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Road hazard protection</h3><p>Optional coverage against the pothole you didn’t see.</p></div></div></div><div class="usp-card"><div class="usp-card__img"><img srcset="{{ 'v10-4e086362cf6a-480.webp' | asset_url }} 480w, {{ 'v10-4e086362cf6a.webp' | asset_url }} 800w" sizes="(max-width:600px) 87vw, (max-width:1000px) 45vw, 273px" src="{{ 'v10-4e086362cf6a.webp' | asset_url }}" alt="" width="800" height="600" loading="lazy" decoding="async"></div><div class="usp-card__body"><span class="usp-card__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M14.4 8.6h-3a1.4 1.4 0 0 0 0 2.8h1.2a1.4 1.4 0 0 1 0 2.8H9.6M12 7.2v1.4M12 14.2v1.4"/></svg></span><span class="usp-card__bar" aria-hidden="true"></span><div><h3>Upfront pricing</h3><p>Out-the-door pricing before you commit. No surprises.</p></div></div></div></div>
+{% render 'ats-v10-store-copy', block: 12, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div></section>
+{% render 'ats-v10-store-copy', block: 13, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+{% if settings.show_reviews %}
+<section class="block"><div class="wrap">
+<div class="sec-head"><div class="sec-eye">What local drivers say</div><h2>{{ store_name }} Reviews</h2></div>
+<div class="reviews">
+{% render 'ats-v10-store-copy', block: 14, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+</div></section>
+{% endif %}
+<section class="block alt"><div class="wrap">
+<div class="sec-head"><div class="sec-eye">Good to know</div><h2>{{ store_name }} store FAQ</h2></div>
+<div class="faq">
+{% render 'ats-v10-store-copy', block: 15, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+</div>
+</div></section>
+<section class="block"><div class="wrap">
+<div class="sec-head"><div class="sec-eye">More locations</div><h2>Other American Tire Stores</h2>
+<p>Not the store nearest you? Find another of our Southern California locations.</p></div>
+<div class="loc-cards" id="otherStores">
+{%- for row in ats_store_rows -%}
+{%- assign o = row | strip | split: '|' -%}
+{%- unless o[1] == store_handle -%}
+<div class="loc-card"><a class="lc-shot" href="/pages/{{ o[1] }}" tabindex="-1" aria-hidden="true"><img src="{{ o[8] | asset_url }}" alt="American Tire Stores {{ o[0] }} storefront" width="760" height="428" loading="lazy" decoding="async"></a><div class="lc-body"><div class="lc-city">{{ o[0] }}</div><div class="lc-addr">{{ o[3] }}, {{ o[4] }}, CA {{ o[5] }}</div><div class="lc-ph"><a href="tel:{{ o[7] }}">{{ o[6] }}</a></div><div class="lc-hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div><a class="lc-link" href="/pages/{{ o[1] }}">Store details&nbsp;&rarr;</a></div></div>
+{%- endunless -%}
+{%- endfor -%}
+<div class="loc-card loc-card--soon"><span class="lc-shot"><img src="{{ 'v10-b54e7b9e6a49.webp' | asset_url }}" alt="American Tire Stores Signal Hill - opening soon" width="760" height="428" loading="lazy" decoding="async"></span><div class="lc-body"><div class="lc-city">Signal Hill</div><div class="lc-addr">Signal Hill, CA</div><div class="lc-soon">Coming soon</div></div></div>
+</div>
+<div class="center" style="margin-top:22px"><a class="pill outline" href="/pages/locations">View all locations</a></div>
+</div></section>
+<section class="final">
+<h2>Your {{ store_name }} Tire &amp; Service Store</h2>
+<p>Shop tires that fit or request a service appointment &mdash; certified technicians, upfront pricing, and appointments confirmed fast at our {{ store_name }} location.</p>
+<div class="cta-row"><a class="btn btn-red tc-btn" href="{{ tc_tires }}" data-tc="tires" data-tc-store="{{ store_slug }}">Shop tires &#8594;</a><a class="btn btn-wl tc-btn" href="{{ tc_book }}" data-tc="book" data-tc-store="{{ store_slug }}">Book a service</a></div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+{% render 'ats-v10-store-copy', block: 16, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+  "priceRange": "$$",
+  "currenciesAccepted": "USD",
+  "paymentAccepted": "Cash, Credit Card, Financing",
+  "address": {
+    "@type": "PostalAddress",
+{% render 'ats-v10-store-copy', block: 17, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "08:00",
+      "closes": "17:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Sunday",
+      "opens": "00:00",
+      "closes": "00:00"
+    }
+  ],
+  "areaServed": [
+    {
+      "@type": "City",
+{% render 'ats-v10-store-copy', block: 18, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+    }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Tire & Auto Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Tire Installation"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Wheel Alignment"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Brake Service"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Oil Change"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Battery Service"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "TPMS Service"
+        }
+      }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+{% render 'ats-v10-store-copy', block: 19, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are your {{ store_name }} hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monday through Friday, 8:00am to 6:00pm; Saturday 8:00am to 5:00pm; closed Sunday. Holiday hours may vary."
+{% render 'ats-v10-store-copy', block: 20, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+      }
+    }
+  ]
+}
+</script>
+{% render 'ats-v10-store-copy', block: 21, store_name: store_name, store_phone: store_phone, store_tel: store_tel, store_address: store_address, store_slug: store_slug, store_handle: store_handle, tc_tires: tc_tires, tc_wheels: tc_wheels, tc_packages: tc_packages, tc_book: tc_book %}
+{%- endif -%}
+
+{% schema %}
+{ "name": "Store page", "settings": [] }
+{% endschema %}
