@@ -733,3 +733,5 @@ header .logo img,header .logo-img{height:38px!important;width:auto!important;max
 .pk-card__go{white-space:nowrap;font-size:11px!important;letter-spacing:.02em!important}
 @media(max-width:360px){.pk-card__go{white-space:normal}}
 footer h3{font-family:Montserrat, system-ui, sans-serif!important;font-size:11px!important;font-weight:800!important;color:rgb(255, 255, 255)!important;line-height:17.05px!important;letter-spacing:0.88px!important;text-transform:uppercase!important;margin-bottom:12px!important;font-style:normal!important}
+/* The phone number wrapped to two lines in the 254px grid cell (also on Netlify). */
+.loc-cta .btn-call{white-space:nowrap;padding:0 8px;letter-spacing:0}
