@@ -1,18 +1,17 @@
 {%- comment -%}
   Photo cards of every store, A-Z, then Signal Hill.
-  link_text: label of the link on each card. book: true makes that link a booking button.
+  link_text: label of the link on each card. tc: tires | wheels | book makes that link open TireConnect with the store selected.
   photo: true uses the responsive photos (promotions, coupons, financing, contact, offers); img_style adds a style to them.
 {%- endcomment -%}
 {%- capture ats_store_data -%}{%- render 'ats-store-data' -%}{%- endcapture -%}
 {%- assign ats_store_rows = ats_store_data | strip | split: ';;' -%}
 {%- for row in ats_store_rows -%}
 {%- assign o = row | strip | split: '|' -%}
-{%- capture tc_book -%}{%- render 'ats-tc-url', kind: 'book', store_id: o[2] -%}{%- endcapture -%}
 <div class="loc-card">{% if photo %}{% assign base = o[8] | split: '.' | first %}{% capture a240 %}{{ base }}-240.webp{% endcapture %}{% capture a480 %}{{ base }}-480.webp{% endcapture -%}
 <a class="lc-shot" href="/pages/{{ o[1] }}"><img srcset="{{ a240 | asset_url }} 240w, {{ a480 | asset_url }} 480w, {{ o[8] | asset_url }} 760w" sizes="(max-width:600px) 29vw, (max-width:1000px) 46vw, 276px" class="lc-photo" src="{{ o[8] | asset_url }}" alt="American Tire Stores {{ o[0] }} storefront" width="760" height="428"{% if img_style %} style="{{ img_style }}"{% endif %} loading="lazy" decoding="async"></a>
 {%- else -%}
 <a class="lc-shot" href="/pages/{{ o[1] }}" tabindex="-1" aria-hidden="true"><img src="{{ o[8] | asset_url }}" alt="American Tire Stores {{ o[0] }} storefront" width="760" height="428" loading="lazy" decoding="async"></a>{%- endif -%}<div class="lc-body"><div class="lc-city">{{ o[0] }}</div><div class="lc-addr">{{ o[3] }}, {{ o[4] }}, CA {{ o[5] }}</div><div class="lc-ph"><a{% if photo %} class="store-call"{% endif %} href="tel:{{ o[7] }}">{{ o[6] }}</a></div><div class="lc-hrs">Mon–Fri 8am–6pm · Sat 8am–5pm</div>
-{%- if book -%}<a class="lc-link lc-book" href="{{ tc_book | strip }}" data-tc="book" data-tc-store="{{ o[1] | remove_first: 'location-' }}">{{ link_text }}&nbsp;&rarr;</a>
+{%- if tc -%}{%- capture tc_url -%}{%- render 'ats-tc-url', kind: tc, store_id: o[2] -%}{%- endcapture -%}<a class="lc-link{% if tc == 'book' %} lc-book{% endif %}" href="{{ tc_url | strip }}" data-tc="{{ tc }}" data-tc-store="{{ o[1] | remove_first: 'location-' }}">{{ link_text }}&nbsp;&rarr;</a>
 {%- else -%}<a class="lc-link" href="/pages/{{ o[1] }}">{{ link_text }}&nbsp;&rarr;</a>{%- endif -%}
 </div></div>
 {%- endfor -%}
